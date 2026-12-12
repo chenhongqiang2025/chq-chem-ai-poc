@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>立项·范围·基线 | PoC 交付包</title>
+<link rel="stylesheet" href="assets/common.css">
+<style>@media print{ .topbar{display:none!important} }</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+<div class="crumb"><a href="00-readme.html">PoC 交付包</a> / <span>立项·范围·基线</span></div>
+<div class="topacts"><a class="btn" href="../main.html">← 总览</a>
+<a class="btn" href="00-readme.html">总纲</a>
+<a class="btn" href="12-impact.html">预期效果</a>
+<button class="btn pri" onclick="window.print()">打印 / 存 PDF</button>
+</div></div></div>
+<div class="wrap">
+<nav class="toc"><h4>技术分册</h4><a href="00-readme.html">00 总纲 README</a><a href="01-scope.html" style="background:#e7f0f9;font-weight:700">01 立项·范围·基线</a><a href="02-srs.html">02 需求规格 SRS</a><a href="03-data-contract.html">03 数据字典与接口契约</a><a href="04-architecture.html">04 系统架构与部署设计</a><a href="05-model.html">05 模型与算法方案</a><a href="06-safety-hazop.html">06 安全·合规·HAZOP</a><a href="07-wbs.html">07 实施计划 16 周 WBS</a><a href="08-testing.html">08 测试验证与用例</a><a href="09-ops-rollback.html">09 部署运维与回滚</a><a href="10-budget-roi.html">10 预算·ROI·资源</a><a href="11-demo-signoff.html">11 演示脚本与验收模板</a><a href="12-impact.html">12 预期效果展示</a><h4 style="margin-top:10px">甲方回传表单</h4><a href="f1-confirmation.html">F1 甲方需求确认书</a><a href="f2-data-handover.html">F2 数据交接与联调申请单</a><a href="f3-test-record.html">F3 测试用例执行记录表</a><a href="f4-risk-waiver.html">F4 风险接受与例外申请单</a><a href="f5-uat-report.html">F5 UAT 用户验收测试报告</a><a href="f6-signoff.html">F6 项目验收签署单</a><h4 style="margin-top:12px">本册目录</h4><div id="localtoc"><small style="padding:0 8px">加载中…</small></div></nav>
+<main>
+<div class="cover">
+<span class="tag">BOOK 01 / 13</span>
+<h1>立项·范围·基线</h1>
+<p class="sub">场景优先级评分、PoC 边界双清单、KPI 基线与对照组设计、立项评审要回答的问题。</p>
+<div class="meta"><span><b>版本</b>：V1.0</span><span><b>分册</b>：01 / 13</span><span><b>责任人</b>：实施方 PM + 甲方业务口</span><span><b>依赖</b>：F1 场景与基线确认</span><span><b>输出</b>：范围基线 + KPI 基线（评审签字）</span></div>
+</div>
+
+
+<section id="score">
+<h2><span class="num">01.1</span>场景优先级评分模型</h2>
+<p class="lead">三维加权打分，避免"哪个声音大先做哪个"。权重由甲方决策层在 F1 中确认；下表为 PoC 建议初始权重，可按厂情调整。</p>
+<div class="tw"><table>
+<thead><tr><th>维度</th><th>权重建议</th><th>评估要点</th><th>打分 1–5</th></tr></thead><tbody>
+<tr><td class="k">业务价值</td><td class="num">40%</td><td>可量化收益（工时/能耗/停机/事故）、战略契合、管理层关注度</td><td></td></tr>
+<tr><td class="k">落地可行性</td><td class="num">35%</td><td>数据可得性与质量、技术成熟度、系统集成难度、专家可投入时间</td><td></td></tr>
+<tr><td class="k">风险与约束</td><td class="num">25%</td><td>安全敏感度、合规边界、组织接受度、回退难度（分越高风险越低）</td><td></td></tr>
+</tbody></table></div>
+<div class="tw"><table>
+<thead><tr><th>候选场景</th><th>价值</th><th>可行性</th><th>风险(低=高分)</th><th>加权初评</th><th>PoC 建议</th></tr></thead><tbody>
+<tr><td class="k">合规文档（HAZOP/SDS 辅助初稿）</td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">4.0</td><td>首发：数据以文档为主，安全边界清晰，人在环上签署</td></tr>
+<tr><td class="k">安全环保（作业票核验 + 视频识别）</td><td class="num">5</td><td class="num">3</td><td class="num">3</td><td class="num">3.7</td><td>第二批：依赖视频点位与作业票系统接入</td></tr>
+<tr><td class="k">工艺装置（软测量 + 健康度预警）</td><td class="num">4</td><td class="num">3</td><td class="num">3</td><td class="num">3.4</td><td>第二批：需历史时序数据与工艺专家标定</td></tr>
+<tr><td class="k">配方 / 研发设计辅助</td><td class="num">3</td><td class="num">2</td><td class="num">3</td><td class="num">2.7</td><td>二期：依赖结构化历史实验数据，PoC 期仅做可行性验证</td></tr>
+<tr><td class="k">供应链碳足迹核算</td><td class="num">3</td><td class="num">3</td><td class="num">4</td><td class="num">3.3</td><td>二期：依赖批次血缘与排放因子库</td></tr>
+</tbody></table></div>
+<div class="box w"><span class="t">评分纪律</span>评分须附证据（数据样例、点位清单、专家意向），不接受凭印象打分；得分接近的场景，优先选数据就绪度高、安全边界清晰的那个。</div>
+</section>
+
+<section id="scope">
+<h2><span class="num">01.2</span>PoC 边界：做 / 明确不做</h2>
+<div class="tw"><table>
+<thead><tr><th>本期纳入（In Scope）</th><th>本期明确不做（Out of Scope）</th></tr></thead><tbody>
+<tr>
+<td>· 选定场景的 AI 辅助分析与初稿生成，结论带引用与置信度<br>· 只读采集与影子运行，建议进"建议池"由人工确认<br>· 知识库检索、文档结构化、专家签署工作流留痕<br>· 评审、演示、UAT 验收与回滚演练</td>
+<td>· 任何对 SIS / 联锁 / 安全阀 / ESD 的写入或设定值修改<br>· 自动审批作业票、替代监护人或持证工程师签字<br>· 闭环直接控制 DCS、自动下发优化参数到装置<br>· 未入库资料的推断、超适用域的强行给数<br>· 生产网首次试运行、与第三方系统的深度定制集成（PoC 期接口以只读/演示为限）</td>
+</tr></tbody></table></div>
+</section>
+
+<section id="baseline">
+<h2><span class="num">01.3</span>KPI 基线、验收线与对照组设计</h2>
+<p class="lead">基线必须来自甲方近 12 个月真实台账；取不到的指标降级为观察项，不作为验收判定依据。口径对照见 12 册。</p>
+<div class="tw"><table>
+<thead><tr><th>设计项</th><th>要求</th></tr></thead><tbody>
+<tr><td class="k">基线来源</td><td>甲方近 12 个月台账 / 化验记录 / 作业票 / 隐患台账；注明报表名称、取数责任人与口径（干基/湿基、标况/工况）</td></tr>
+<tr><td class="k">对照组</td><td>优先同装置历史同期；其次平行装置；再次人工组。须排除检修、换牌号、季节、原料批次等干扰因素</td></tr>
+<tr><td class="k">样本与显著性</td><td>样本量不足 30 或观察期不足 3 个月的指标只记参考值；非计划停机、能耗两项须 6 个月观察期出显著性后才计入收益</td></tr>
+<tr><td class="k">验收线</td><td>第 16 周 UAT 要达到的可测判据，逐条对应 02 册 FR/NFR 与 F5 验签表</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="questions">
+<h2><span class="num">01.4</span>立项评审要回答的 9 个问题</h2>
+<ol>
+<li>本期到底解决哪几个场景的什么具体痛点？对应哪条业务指标？</li>
+<li>数据是否就绪：历史时序、文档、作业票、SDS 各有多少、回溯多久、质量如何？</li>
+<li>哪些岗位参与，工艺/安全/自动化/IT/法务对口人是谁，专家能投入多少小时？</li>
+<li>安全边界在哪：哪些点只读、哪些动作必须人工，红线由谁签署？</li>
+<li>PoC 成功的判据是什么，用什么对照、多大样本、观察多久？</li>
+<li>硬件与网络前提：点位、视频、机房、网络隔离、采购提前量是否落实？</li>
+<li>组织接受度：一线是否愿意用，异议如何收集与改进？</li>
+<li>预算档位与回本口径：哪些收益可入账，哪些只能按期望值论证？</li>
+<li>PoC 不达标如何收场：回退人工流程的条件、数据与资产归属。</li>
+</ol>
+</section>
+
+</main>
+</div>
+<footer><div class="fl">本文件为《化工行业 AI 落地 PoC 交付包》分册之一，随包共 19 份（技术分册 13 份 00–12 + 甲方回传表单 6 份 F1–F6）。文中 KPI 基线值引自项目前期公开口径，<b>开工前须以甲方近 12 个月真实数据复核</b>；预算与算力为量级估算，采购前须询价；涉及工艺安全、功能安全（SIS）、合规结论的内容须由甲方持证工程师与法务复核签署后方可执行。</div><div class="fl" style="margin-top:10px">Copyright © 2026 CHQ Company. All rights reserved. Author &amp; Principal Architect: Richard Chen</div>
+</footer>
+<script>
+(function(){
+  var hosts=document.getElementById('localtoc'); if(!hosts) return;
+  var hs=[]; document.querySelectorAll('main h2,main h3').forEach(function(h){
+    if(!h.id){ h.id='s'+Math.random().toString(36).slice(2,8); }
+    hs.push(h);
+  });
+  if(!hs.length){ hosts.innerHTML='<small style="padding:0 8px">—</small>'; return; }
+  hs.forEach(function(h){
+    var t=(h.textContent||'').replace(/\s+/g,' ').trim();
+    var a=document.createElement('a');
+    a.href='#'+h.id; a.textContent=t;
+    if(h.tagName==='H3') a.className='lv3';
+    hosts.appendChild(a);
+  });
+})();
+</script>
+<script>window.__GATE_BASE__='../';</script>
+<script src="../assets/js/auth.js"></script>
+<script>CHQAuth.requireAuth();</script>
+</body>
+</html>
