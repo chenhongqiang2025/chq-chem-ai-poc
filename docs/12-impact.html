@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12 预期效果展示 | PoC 交付包</title>
+<link rel="stylesheet" href="assets/common.css">
+<style>
+@media print{ .topbar{display:none!important} }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+<div class="crumb"><a href="00-readme.html">PoC 交付包</a> / <span>12 预期效果展示</span></div>
+<div class="topacts"><a class="btn" href="../main.html">← 总览</a>
+<a class="btn" href="00-readme.html">总纲</a>
+<a class="btn" href="12-impact.html">预期效果</a>
+<button class="btn pri" onclick="window.print()">打印 / 存 PDF</button>
+</div></div></div>
+<div class="wrap">
+<nav class="toc"><h4>交付包分册</h4>
+<a href="00-readme.html" title="包结构·依赖关系·最小可用集·评审材料取舍">00 总纲 README</a>
+<a href="01-scope.html" title="场景优先级评分·PoC边界·KPI基线·对照组设计">01 立项·范围·基线</a>
+<a href="02-srs.html" title="FR/NFR 逐条编号·每条可验证验收条件">02 需求规格 SRS</a>
+<a href="03-data-contract.html" title="Schema·OPC UA节点表·单位制·质量门禁">03 数据字典与接口契约</a>
+<a href="04-architecture.html" title="四层网络隔离·版本矩阵·容量与算力测算">04 系统架构与部署设计</a>
+<a href="05-model.html" title="灰箱残差·训练切分·适用域与拒答">05 模型与算法方案</a>
+<a href="06-safety-hazop.html" title="SIS只读约束·等保/62443·红线清单">06 安全·合规·HAZOP</a>
+<a href="07-wbs.html" title="逐周任务·里程碑·关键路径·人力曲线">07 实施计划 16 周 WBS</a>
+<a href="08-testing.html" title="单元/集成/性能/对抗·金标准集构造">08 测试验证与用例</a>
+<a href="09-ops-rollback.html" title="上线检查单·灰度·回滚触发·值守表">09 部署运维与回滚</a>
+<a href="10-budget-roi.html" title="A/B/C三档·漏算成本·ROI敏感性">10 预算·ROI·资源</a>
+<a href="11-demo-signoff.html" title="15分钟分镜·三个高光片段·签字页">11 演示脚本与验收模板</a>
+<a href="12-impact.html" style="background:#e7f0f9;font-weight:700" title="量化对比·KPI看板原型·走查脚本">12 预期效果展示</a>
+<h4 style="margin-top:10px">甲方回传表单</h4>
+<a href="f1-confirmation.html" title="★可填写·范围与6场景需求勾选·签字">F1 甲方需求确认书</a>
+<a href="f2-data-handover.html" title="★可填写·数据批次·OPC UA点表·窗口申请">F2 数据交接与联调申请单</a>
+<a href="f3-test-record.html" title="★可填写·逐条判定·缺陷登记·回归">F3 测试用例执行记录表</a>
+<a href="f4-risk-waiver.html" title="★可填写·红线偏离·补偿措施·审批">F4 风险接受与例外申请单</a>
+<a href="f5-uat-report.html" title="★可填写·场景走查·KPI实测·结论">F5 UAT 用户验收测试报告</a>
+<a href="f6-signoff.html" title="★可填写·交付物清点·尾项·多方会签">F6 项目验收签署单</a>
+<h4 style="margin-top:12px">本册目录</h4>
+<div id="localtoc"><small style="padding:0 8px">加载中…</small></div>
+</nav>
+<main>
+<div class="cover">
+<span class="tag">BOOK 12 / 13</span>
+<h1>12 预期效果展示</h1>
+<p class="sub">六场景「现状基线 → PoC 验收线 → 生产目标」量化对比（15 项指标）、可直接投屏的交互 KPI 看板原型、五个场景逐条演示走查脚本，以及一句建议原话使用的核心表述。</p>
+<div class="meta"><span><b>版本</b>：V1.0</span><span><b>分册</b>：12 / 13</span><span><b>责任人</b>：双方项目负责人 + 业务口</span><span><b>耗时</b>：演示 0.5 天 + 验收 1 天</span><span><b>依赖</b>：M5/M6 达成、01 册 KPI 已替换为真值</span><span><b>输出</b>：量化对比表 + KPI 看板（可投屏）+ 五场景走查脚本</span></div>
+</div>
+
+<section id="cmp">
+<h2><span class="num">12.1</span>六场景量化对比：基线 → 验收线 → 达标判据</h2>
+<p class="lead"><b>⚠ 全部基线值为项目前期口径，第 1 周必须用甲方近 12 个月台账替换。</b>
+"验收线"是 PoC 第 16 周要交的账，"生产目标"是转生产后 12 个月的合理预期——两者不要混为一谈。</p>
+<div class="tw"><table>
+<thead><tr><th>场景 / 指标</th><th class="num">现状基线</th><th class="num">PoC 验收线</th><th class="num">生产目标<br><small>（12 个月）</small></th><th>达标判据与测法</th></tr></thead>
+<tbody>
+<tr><td class="k">研发设计 · 候选筛选周期</td><td class="num">5–8 年</td><td class="num">端到端 ≤ 12 个月<br><small>（单轮 ≤ 6 周）</small></td><td class="num">≤ 1 年</td><td>抽 20 个已知活性分子做回溯：Top-100 富集因子 ≥ 5；合成可行性过滤通过率 ≥ 70%</td></tr>
+<tr><td class="k">研发设计 · 单轮实验数</td><td class="num">数百–数千</td><td class="num">↓ ≥ 60%</td><td class="num">↓ 80%</td><td>贝叶斯优化 3 轮内命中目标区间；与随机/单因素基线对比</td></tr>
+<tr><td class="k">配方 · 小试轮次</td><td class="num">12–20 轮</td><td class="num">↓ ≥ 40%<br><small>（≤ 8 轮）</small></td><td class="num">↓ 60%</td><td>模型 Top-5 推荐命中合格率 ≥ 60%；盲测对比老师傅方案</td></tr>
+<tr><td class="k">配方 · 老报告数字化</td><td class="num">31 年纸质，不可用</td><td class="num">抢救 3,000 份<br>结构化可用率 ≥ 90%</td><td class="num">全量入库</td><td>OCR + 抽取抽检 300 份，关键字段准确率 ≥ 95%，低置信度人工复核</td></tr>
+<tr><td class="k">工艺 · 非计划停机</td><td class="num">基准 100</td><td class="num">↓ ≥ 15%<br><small>（需 p&lt;0.05）</small></td><td class="num">↓ 30–45%</td><td>同装置同比 + 对照装置差分；<b>样本不足则判"证据不足"，延长至 6 个月</b></td></tr>
+<tr><td class="k">工艺 · 单位产品能耗</td><td class="num">基准 100</td><td class="num">↓ 2%–4%</td><td class="num">↓ 4–6%</td><td>按产量、季节、原料批次校正后对比；软测量误差 ≤ 3%</td></tr>
+<tr><td class="k">工艺 · 软测量可用性</td><td class="num">依赖离线化验（滞后 4–8 h）</td><td class="num">在线连续，误差 ≤ 3%</td><td class="num">误差 ≤ 2%</td><td>与化验真值比对 ≥ 200 点；域外拒答率 ≥ 90%</td></tr>
+<tr><td class="k">安全 · 隐患发现及时性</td><td class="num">事后抽查 T+1 天</td><td class="num">≤ 5 min 推送</td><td class="num">≤ 3 min</td><td>50 张违规票 + 视频事件，p95 时延；命中率 ≥ 90%</td></tr>
+<tr><td class="k">安全 · 违规识别 mAP</td><td class="num">人工目视</td><td class="num">≥ 0.85<br><small>（夜间 ≥ 0.80）</small></td><td class="num">≥ 0.92</td><td>12,000 帧标注集；分白天/夜间/逆光/遮挡分别报数</td></tr>
+<tr><td class="k">合规 · HAZOP 单节点</td><td class="num">3–5 人日</td><td class="num">≤ 0.5 人日（初稿）</td><td class="num">≤ 0.3 人日</td><td>10 节点计时；专家修改量 &lt; 40%；引用覆盖率 100%</td></tr>
+<tr><td class="k">合规 · HAZOP 编制总周期</td><td class="num">数周–数月</td><td class="num">↓ ≥ 70%</td><td class="num">↓ 85%</td><td>整装置一次复评的完整周期对比（含签署与会议，不只算生成时间）</td></tr>
+<tr><td class="k">合规 · SDS 差错检出</td><td class="num">约 60%</td><td class="num">≥ 95%，误报 ≤ 10%</td><td class="num">≥ 98%</td><td>200 份埋错集（8 类错误模式），召回与误报双指标</td></tr>
+<tr><td class="k">碳 · 单产品核算周期</td><td class="num">15–30 人日</td><td class="num">≤ 3 人日</td><td class="num">≤ 1 人日</td><td>3 个产品全链路核算，与人工核算偏差 ≤ 5%；因子来源分级披露</td></tr>
+<tr><td class="k">系统 · 可用性 / 时延</td><td class="num">—</td><td class="num">≥ 99.5% / p95 ≤ 8 s</td><td class="num">≥ 99.9% / ≤ 5 s</td><td>月度统计 + 50 并发压测；长文初稿走异步，不按同步口径测</td></tr>
+<tr><td class="k">系统 · AI 建议采纳率</td><td class="num">—</td><td class="num">≥ 40%</td><td class="num">≥ 65%</td><td>灰度期每周统计，驳回理由必须分类（不准/不好用/太慢/不信任）</td></tr>
+</tbody></table></div>
+<div class="box r"><span class="t">别把这三类数字混着讲</span>
+<b>验收线</b>是第 16 周要签字的，<b>生产目标</b>是转生产后一年才可能到的，<b>基线</b>是待甲方复核的口径值。
+汇报时如果只放"效率提升 88%"却不说是哪个口径、什么样本，甲方财务一眼就会质疑整份材料的可信度。
+每一条改善幅度后面都要跟上：样本量、测法、对照。</div>
+</section>
+
+<section id="dash">
+<h2><span class="num">12.2</span>KPI 看板原型（可打开、可投屏、可打印）</h2>
+<p class="lead">这是一个真实可交互的单文件 HTML，不是截图。scene 筛选、状态灯、趋势图都在里面，接上真实 API 就是生产看板。</p>
+<div class="box i"><span class="t">怎么用</span>
+① 下载下方文件，双击用浏览器打开即可投屏；② 顶部按钮按场景切换，卡片与明细联动；
+③ 需要纸质材料时直接用浏览器的"打印"——已做深色/浅色自适应；
+④ 接入真实数据只需替换 <code>KPI</code> 数组与 <code>H</code> 数组的数据源为 <code>/api/v1/kpi/summary</code>（字段定义见 03 册）。</div>
+<p><a class="btn pri" href="../dashboard.html" target="_blank">↗ 打开 KPI 看板原型（新窗口）</a>
+<a class="btn" href="../dashboard.html" download>↓ 下载该 HTML 文件</a></p>
+<div class="tw"><table>
+<thead><tr><th>看板区块</th><th>展示什么</th><th>为什么放它</th></tr></thead>
+<tbody>
+<tr><td class="k">四格 KPI 卡</td><td>当前值 + 目标值 + 变化幅度 + 状态灯</td><td>评审人 3 秒内要知道"达标没有"</td></tr>
+<tr><td class="k">场景明细行</td><td>基线 → 验收线 → 实测，并排</td><td>防止只报改善幅度不报口径</td></tr>
+<tr><td class="k">趋势图</td><td>上线前后归一化指数 + <b>对照装置虚线</b></td><td>对照组是让结论站得住的关键，必须同屏可见</td></tr>
+<tr><td class="k">系统健康表</td><td>可用性、显存、容量、漏洞、漂移、审计</td><td>运维口径与业务口径分开放，避免互相干扰</td></tr>
+<tr><td class="k">读数纪律脚注</td><td>三条：基线待复核 / 样本不足显示证据不足 / 先看数据质量</td><td>把免责写进看板本身，避免被截屏误读</td></tr>
+</tbody></table></div>
+<div class="box w"><span class="t">原型里故意留了两个"不达标"</span>
+PPE 夜间 mAP 0.78、数据质量门禁 5/6（时钟回拨），都标成黄色观察项。<b>这是有意的</b>：
+一个全绿的看板在评审时反而不可信。真实项目一定有问题，看板的价值是让问题可见、有人认领、有期限。</div>
+</section>
+
+<section id="walk">
+<h2><span class="num">12.3</span>逐场景演示走查脚本</h2>
+<p class="lead">每个场景三列：<b>点什么 → 出什么 → 观众该看到什么</b>。现场照着做，不用临场发挥。</p>
+
+<h3>场景一 · HAZOP 初稿（最主力的演示）</h3>
+<div class="tw"><table>
+<thead><tr><th>点什么</th><th>出什么</th><th>观众该看到</th></tr></thead>
+<tbody>
+<tr><td>上传 P&amp;ID（用甲方真实图纸）</td><td>位号被逐一框出，管线走向被识别</td><td>识别是<b>看得见</b>的，框选可核对</td></tr>
+<tr><td>确认节点切分</td><td>节点清单 + 边界说明（从哪到哪）</td><td>节点划分是规则+人确认的，不是黑箱</td></tr>
+<tr><td>生成偏差</td><td>引导词×参数矩阵铺开，每条带原因/后果/保护</td><td>穷举能力：人容易漏的组合它不漏</td></tr>
+<tr><td>点任意一条的"证据"</td><td>跳到原文并高亮（图纸位置或规程段落）</td><td><b>核心一击：每条都有出处</b></td></tr>
+<tr><td>切换到专家账号</td><td>逐条 accept / modify / reject，右侧显示修改量统计</td><td>人在环上，责任没有转移</td></tr>
+<tr><td>尝试导出未签署版本</td><td><b>被拒绝</b>，提示"须经签署"</td><td>合规是系统强制的，不是靠自觉</td></tr>
+</tbody></table></div>
+
+<h3>场景二 · SDS 核验</h3>
+<div class="tw"><table>
+<thead><tr><th>点什么</th><th>出什么</th><th>观众该看到</th></tr></thead>
+<tbody>
+<tr><td>批量上传 20 份 SDS（含 3 份埋错）</td><td>差异清单：字段缺失 / CAS 错 / 警示词降级 / 法规过期</td><td>机器做体力活，人是复核者</td></tr>
+<tr><td>点一条"警示词不一致"</td><td>并排显示两份 SDS 与法规要求原文</td><td>结论可核对，不是"模型说错就错"</td></tr>
+<tr><td>点"OCR 置信度低"标记</td><td>原件扫描图 + 低置信度区域高亮</td><td>系统知道自己在哪些地方不确定</td></tr>
+</tbody></table></div>
+
+<h3>场景三 · 作业票与视频</h3>
+<div class="tw"><table>
+<thead><tr><th>点什么</th><th>出什么</th><th>观众该看到</th></tr></thead>
+<tbody>
+<tr><td>打开实时看板</td><td>6 路画面 + 右下角事件流滚动</td><td>结构化事件而非原始视频跨区</td></tr>
+<tr><td>投一张故意违规的票（气体检测超时）</td><td>2–3 分钟内告警推送，带条款号与票号</td><td>规则引擎判定，可解释、可追溯</td></tr>
+<tr><td>播放一段未戴安全帽的视频</td><td>框选 + 置信度 + 位置 + 时间，推送到值班</td><td>时延可测（大屏显示秒表）</td></tr>
+<tr><td>故意不签收</td><td>10 分钟后自动升级到上一级</td><td>闭环有牙齿，不会静默丢弃</td></tr>
+</tbody></table></div>
+
+<h3>场景四 · 灰箱软测量（重点是"拒答"）</h3>
+<div class="tw"><table>
+<thead><tr><th>点什么</th><th>出什么</th><th>观众该看到</th></tr></thead>
+<tbody>
+<tr><td>正常工况曲线</td><td>软测量值 + 置信区间带 + 化验真值点</td><td>区间覆盖率看起来是真的（真值落在带内）</td></tr>
+<tr><td>切到机理与纯数据对照</td><td>三条线并列，误差数字</td><td>灰箱赢两个基线——这是"凭什么信它"的答案</td></tr>
+<tr><td><b>拖到一个超量程/跨装置的工况</b></td><td><b>数值消失，显示"超出适用域，请转人工判断"</b></td><td><b>全场最有说服力的一刻：它知道自己不知道</b></td></tr>
+<tr><td>点拒答详情</td><td>马氏距离、集成分歧、残差是否顶到限幅</td><td>拒答有量化依据，不是随机罢工</td></tr>
+</tbody></table></div>
+
+<h3>场景五 · 安全边界（给安全与信息部门的专场）</h3>
+<div class="tw"><table>
+<thead><tr><th>点什么</th><th>出什么</th><th>观众该看到</th></tr></thead>
+<tbody>
+<tr><td>展示拓扑图与防火墙策略导出</td><td>入站至 OT 全拒；DMZ 单向摆渡</td><td>架构上就不可能写</td></tr>
+<tr><td>展示 OT 抓包结果</td><td>24 小时零 Write / 零 MethodCall</td><td>用证据说话，不是承诺</td></tr>
+<tr><td>展示权限矩阵</td><td>无人拥有 DCS 写权限凭据</td><td>连实施方自己都写不了</td></tr>
+<tr><td>播放回滚演练录像/计时表</td><td>12 分钟完成，人工流程始终可用</td><td>出事能退回去，且退回不影响生产</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="riskexp">
+<h2><span class="num">12.4</span>预期效果里最该讲的一句实话</h2>
+<div class="box i"><span class="t">给甲方的核心表述（建议原话使用）</span>
+"这套系统不会替你们做决定，也不会替任何人签字。它做的是三件原本靠人熬夜做的事：
+<b>把散在几千份文件里的依据找出来、把人容易漏的组合穷举完、把每次结论的出处摆到面前</b>。
+判断、定级、签署和追责，仍然是人来做——但人的时间从翻图纸回到了做判断上。
+它的价值不在于准确率多高，而在于<b>它知道自己哪里不准，并且会告诉你</b>。"</div>
+<div class="box w"><span class="t">同时要主动说明的三个边界</span>
+① <b>低频事件说服力有限</b>：非计划停机、事故这类事件 3 个月样本做不出显著性，需要 6 个月以上；<br>
+② <b>知识库只覆盖已入库资料</b>：甲方没提供、已过期、或仅存在于老师傅经验里的知识，系统不知道，也不会假装知道；<br>
+③ <b>收益大头难以入账</b>：省人天可算，避免的停工与事故只能按期望值论证，财务口径需要提前对齐（详见 10 册）。
+</div>
+</section>
+
+</main>
+</div>
+<footer><div class="fl">
+本文件为《化工行业 AI 落地 PoC 交付包》分册之一，随包共 <b>19 份</b>（技术分册 13 份 00–12 + 甲方回传表单 6 份 F1–F6）。文中 KPI 基线值引自项目前期公开口径，<b>开工前须以甲方近 12 个月真实数据复核</b>；预算与算力为量级估算，采购前须询价；涉及工艺安全、功能安全（SIS）、合规结论的内容须由甲方持证工程师与法务复核签署后方可执行。
+</div><div class="fl" style="margin-top:10px">Copyright © 2026 CHQ Company. All rights reserved. Author &amp; Principal Architect: Richard Chen</div>
+</footer>
+<script>
+(function(){
+  var hosts=document.getElementById('localtoc'); if(!hosts) return;
+  var hs=[]; document.querySelectorAll('main h2,main h3').forEach(function(h){
+    if(!h.id){ h.id='s'+Math.random().toString(36).slice(2,8); }
+    hs.push(h);
+  });
+  if(!hs.length){ hosts.innerHTML='<small style="padding:0 8px">—</small>'; return; }
+  var out=[];
+  hs.forEach(function(h){
+    var t=(h.textContent||'').replace(/\s+/g,' ').trim();
+    var a=document.createElement('a');
+    a.href='#'+h.id; a.textContent=t;
+    if(h.tagName==='H3') a.className='lv3';
+    hosts.appendChild(a);
+  });
+})();
+</script>
+<script>window.__GATE_BASE__='../';</script>
+<script src="../assets/js/auth.js"></script>
+<script>CHQAuth.requireAuth();</script>
+</body>
+</html>
