@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F1 甲方需求确认书（可填写·可签署）</title>
+
+<link rel="stylesheet" href="assets/common.css">
+<style>
+/* ===== 表单专用 ===== */
+.fm-note{background:#fffaf1;border:1px solid #f3d9a6;border-left:4px solid #b45309;
+  border-radius:10px;padding:12px 15px;margin:0 0 18px;font-size:13px;color:#5b6b82}
+.fm-note b{color:#8a4b06}
+.fm-note ol{margin:8px 0 0;padding-left:20px}
+.fm-note li{margin:3px 0}
+td.f,th.f{background:#fff}
+td.f[contenteditable]:focus,th.f[contenteditable]:focus{background:#fffbe9;
+  outline:2px solid #1a7f8c;outline-offset:-2px}
+td.f[contenteditable]:empty:before{content:attr(data-ph);color:#a9b6c6;font-size:12px}
+tr.sum td{background:#f0f5fa;font-weight:700}
+tr.sum td.f{background:#f7fbff}
+.sign{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin:16px 0}
+.sign .b{border:1px solid #e2e8f0;border-radius:10px;padding:13px 14px;background:#fbfcfe}
+.sign .b .r{font-size:12px;color:#5b6b82;margin-bottom:22px}
+.sign .b .l{font-size:11.5px;color:#5b6b82;border-top:1px solid #cbd5e1;padding-top:6px}
+.sign .b .box{height:34px;border-bottom:1px solid #94a3b8;margin-bottom:4px}
+.idh{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 16px;
+  background:#f4f8fd;border:1px solid #dbe7f4;border-radius:10px;padding:14px 16px;margin:14px 0}
+.idh .it{font-size:12px;color:#5b6b82}
+.idh .it .v{display:block;min-height:22px;border-bottom:1px solid #94a3b8;margin-top:3px}
+.tools{position:sticky;top:47px;z-index:40;background:#fff;border:1px solid #e2e8f0;
+  border-radius:9px;padding:8px 12px;margin:0 0 16px;display:flex;gap:8px;flex-wrap:wrap;
+  align-items:center;font-size:12.5px}
+.tools .sp{margin-left:auto;color:#5b6b82}
+.saved{color:#15803d;font-weight:700}
+.concl{border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;background:#fbfcfe;margin:14px 0}
+.concl .row{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:13px}
+.concl .row .k{width:118px;flex:none;font-weight:700;color:#0f4c81}
+.concl .row .v{flex:1;min-height:22px;border-bottom:1px solid #94a3b8}
+textarea.ta{width:100%;min-height:74px;border:1px solid #cbd5e1;border-radius:8px;
+  padding:9px 11px;font-family:inherit;font-size:13px;line-height:1.8;resize:vertical;color:#101725}
+textarea.ta:focus{outline:2px solid #1a7f8c;outline-offset:-1px}
+@media print{
+  .tools{display:none!important}
+  .fm-note{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  td.f,th.f,.idh .it .v,.concl .row .v,.sign .b .box{border-color:#999!important}
+  textarea.ta{border:1px solid #999}
+  .sign .b{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+<div class="crumb"><a href="00-readme.html">PoC 交付包</a> / <span>F1 甲方需求确认书</span></div>
+<div class="topacts"><a class="btn" href="../main.html">← 总览</a>
+<a class="btn" href="00-readme.html">总纲</a>
+<a class="btn" href="12-impact.html">预期效果</a>
+<button class="btn pri" onclick="window.print()">打印 / 存 PDF</button>
+</div></div></div>
+<div class="wrap">
+<nav class="toc"><h4>技术分册</h4>
+<a href="00-readme.html" title="包结构·依赖关系·最小可用集·评审材料取舍">00 总纲 README</a>
+<a href="01-scope.html" title="场景优先级评分·PoC边界·KPI基线·对照组设计">01 立项·范围·基线</a>
+<a href="02-srs.html" title="FR/NFR 逐条编号·每条可验证验收条件">02 需求规格 SRS</a>
+<a href="03-data-contract.html" title="Schema·OPC UA节点表·单位制·质量门禁">03 数据字典与接口契约</a>
+<a href="04-architecture.html" title="四层网络隔离·版本矩阵·容量与算力测算">04 系统架构与部署设计</a>
+<a href="05-model.html" title="灰箱残差·训练切分·适用域与拒答">05 模型与算法方案</a>
+<a href="06-safety-hazop.html" title="SIS只读约束·等保/62443·红线清单">06 安全·合规·HAZOP</a>
+<a href="07-wbs.html" title="逐周任务·里程碑·关键路径·人力曲线">07 实施计划 16 周 WBS</a>
+<a href="08-testing.html" title="单元/集成/性能/对抗·金标准集构造">08 测试验证与用例</a>
+<a href="09-ops-rollback.html" title="上线检查单·灰度·回滚触发·值守表">09 部署运维与回滚</a>
+<a href="10-budget-roi.html" title="A/B/C三档·漏算成本·ROI敏感性">10 预算·ROI·资源</a>
+<a href="11-demo-signoff.html" title="15分钟分镜·三个高光片段·签字页">11 演示脚本与验收模板</a>
+<a href="12-impact.html" title="量化对比·KPI看板原型·走查脚本">12 预期效果展示</a>
+<h4 style="margin-top:10px">甲方回传表单</h4>
+<a href="f1-confirmation.html" style="background:#e7f0f9;font-weight:700" title="★可填写·范围与6场景需求勾选·签字">F1 甲方需求确认书</a>
+<a href="f2-data-handover.html" title="★可填写·数据批次·OPC UA点表·窗口申请">F2 数据交接与联调申请单</a>
+<a href="f3-test-record.html" title="★可填写·逐条判定·缺陷登记·回归">F3 测试用例执行记录表</a>
+<a href="f4-risk-waiver.html" title="★可填写·红线偏离·补偿措施·审批">F4 风险接受与例外申请单</a>
+<a href="f5-uat-report.html" title="★可填写·场景走查·KPI实测·结论">F5 UAT 用户验收测试报告</a>
+<a href="f6-signoff.html" title="★可填写·交付物清点·尾项·多方会签">F6 项目验收签署单</a>
+<h4 style="margin-top:12px">本册目录</h4>
+<div id="localtoc"><small style="padding:0 8px">加载中…</small></div>
+</nav>
+<main>
+<div class="cover">
+<span class="tag">FORM 01 / 甲方回传</span>
+<h1>甲方需求确认书</h1>
+<p class="sub">PoC 需求基线的唯一入口：把「做什么、做到什么程度、谁来配合」一次性写死，签署后即成为 02 分册 SRS 与 F5/UAT 的判定依据。</p>
+<div class="meta"><span><b>版本</b>：V1.0</span><span><b>填写方</b>：甲方项目组</span><span><b>回传时限</b>：Kickoff 前 5 个工作日</span><span><b>密级</b>：商密</span></div>
+</div>
+<div class="tools">
+<button class="btn pri" onclick="window.print()">打印 / 导出 PDF（签字版）</button>
+<button class="btn" onclick="POC_CLR()">清空本页填写</button>
+<span class="sp" id="saveTip">填写内容仅保存在你本机浏览器，不会上传</span>
+</div>
+
+<section>
+<h2><span class="num">F1.0</span>填写说明与法律效力</h2>
+<div class="fm-note"><b>填表前请先看这 5 条</b><ol><li>本表是 PoC 的<b>需求基线</b>：一经双方签署，11 份技术分册中的范围以本表为准；后续新增需求走变更流程（F4 例外申请单），不再免费纳入本期。</li><li>所有单元格可直接点击填写，内容自动存于你本机浏览器；<b>正式提交请点右上「打印 / 导出 PDF」并加盖公章</b>回传。</li><li>带 <span class="chip st">必须</span> 标记的项为开工前置条件，空缺则该场景不启动，不算乙方延期。</li><li>凡涉及工艺安全联锁、SIS 设定值修改、动火 / 受限空间作业票放行的需求，本表<b>不构成授权</b>，须另行走甲方变更管理与 MOC 流程。</li><li>不确定的项请写「待定」并注明责任人，不要留空——留空会被默认理解为「本期不做」。</li></ol></div>
+<div class="idh"><div class="it">项目名称<span class="v" contenteditable="true" data-ph="如：XX 化工 AI 落地 PoC 一期"></span></div><div class="it">甲方单位全称<span class="v" contenteditable="true" data-ph="与公章一致"></span></div><div class="it">甲方项目负责人 / 电话<span class="v" contenteditable="true" data-ph="姓名 + 手机"></span></div><div class="it">乙方单位全称<span class="v" contenteditable="true" data-ph="与合同一致"></span></div><div class="it">乙方项目负责人 / 电话<span class="v" contenteditable="true" data-ph="姓名 + 手机"></span></div><div class="it">填表日期<span class="v" contenteditable="true" data-ph="YYYY-MM-DD"></span></div><div class="it">计划 Kickoff 日期<span class="v" contenteditable="true" data-ph="YYYY-MM-DD"></span></div><div class="it">合同 / 立项编号<span class="v" contenteditable="true" data-ph="如有"></span></div></div>
+</section>
+
+<section>
+<h2><span class="num">F1.1</span>场景优先级确认（对应 01 分册评分模型）</h2>
+<p class="lead">请对六个场景逐项确认「本期做 / 本期不做」，并给出甲方侧的<b>业务归口部门</b>与<b>数据责任人</b>。
+评分列由乙方按 01 分册公式预填，甲方只需核对并调整权重倾向。</p>
+<div class="tw"><table>
+<thead><tr>
+<th class="f">场景</th><th class="f">原文依据</th><th class="f">业务归口部门</th>
+<th class="f">甲方数据责任人</th><th class="f">本期是否纳入</th><th class="f">甲方期望优先级</th>
+<th class="f">甲方补充约束 / 备注</th></tr></thead>
+<tbody>
+<tr><td class="f" data-ph="">材料与配方研发</td><td class="f" data-ph="">L15-L25：研发周期 5-8 年→1 年内；配方效率↑400 倍</td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td></tr>
+<tr><td class="f" data-ph="">工艺与装置优化</td><td class="f" data-ph="">L26-L29：能耗↓4.2%、收率↑1.6%、停机↓45%</td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td></tr>
+<tr><td class="f" data-ph="">安全环保</td><td class="f" data-ph="">L40-L42、L80-L87：视觉巡检 + 气体监测，漏检趋近零</td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td></tr>
+<tr><td class="f" data-ph="">合规文档与知识库</td><td class="f" data-ph="">L43-L45、L57：HAZOP 效率↑八成，MSDS 两周→两天</td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td></tr>
+<tr><td class="f" data-ph="">供应链与质检</td><td class="f" data-ph="">L52：一次合格率 92%→99.6%，主原料单耗↓8%</td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td></tr>
+<tr><td class="f" data-ph="">低碳绿色化工</td><td class="f" data-ph="">L46-L48、L140：碳因子嵌入配方，碳强度↓12%</td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td></tr>
+</tbody></table></div>
+<div class="box w"><span class="t">本期场景数量与资源的关系（请如实评估）</span>
+若勾选 3 个及以上场景，16 周 WBS（07 分册）须延长或追加人力；乙方将在 5 个工作日内回报排期影响。
+甲方若坚持「多场景 + 原工期」，须在 F4 中登记为已接受的风险。</div>
+</section>
+
+<section>
+<h2><span class="num">F1.2</span>组织画像与主体路径确认</h2>
+<p class="lead">对应原文「三类主体」判断（L56-L77）。路径不同，起步方式与投入量级差异很大，请如实勾选。</p>
+<div class="tw"><table>
+<thead><tr><th class="f" style="width:22%">主体类型（单选）</th><th class="f" style="width:20%">原文建议切入方式</th>
+<th class="f" style="width:16%">是否符合</th><th class="f">甲方实际情况说明（人员规模 / 现有系统 / 预算量级）</th></tr></thead>
+<tbody>
+<tr><td class="f" data-ph="">小微企业（无中试装置）</td><td class="f" data-ph="">合规文档 + 知识库；轻量工具、按需订阅</td><td class="f"></td><td class="f"></td></tr>
+<tr><td class="f" data-ph="">研发科创企业</td><td class="f" data-ph="">配方优化 + 分子筛选；文献 + 小批量实验</td><td class="f"></td><td class="f"></td></tr>
+<tr><td class="f" data-ph="">带中试 / 生产装置企业</td><td class="f" data-ph="">安全预警 + 工艺仿真；单点验证再扩展</td><td class="f"></td><td class="f"></td></tr>
+</tbody></table></div>
+<h3>现有信息化底座（决定集成工作量，逐项勾选并填写版本）</h3>
+<div class="tw"><table>
+<thead><tr><th class="f">系统类别</th><th class="f">是否已有</th><th class="f">厂商 / 版本</th>
+<th class="f">可否提供接口</th><th class="f">数据可回溯年限</th><th class="f">备注（部署位置 / 授权限制）</th></tr></thead>
+<tbody>
+<tr><td class="f" data-ph="">DCS / PLC</td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td></tr>
+<tr><td class="f" data-ph="">SIS / 安全联锁</td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td></tr>
+<tr><td class="f" data-ph="">OPC UA / OPC DA 网关</td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td></tr>
+<tr><td class="f" data-ph="">MES</td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td></tr>
+<tr><td class="f" data-ph="">ERP</td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td></tr>
+<tr><td class="f" data-ph="">LIMS / 实验室系统</td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td></tr>
+<tr><td class="f" data-ph="">EHS / 双重预防机制平台</td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td></tr>
+<tr><td class="f" data-ph="">文档 / 知识库（SharePoint、WPS 等）</td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td></tr>
+<tr><td class="f" data-ph="">视频监控 / 气体检测</td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td></tr>
+<tr><td class="f" data-ph="">历史数据库（PI / 时序库）</td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td></tr>
+</tbody></table></div>
+</section>
+
+<section>
+<h2><span class="num">F1.3</span>KPI 基线与验收线确认（最关键的一张表）</h2>
+<div class="box r"><span class="t">这张表不填实，验收一定扯不清</span>
+02/08/12 分册里的基线值是<b>行业引用口径</b>（原文案例），不是你的产线数据。请填写甲方自有近 12 个月的真实值；
+确实取不到的，写「不可得」并说明——该 KPI 即降级为「观察项」，不作为验收判定依据。</div>
+<div class="tw"><table><thead><tr><th class="f" style="width:16%" data-ph="">KPI 名称</th><th class="f" style="width:6%" data-ph="">单位</th><th class="f" style="width:14%" data-ph="">行业参考值（原文）</th><th class="f" style="width:15%" data-ph="">甲方近 12 个月实测基线</th><th class="f" style="width:13%" data-ph="">PoC 验收目标值</th><th class="f" style="width:16%" data-ph="">数据来源系统 / 报表</th><th class="f" style="width:10%" data-ph="">取数责任人</th><th class="f" style="width:10%" data-ph="">是否可作验收依据</th></tr></thead><tbody><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr></tbody></table></div>
+<h3>对比组设计（避免"改善"其实是别的因素造成的）</h3>
+<div class="tw"><table>
+<thead><tr><th class="f">场景</th><th class="f">对照方式（同装置历史同期 / 平行装置 / 人工组）</th>
+<th class="f">对照窗口</th><th class="f">需排除的干扰因素（检修、换牌号、季节等）</th></tr></thead>
+<tbody><tr><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td></tr>
+<tr><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td></tr>
+<tr><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td></tr>
+</tbody></table></div>
+</section>
+
+<section>
+<h2><span class="num">F1.4</span>功能需求逐条确认（对应 02 分册 FR-xx）</h2>
+<p class="lead">请逐条给出「必须 / 期望 / 不做」。判定为「必须」的条目将 100% 进入 UAT（F5）逐条验签。</p>
+<div class="tw"><table><thead><tr><th class="f" style="width:10%" data-ph="">需求编号</th><th class="f" style="width:30%" data-ph="">需求简述（见 02 分册）</th><th class="f" style="width:12%" data-ph="">甲方判定<br>必须/期望/不做</th><th class="f" style="width:20%" data-ph="">业务理由</th><th class="f" style="width:16%" data-ph="">验收方式<br>演示/数据比对/签字</th><th class="f" style="width:12%" data-ph="">甲方确认人</th></tr></thead><tbody><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr></tbody></table></div>
+<h3>非功能需求确认</h3>
+<div class="tw"><table><thead><tr><th class="f" style="width:22%" data-ph="">NFR 项</th><th class="f" style="width:22%" data-ph="">02 分册建议值</th><th class="f" style="width:20%" data-ph="">甲方要求值</th><th class="f" style="width:36%" data-ph="">差异处理意见</th></tr></thead><tbody><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2><span class="num">F1.5</span>边界、外部依赖与时间约束</h2>
+<h3>本期明确不做（Out of Scope）确认</h3>
+<div class="tw"><table><thead><tr><th class="f">乙方建议排除项</th><th class="f">甲方是否认可</th><th class="f">如不认可，请说明纳入理由与资源承诺</th></tr></thead><tbody>
+<tr><td class="f" data-ph="">任何对 SIS / 安全联锁的写入与设定值修改</td><td class="f"></td><td class="f"></td></tr>
+<tr><td class="f" data-ph="">AI 直接放行动火、受限空间等高危作业票</td><td class="f"></td><td class="f"></td></tr>
+<tr><td class="f" data-ph="">SDS / HAZOP 文档直接用于监管报送（仅出初稿，须持证人员签署）</td><td class="f"></td><td class="f"></td></tr>
+<tr><td class="f" data-ph="">装置控制回路的无人值守闭环投用</td><td class="f"></td><td class="f"></td></tr>
+<tr><td class="f" data-ph="">历史纸质档案的全量数字化（本期仅抽样批次）</td><td class="f"></td><td class="f"></td></tr>
+</tbody></table></div>
+<h3>甲方需提供的资源与配合</h3>
+<div class="tw"><table><thead><tr><th class="f" style="width:20%" data-ph="">资源项</th><th class="f" style="width:34%" data-ph="">具体要求</th><th class="f" style="width:12%" data-ph="">责任人</th><th class="f" style="width:16%" data-ph="">承诺到位日期</th><th class="f" style="width:18%" data-ph="">逾期影响</th></tr></thead><tbody><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr></tbody></table></div>
+<h3>时间窗约束</h3>
+<div class="concl"><div class="row"><div class="k">不可停机窗口</div><div class="v" contenteditable="true" data-ph="如：每月 25 日至月底不得介入生产网"></div></div><div class="row"><div class="k">可联调时段</div><div class="v" contenteditable="true" data-ph="如：工作日 9:00-11:30，需提前 2 个工作日报备"></div></div><div class="row"><div class="k">关键评审会日期</div><div class="v" contenteditable="true" data-ph="如：HAZOP 评审会、安委会日期"></div></div><div class="row"><div class="k">其他硬约束</div><div class="v" contenteditable="true" data-ph="如：等保测评窗口、 audit 期间禁止变更"></div></div></div>
+</section>
+
+<section>
+<h2><span class="num">F1.6</span>确认结论与会签</h2>
+<div class="concl"><div class="row"><div class="k">本期确认纳入场景</div><div class="v" contenteditable="true" data-ph="（填场景编号与名称）"></div></div><div class="row"><div class="k">本期明确排除项</div><div class="v" contenteditable="true" data-ph="（填关键排除项）"></div></div><div class="row"><div class="k">甲方承诺资源到位日</div><div class="v" contenteditable="true" data-ph="YYYY-MM-DD"></div></div><div class="row"><div class="k">乙方排期承诺</div><div class="v" contenteditable="true" data-ph="（填 Kickoff 与关键里程碑日期）"></div></div><div class="row"><div class="k">未决事项及关闭时限</div><div class="v" contenteditable="true" data-ph="（填事项 + 责任人 + 日期）"></div></div><div class="row" style="display:block"><div class="k" style="margin-bottom:6px">甲方补充说明 / 特别要求</div><textarea class="ta" placeholder="请在此填写（打印时为手写区）"></textarea></div></div>
+<div class="sign"><div class="b"><div class="r">甲方项目负责人</div>
+<div class="box"></div><div class="l">签字</div>
+<div class="box" style="height:auto;border-bottom:none;margin-top:10px"></div><div class="l">日期：　　年　月　日</div></div><div class="b"><div class="r">甲方技术归口（工艺 / 设备）</div>
+<div class="box"></div><div class="l">签字</div>
+<div class="box" style="height:auto;border-bottom:none;margin-top:10px"></div><div class="l">日期：　　年　月　日</div></div><div class="b"><div class="r">甲方安全总监 / EHS</div>
+<div class="box"></div><div class="l">签字</div>
+<div class="box" style="height:auto;border-bottom:none;margin-top:10px"></div><div class="l">日期：　　年　月　日（涉安全场景必签）</div></div><div class="b"><div class="r">甲方信息化负责人</div>
+<div class="box"></div><div class="l">签字</div>
+<div class="box" style="height:auto;border-bottom:none;margin-top:10px"></div><div class="l">日期：　　年　月　日</div></div><div class="b"><div class="r">甲方法务 / 合规</div>
+<div class="box"></div><div class="l">签字</div>
+<div class="box" style="height:auto;border-bottom:none;margin-top:10px"></div><div class="l">日期：　　年　月　日（涉数据与合规必签）</div></div><div class="b"><div class="r">乙方项目负责人</div>
+<div class="box"></div><div class="l">签字</div>
+<div class="box" style="height:auto;border-bottom:none;margin-top:10px"></div><div class="l">日期：　　年　月　日</div></div></div>
+<p style="margin-top:14px"><small>签署即表示双方确认本表内容为 PoC 需求基线；变更须以 F4《风险接受与例外申请单》或书面变更单提出，
+经上述同等级别签署后生效。</small></p>
+</section>
+
+</main>
+</div>
+<footer><div class="fl">
+本表为《化工行业 AI 落地 PoC 交付包》甲方回传表单之一（F1–F6）。填写内容仅存于填写人本机浏览器
+（localStorage），不上传任何服务器；正式提交请使用「打印 / 导出 PDF」后加盖公章回传。
+表中涉及工艺安全、功能安全（SIS）、合规结论的判定须由甲方持证工程师与法务复核签署后方可执行。
+</div><div class="fl" style="margin-top:10px">Copyright © 2026 CHQ Company. All rights reserved. Author &amp; Principal Architect: Richard Chen</div>
+</footer>
+
+<script>
+(function(){
+  var key='poc_form_'+document.location.pathname.split('/').pop();
+  var eds=[];
+  document.querySelectorAll('td.f,th.f').forEach(function(td){
+    td.setAttribute('contenteditable','true'); td.spellcheck=false;
+    eds.push(td);
+  });
+  function save(){
+    var d={}; eds.forEach(function(td,i){ d[i]=td.innerHTML; });
+    document.querySelectorAll('textarea.ta').forEach(function(t,i){ d['ta'+i]=t.value; });
+    try{ localStorage.setItem(key, JSON.stringify(d)); flash(); }catch(e){}
+  }
+  function load(){
+    var s=null; try{ s=localStorage.getItem(key); }catch(e){}
+    if(!s) return;
+    var d=JSON.parse(s);
+    eds.forEach(function(td,i){ if(d[i]!==undefined&&d[i]!=='') td.innerHTML=d[i]; });
+    document.querySelectorAll('textarea.ta').forEach(function(t,i){
+      if(d['ta'+i]!==undefined) t.value=d['ta'+i]; });
+  }
+  function flash(){
+    var el=document.getElementById('saveTip'); if(!el) return;
+    el.textContent='已自动保存到本机 '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});
+    el.className='saved';
+    setTimeout(function(){ el.textContent='填写内容仅保存在你本机浏览器，不会上传'; el.className=''; },2600);
+  }
+  window.POC_CLR=function(){
+    if(!confirm('确定清空本页所有已填内容？此操作不可撤销。')) return;
+    try{ localStorage.removeItem(key); }catch(e){}
+    document.location.reload();
+  };
+  document.addEventListener('input',function(){ clearTimeout(window.__t); window.__t=setTimeout(save,600); });
+  load();
+})();
+</script>
+<script>window.__GATE_BASE__='../';</script>
+<script src="../assets/js/auth.js"></script>
+<script>CHQAuth.requireAuth();</script>
+</body>
+</html>
