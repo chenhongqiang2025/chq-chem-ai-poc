@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模型与算法方案 | PoC 交付包</title>
+<link rel="stylesheet" href="assets/common.css">
+<style>@media print{ .topbar{display:none!important} }</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+<div class="crumb"><a href="00-readme.html">PoC 交付包</a> / <span>模型与算法方案</span></div>
+<div class="topacts"><a class="btn" href="../main.html">← 总览</a>
+<a class="btn" href="00-readme.html">总纲</a>
+<a class="btn" href="12-impact.html">预期效果</a>
+<button class="btn pri" onclick="window.print()">打印 / 存 PDF</button>
+</div></div></div>
+<div class="wrap">
+<nav class="toc"><h4>技术分册</h4><a href="00-readme.html">00 总纲 README</a><a href="01-scope.html">01 立项·范围·基线</a><a href="02-srs.html">02 需求规格 SRS</a><a href="03-data-contract.html">03 数据字典与接口契约</a><a href="04-architecture.html">04 系统架构与部署设计</a><a href="05-model.html" style="background:#e7f0f9;font-weight:700">05 模型与算法方案</a><a href="06-safety-hazop.html">06 安全·合规·HAZOP</a><a href="07-wbs.html">07 实施计划 16 周 WBS</a><a href="08-testing.html">08 测试验证与用例</a><a href="09-ops-rollback.html">09 部署运维与回滚</a><a href="10-budget-roi.html">10 预算·ROI·资源</a><a href="11-demo-signoff.html">11 演示脚本与验收模板</a><a href="12-impact.html">12 预期效果展示</a><h4 style="margin-top:10px">甲方回传表单</h4><a href="f1-confirmation.html">F1 甲方需求确认书</a><a href="f2-data-handover.html">F2 数据交接与联调申请单</a><a href="f3-test-record.html">F3 测试用例执行记录表</a><a href="f4-risk-waiver.html">F4 风险接受与例外申请单</a><a href="f5-uat-report.html">F5 UAT 用户验收测试报告</a><a href="f6-signoff.html">F6 项目验收签署单</a><h4 style="margin-top:12px">本册目录</h4><div id="localtoc"><small style="padding:0 8px">加载中…</small></div></nav>
+<main>
+<div class="cover">
+<span class="tag">BOOK 05 / 13</span>
+<h1>模型与算法方案</h1>
+<p class="sub">六场景算法路线与基线对照、灰箱残差结构、防泄漏切分、适用域拒答、模型卡与再训练触发。</p>
+<div class="meta"><span><b>版本</b>：V1.0</span><span><b>分册</b>：05 / 13</span><span><b>责任人</b>：算法负责人 + 工艺专家</span><span><b>依赖</b>：03 数据就绪</span><span><b>输出</b>：算法方案 + 模型卡模板</span></div>
+</div>
+
+
+<section id="route">
+<h2><span class="num">05.1</span>六场景算法路线与基线对照</h2>
+<div class="tw"><table>
+<thead><tr><th>场景</th><th>路线</th><th>必打的笨基线</th><th>验收对照</th></tr></thead><tbody>
+<tr><td class="k">合规文档 HAZOP/SDS</td><td>RAG + 引导词×参数穷举 + 引用回读；埋错集核验</td><td>关键词检索 / 规则模板</td><td>召回/误报/引用覆盖率优于基线</td></tr>
+<tr><td class="k">安全环保视觉</td><td>目标检测/PPE/烟火识别，按白天/夜间/逆光/遮挡分别报数</td><td>人工目视 + 规则告警</td><td>mAP、误报路/天、时延</td></tr>
+<tr><td class="k">工艺软测量</td><td>灰箱：机理模型 + 残差模型；带置信区间</td><td>纯机理、纯数据两条基线</td><td>离线 MAE 优于双基线，在线误差 ≤3%</td></tr>
+<tr><td class="k">设备健康度</td><td>时序特征 + 劣化趋势预警</td><td>阈值告警</td><td>历史故障回溯提前 ≥7 天预警率 ≥60%</td></tr>
+<tr><td class="k">配方/研发</td><td>表征 + 性能预测 + 多目标排序（二期）</td><td>单因素/随机筛选</td><td>Top 命中、信息增益排序</td></tr>
+<tr><td class="k">供应链碳</td><td>批次血缘 + 因子分级核算 + 异常归因（二期）</td><td>人工台账核算</td><td>核算偏差 ≤5%，因子可下钻</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="graybox">
+<h2><span class="num">05.2</span>灰箱「机理 + 残差」结构</h2>
+<div class="flow">
+<div class="step"><div class="h">机理基线</div>由工艺方程/物料衡算给出基准估计，保留可解释的物理边界。
+<div class="io"><b>输入</b>工艺参数与物性　<b>输出</b>机理基线值</div></div>
+<div class="step"><div class="h">残差模型</div>学习机理未覆盖的偏差（原料、工况、设备状态），输出残差修正与置信区间。
+<div class="io"><b>输入</b>历史标定数据　<b>输出</b>修正量 + 区间</div></div>
+<div class="step"><div class="h">合成与约束</div>结果受物理量程与适用域约束；超域不硬给数，转人工判断。
+<div class="io"><b>卡点</b>区间覆盖率 ≈90%，域外拒答 ≥90%</div></div>
+</div>
+</section>
+
+<section id="split">
+<h2><span class="num">05.3</span>数据切分与防泄漏</h2>
+<ul>
+<li>按时间 / 装置切分，不做随机打散；训练区间与验证区间不重叠，相邻时段不跨集。</li>
+<li>同装置复评、同批次样本不得同时进训练与测试；金标准集由业务专家独立标注。</li>
+<li>停开车段、换牌号时段单独打标，不混入稳态样本。</li>
+</ul>
+</section>
+
+<section id="ad">
+<h2><span class="num">05.4</span>适用域判定与拒答</h2>
+<div class="tw"><table>
+<thead><tr><th>信号</th><th>判定</th></tr></thead><tbody>
+<tr><td class="k">马氏距离/域内距离</td><td>超训练适用域阈值 → 不可信</td></tr>
+<tr><td class="k">集成分歧</td><td>机理与残差/多模型分歧过大 → 转人工</td></tr>
+<tr><td class="k">残差顶到限幅</td><td>残差触边界 → 标记域外，不出确定性数值</td></tr>
+</tbody></table></div>
+<div class="box g"><span class="t">拒答是能力，不是故障</span>超适用域样本显示"超出适用域，请转人工判断"，并给出拒答依据（距离/分歧/限幅）；域外样本拒答率 ≥90%。</div>
+</section>
+
+<section id="modelcard">
+<h2><span class="num">05.5</span>不确定性、模型卡与再训练触发</h2>
+<ul>
+<li>数值结论附置信区间；区间覆盖率在验证集上核对，标称值不得夸大。</li>
+<li>每个上线模型有模型卡：版本、训练区间、适用域、指标、拒答阈值、已知局限、负责人。</li>
+<li>再训练触发：PSI &gt;0.2、域内样本占比下降、驳回率上升、漂移告警；走工单流，版本可追溯、任意结论可复现。</li>
+</ul>
+</section>
+
+</main>
+</div>
+<footer><div class="fl">本文件为《化工行业 AI 落地 PoC 交付包》分册之一，随包共 19 份（技术分册 13 份 00–12 + 甲方回传表单 6 份 F1–F6）。文中 KPI 基线值引自项目前期公开口径，<b>开工前须以甲方近 12 个月真实数据复核</b>；预算与算力为量级估算，采购前须询价；涉及工艺安全、功能安全（SIS）、合规结论的内容须由甲方持证工程师与法务复核签署后方可执行。</div><div class="fl" style="margin-top:10px">Copyright © 2026 CHQ Company. All rights reserved. Author &amp; Principal Architect: Richard Chen</div>
+</footer>
+<script>
+(function(){
+  var hosts=document.getElementById('localtoc'); if(!hosts) return;
+  var hs=[]; document.querySelectorAll('main h2,main h3').forEach(function(h){
+    if(!h.id){ h.id='s'+Math.random().toString(36).slice(2,8); }
+    hs.push(h);
+  });
+  if(!hs.length){ hosts.innerHTML='<small style="padding:0 8px">—</small>'; return; }
+  hs.forEach(function(h){
+    var t=(h.textContent||'').replace(/\s+/g,' ').trim();
+    var a=document.createElement('a');
+    a.href='#'+h.id; a.textContent=t;
+    if(h.tagName==='H3') a.className='lv3';
+    hosts.appendChild(a);
+  });
+})();
+</script>
+<script>window.__GATE_BASE__='../';</script>
+<script src="../assets/js/auth.js"></script>
+<script>CHQAuth.requireAuth();</script>
+</body>
+</html>
