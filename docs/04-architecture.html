@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>系统架构与部署设计 | PoC 交付包</title>
+<link rel="stylesheet" href="assets/common.css">
+<style>@media print{ .topbar{display:none!important} }</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+<div class="crumb"><a href="00-readme.html">PoC 交付包</a> / <span>系统架构与部署设计</span></div>
+<div class="topacts"><a class="btn" href="../main.html">← 总览</a>
+<a class="btn" href="00-readme.html">总纲</a>
+<a class="btn" href="12-impact.html">预期效果</a>
+<button class="btn pri" onclick="window.print()">打印 / 存 PDF</button>
+</div></div></div>
+<div class="wrap">
+<nav class="toc"><h4>技术分册</h4><a href="00-readme.html">00 总纲 README</a><a href="01-scope.html">01 立项·范围·基线</a><a href="02-srs.html">02 需求规格 SRS</a><a href="03-data-contract.html">03 数据字典与接口契约</a><a href="04-architecture.html" style="background:#e7f0f9;font-weight:700">04 系统架构与部署设计</a><a href="05-model.html">05 模型与算法方案</a><a href="06-safety-hazop.html">06 安全·合规·HAZOP</a><a href="07-wbs.html">07 实施计划 16 周 WBS</a><a href="08-testing.html">08 测试验证与用例</a><a href="09-ops-rollback.html">09 部署运维与回滚</a><a href="10-budget-roi.html">10 预算·ROI·资源</a><a href="11-demo-signoff.html">11 演示脚本与验收模板</a><a href="12-impact.html">12 预期效果展示</a><h4 style="margin-top:10px">甲方回传表单</h4><a href="f1-confirmation.html">F1 甲方需求确认书</a><a href="f2-data-handover.html">F2 数据交接与联调申请单</a><a href="f3-test-record.html">F3 测试用例执行记录表</a><a href="f4-risk-waiver.html">F4 风险接受与例外申请单</a><a href="f5-uat-report.html">F5 UAT 用户验收测试报告</a><a href="f6-signoff.html">F6 项目验收签署单</a><h4 style="margin-top:12px">本册目录</h4><div id="localtoc"><small style="padding:0 8px">加载中…</small></div></nav>
+<main>
+<div class="cover">
+<span class="tag">BOOK 04 / 13</span>
+<h1>系统架构与部署设计</h1>
+<p class="sub">四层网络隔离拓扑、组件版本矩阵、容器资源与容量测算、备份灾备与部署形态。</p>
+<div class="meta"><span><b>版本</b>：V1.0</span><span><b>分册</b>：04 / 13</span><span><b>责任人</b>：架构师 + IT/自动化</span><span><b>依赖</b>：03 数据字典已定</span><span><b>输出</b>：架构设计 + 部署基线（五方会审）</span></div>
+</div>
+
+
+<section id="topo">
+<h2><span class="num">04.1</span>四层网络隔离拓扑</h2>
+<p class="lead">按 ISA-95 分层映射，跨区只走 DMZ，生产数据不出甲方机房；AI 侧对 OT 与 SIS 零写入。</p>
+<div class="tw"><table>
+<thead><tr><th>层</th><th>承载内容</th><th>边界与通道</th></tr></thead><tbody>
+<tr><td class="k">L4  IT / 管理区</td><td>应用前端、签署工作流、RBAC、审计、报表、管理监控</td><td>经 DMZ 取数；不直连 OT</td></tr>
+<tr><td class="k">L3  DMZ 隔离区</td><td>检索/推理服务、模型服务、消息队列、数据摆渡</td><td>单向优先；DMZ 内不落生产全量持久数据</td></tr>
+<tr><td class="k">L2  OT 控制区</td><td>采集代理、只读订阅、时序库、数据治理</td><td>工业防火墙白名单；仅 Read/Subscribe</td></tr>
+<tr><td class="k">L1  现场 / 防爆区</td><td>仪表、DCS、视频点位、防爆设备</td><td>设备具防爆合格证；AI 无写路由</td></tr>
+</tbody></table></div>
+<div class="box r"><span class="t">硬性架构约束</span>SIS 独立网段，AI 侧无可达路由；跨区协议剥离；出口防火墙对公网默认拒绝，依赖包走内网镜像源。</div>
+</section>
+
+<section id="matrix">
+<h2><span class="num">04.2</span>组件版本矩阵（类别要求，不指定品牌）</h2>
+<div class="tw"><table>
+<thead><tr><th>组件类别</th><th>版本/形态要求</th><th>备注</th></tr></thead><tbody>
+<tr><td class="k">运行时</td><td>长期支持版 LTS；PoC 期明确 EOL 日期</td><td>镜像签名 + SBOM</td></tr>
+<tr><td class="k">时序库</td><td>满足写入 ≥50 万点/秒、1 年跨度查询 ≤3 s（NFR-P-004）</td><td>按点位规模选型</td></tr>
+<tr><td class="k">向量/检索</td><td>支持文档切片、元数据过滤、引用定位</td><td>检索范围限定已入库受控文档</td></tr>
+<tr><td class="k">模型服务</td><td>无状态、可横向扩副本；带模型卡与版本</td><td>本地部署，不出机房</td></tr>
+<tr><td class="k">消息与任务</td><td>异步队列承载长文初稿、视频事件</td><td>长文走异步，不按同步口径测时延</td></tr>
+<tr><td class="k">可观测</td><td>指标/日志/追踪三件套，留存 ≥6 个月</td><td>OTel + 日志 + 监控告警</td></tr>
+<tr><td class="k">身份与权限</td><td>MFA + RBAC，堡垒机跳转，证书年度轮换</td><td>密钥由 Vault 类托管</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="capacity">
+<h2><span class="num">04.3</span>容器资源与容量测算</h2>
+<div class="tw"><table>
+<thead><tr><th>服务</th><th>requests（建议）</th><th>limits（建议）</th><th>扩缩容</th></tr></thead><tbody>
+<tr><td class="k">采集/治理</td><td>2 vCPU / 4 GB</td><td>4 vCPU / 8 GB</td><td>按点位增量</td></tr>
+<tr><td class="k">检索服务</td><td>2 vCPU / 4 GB</td><td>4 vCPU / 8 GB</td><td>按并发</td></tr>
+<tr><td class="k">推理服务（含 GPU）</td><td>按模型显存申请</td><td>GPU 独占/共享策略明确</td><td>无状态加副本，吞吐线性 ≥80%</td></tr>
+<tr><td class="k">应用/工作流</td><td>2 vCPU / 4 GB</td><td>4 vCPU / 8 GB</td><td>按并发</td></tr>
+</tbody></table></div>
+<p><small>容量测算输入：点位数（5 千→5 万可扩）、视频路数、文档量、并发用户、保留周期；GPU/服务器/防爆设备价格随地区品牌渠道浮动，采购前询价（见 10 册）。</small></p>
+</section>
+
+<section id="dr">
+<h2><span class="num">04.4</span>备份、灾备与部署形态</h2>
+<ul>
+<li>RPO ≤ 15 min，RTO ≤ 2 h（NFR-A-003）；不可变备份，恢复演练实测。</li>
+<li>单 GPU 节点故障自动降级，不整体不可用，降级路径生效 ≤60 s。</li>
+<li>PoC 期可单机/双节点部署；生产级再按高可用与机房条件细化。</li>
+<li>全私有化部署，无公网出口；离线可运行（NFR-C-001）。</li>
+</ul>
+</section>
+
+</main>
+</div>
+<footer><div class="fl">本文件为《化工行业 AI 落地 PoC 交付包》分册之一，随包共 19 份（技术分册 13 份 00–12 + 甲方回传表单 6 份 F1–F6）。文中 KPI 基线值引自项目前期公开口径，<b>开工前须以甲方近 12 个月真实数据复核</b>；预算与算力为量级估算，采购前须询价；涉及工艺安全、功能安全（SIS）、合规结论的内容须由甲方持证工程师与法务复核签署后方可执行。</div><div class="fl" style="margin-top:10px">Copyright © 2026 CHQ Company. All rights reserved. Author &amp; Principal Architect: Richard Chen</div>
+</footer>
+<script>
+(function(){
+  var hosts=document.getElementById('localtoc'); if(!hosts) return;
+  var hs=[]; document.querySelectorAll('main h2,main h3').forEach(function(h){
+    if(!h.id){ h.id='s'+Math.random().toString(36).slice(2,8); }
+    hs.push(h);
+  });
+  if(!hs.length){ hosts.innerHTML='<small style="padding:0 8px">—</small>'; return; }
+  hs.forEach(function(h){
+    var t=(h.textContent||'').replace(/\s+/g,' ').trim();
+    var a=document.createElement('a');
+    a.href='#'+h.id; a.textContent=t;
+    if(h.tagName==='H3') a.className='lv3';
+    hosts.appendChild(a);
+  });
+})();
+</script>
+<script>window.__GATE_BASE__='../';</script>
+<script src="../assets/js/auth.js"></script>
+<script>CHQAuth.requireAuth();</script>
+</body>
+</html>
