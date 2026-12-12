@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F4 风险接受与例外申请单（可填写·可签署）</title>
+
+<link rel="stylesheet" href="assets/common.css">
+<style>
+/* ===== 表单专用 ===== */
+.fm-note{background:#fffaf1;border:1px solid #f3d9a6;border-left:4px solid #b45309;
+  border-radius:10px;padding:12px 15px;margin:0 0 18px;font-size:13px;color:#5b6b82}
+.fm-note b{color:#8a4b06}
+.fm-note ol{margin:8px 0 0;padding-left:20px}
+.fm-note li{margin:3px 0}
+td.f,th.f{background:#fff}
+td.f[contenteditable]:focus,th.f[contenteditable]:focus{background:#fffbe9;
+  outline:2px solid #1a7f8c;outline-offset:-2px}
+td.f[contenteditable]:empty:before{content:attr(data-ph);color:#a9b6c6;font-size:12px}
+tr.sum td{background:#f0f5fa;font-weight:700}
+tr.sum td.f{background:#f7fbff}
+.sign{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin:16px 0}
+.sign .b{border:1px solid #e2e8f0;border-radius:10px;padding:13px 14px;background:#fbfcfe}
+.sign .b .r{font-size:12px;color:#5b6b82;margin-bottom:22px}
+.sign .b .l{font-size:11.5px;color:#5b6b82;border-top:1px solid #cbd5e1;padding-top:6px}
+.sign .b .box{height:34px;border-bottom:1px solid #94a3b8;margin-bottom:4px}
+.idh{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 16px;
+  background:#f4f8fd;border:1px solid #dbe7f4;border-radius:10px;padding:14px 16px;margin:14px 0}
+.idh .it{font-size:12px;color:#5b6b82}
+.idh .it .v{display:block;min-height:22px;border-bottom:1px solid #94a3b8;margin-top:3px}
+.tools{position:sticky;top:47px;z-index:40;background:#fff;border:1px solid #e2e8f0;
+  border-radius:9px;padding:8px 12px;margin:0 0 16px;display:flex;gap:8px;flex-wrap:wrap;
+  align-items:center;font-size:12.5px}
+.tools .sp{margin-left:auto;color:#5b6b82}
+.saved{color:#15803d;font-weight:700}
+.concl{border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;background:#fbfcfe;margin:14px 0}
+.concl .row{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:13px}
+.concl .row .k{width:118px;flex:none;font-weight:700;color:#0f4c81}
+.concl .row .v{flex:1;min-height:22px;border-bottom:1px solid #94a3b8}
+textarea.ta{width:100%;min-height:74px;border:1px solid #cbd5e1;border-radius:8px;
+  padding:9px 11px;font-family:inherit;font-size:13px;line-height:1.8;resize:vertical;color:#101725}
+textarea.ta:focus{outline:2px solid #1a7f8c;outline-offset:-1px}
+@media print{
+  .tools{display:none!important}
+  .fm-note{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  td.f,th.f,.idh .it .v,.concl .row .v,.sign .b .box{border-color:#999!important}
+  textarea.ta{border:1px solid #999}
+  .sign .b{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+<div class="crumb"><a href="00-readme.html">PoC 交付包</a> / <span>F4 风险接受与例外申请单</span></div>
+<div class="topacts"><a class="btn" href="../main.html">← 总览</a>
+<a class="btn" href="00-readme.html">总纲</a>
+<a class="btn" href="12-impact.html">预期效果</a>
+<button class="btn pri" onclick="window.print()">打印 / 存 PDF</button>
+</div></div></div>
+<div class="wrap">
+<nav class="toc"><h4>技术分册</h4>
+<a href="00-readme.html" title="包结构·依赖关系·最小可用集·评审材料取舍">00 总纲 README</a>
+<a href="01-scope.html" title="场景优先级评分·PoC边界·KPI基线·对照组设计">01 立项·范围·基线</a>
+<a href="02-srs.html" title="FR/NFR 逐条编号·每条可验证验收条件">02 需求规格 SRS</a>
+<a href="03-data-contract.html" title="Schema·OPC UA节点表·单位制·质量门禁">03 数据字典与接口契约</a>
+<a href="04-architecture.html" title="四层网络隔离·版本矩阵·容量与算力测算">04 系统架构与部署设计</a>
+<a href="05-model.html" title="灰箱残差·训练切分·适用域与拒答">05 模型与算法方案</a>
+<a href="06-safety-hazop.html" title="SIS只读约束·等保/62443·红线清单">06 安全·合规·HAZOP</a>
+<a href="07-wbs.html" title="逐周任务·里程碑·关键路径·人力曲线">07 实施计划 16 周 WBS</a>
+<a href="08-testing.html" title="单元/集成/性能/对抗·金标准集构造">08 测试验证与用例</a>
+<a href="09-ops-rollback.html" title="上线检查单·灰度·回滚触发·值守表">09 部署运维与回滚</a>
+<a href="10-budget-roi.html" title="A/B/C三档·漏算成本·ROI敏感性">10 预算·ROI·资源</a>
+<a href="11-demo-signoff.html" title="15分钟分镜·三个高光片段·签字页">11 演示脚本与验收模板</a>
+<a href="12-impact.html" title="量化对比·KPI看板原型·走查脚本">12 预期效果展示</a>
+<h4 style="margin-top:10px">甲方回传表单</h4>
+<a href="f1-confirmation.html" title="★可填写·范围与6场景需求勾选·签字">F1 甲方需求确认书</a>
+<a href="f2-data-handover.html" title="★可填写·数据批次·OPC UA点表·窗口申请">F2 数据交接与联调申请单</a>
+<a href="f3-test-record.html" title="★可填写·逐条判定·缺陷登记·回归">F3 测试用例执行记录表</a>
+<a href="f4-risk-waiver.html" style="background:#e7f0f9;font-weight:700" title="★可填写·红线偏离·补偿措施·审批">F4 风险接受与例外申请单</a>
+<a href="f5-uat-report.html" title="★可填写·场景走查·KPI实测·结论">F5 UAT 用户验收测试报告</a>
+<a href="f6-signoff.html" title="★可填写·交付物清点·尾项·多方会签">F6 项目验收签署单</a>
+<h4 style="margin-top:12px">本册目录</h4>
+<div id="localtoc"><small style="padding:0 8px">加载中…</small></div>
+</nav>
+<main>
+<div class="cover">
+<span class="tag">FORM 04 / 双方会签</span>
+<h1>风险接受与例外申请单</h1>
+<p class="sub">偏离标准的唯一合法出口：范围、工期、权限、数据、窗口、合规红线任一需要破例，先在此单写清风险与补偿措施，按级别签署后生效。</p>
+<div class="meta"><span><b>版本</b>：V1.0</span><span><b>填写方</b>：甲方项目组 / 双方会签</span><span><b>性质</b>：正式留档，审计可查</span><span><b>密级</b>：商密</span></div>
+</div>
+<div class="tools">
+<button class="btn pri" onclick="window.print()">打印 / 导出 PDF（签字版）</button>
+<button class="btn" onclick="POC_CLR()">清空本页填写</button>
+<span class="sp" id="saveTip">填写内容仅保存在你本机浏览器，不会上传</span>
+</div>
+
+<section>
+<h2><span class="num">F4.0</span>什么时候必须填这张单</h2>
+<div class="fm-note"><b>本单是「偏离标准的合法出口」，没有它，任何偏离都是违规操作</b><ol><li>出现下列任一情况，<b>必须先批后做</b>：需要临时变更 PoC 范围 / 工期 / 预算；需要申请 SIS 或控制系统的<b>写入</b>权限；KPI 验收线达不到要下调；数据无法脱敏要原样外传；必须在非批准窗口进生产网；某条合规红线暂不能闭环。</li><li><b>安全红线类例外</b>（涉 SIS 写入、联锁旁路、动火 / 受限空间票证自动放行）须由<b>安全总监 + 法务 + 分管副总</b>三级签署，缺一级即视为未批准，乙方有权拒绝执行且不构成违约。</li><li>例外不是免责：本单只记录「谁、在什么条件下、接受了什么风险」，出事时按此单追责。请如实填写，不要写成套话。</li><li>每条例外必须带<b>有效期</b>与<b>关闭条件</b>；到期自动失效，需延续须重新申请。</li></ol></div>
+<div class="idh"><div class="it">申请单编号<span class="v" contenteditable="true" data-ph="如：POC-F4-001"></span></div><div class="it">申请日期<span class="v" contenteditable="true" data-ph="YYYY-MM-DD"></span></div><div class="it">申请方<span class="v" contenteditable="true" data-ph="甲方 / 乙方 / 双方"></span></div><div class="it">申请人 / 部门<span class="v" contenteditable="true" data-ph="姓名 + 部门 + 电话"></span></div><div class="it">关联分册条款<span class="v" contenteditable="true" data-ph="如：06 分册红线第 3 条、F1.5 边界项"></span></div><div class="it">例外类型<span class="v" contenteditable="true" data-ph="范围 / 工期 / 预算 / 权限 / 数据 / 窗口 / 合规红线"></span></div><div class="it">是否涉安全红线<span class="v" contenteditable="true" data-ph="是 / 否（是则必须三级签署）"></span></div><div class="it">要求批复日期<span class="v" contenteditable="true" data-ph="YYYY-MM-DD"></span></div></div>
+</section>
+
+<section>
+<h2><span class="num">F4.1</span>偏离事项描述</h2>
+<div class="concl"><div class="row"><div class="k">原始标准要求</div><div class="v" contenteditable="true" data-ph="（抄录分册中的原文要求与出处）"></div></div><div class="row"><div class="k">本次申请的偏离</div><div class="v" contenteditable="true" data-ph="（具体写清：做什么、与标准差在哪）"></div></div><div class="row"><div class="k">偏离的业务理由</div><div class="v" contenteditable="true" data-ph="（为什么非做不可，不改的后果是什么）"></div></div><div class="row"><div class="k">已尝试的替代方案</div><div class="v" contenteditable="true" data-ph="（至少写一条，说明为何不可行）"></div></div><div class="row" style="display:block"><div class="k" style="margin-bottom:6px">技术细节说明（可附图纸 / 截图 / 邮件，在此登记文件名）</div><textarea class="ta" placeholder="请在此填写（打印时为手写区）"></textarea></div></div>
+</section>
+
+<section>
+<h2><span class="num">F4.2</span>风险评估（双方共同填写，不得单方填）</h2>
+<div class="tw"><table><thead><tr><th class="f" style="width:16%">风险项</th><th class="f" style="width:16%">可能后果</th><th class="f" style="width:11%">影响维度<br>安全/环保/合规/质量/进度/成本</th><th class="f" style="width:9%">发生可能性<br>高/中/低</th><th class="f" style="width:10%">后果严重度<br>灾难/严重/一般/轻微</th><th class="f" style="width:8%">风险等级</th><th class="f" style="width:14%">现有控制措施</th><th class="f" style="width:12%">本例外新增风险</th><th class="f" style="width:14%">风险可接受性判断</th></tr></thead><tbody><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr></tbody></table></div>
+<div class="box r"><span class="t">风险等级判定口径（避免各说各话）</span>
+<b>不可接受</b>：任何「灾难」级后果，或涉人员伤亡、重大环境污染、监管处罚、系统失控 —— <b>一律不予批准，无例外</b>；<br>
+<b>条件接受</b>：「严重」级且可能性中/低，须有可验证的补偿措施 + 明确关闭时限 + 最高级别签署；<br>
+<b>可接受</b>：「一般 / 轻微」级，由项目负责人签署即可。<br>
+<b>注意</b>：把风险等级往低了填，责任在填写人；审计时按客观后果倒查。</div>
+</section>
+
+<section>
+<h2><span class="num">F4.3</span>补偿措施与关闭条件（本单的核心）</h2>
+<div class="tw"><table><thead><tr><th class="f" style="width:5%">序号</th><th class="f" style="width:18%">补偿 / 缓解措施</th><th class="f" style="width:26%">具体做法</th><th class="f" style="width:10%">责任人</th><th class="f" style="width:11%">完成日期</th><th class="f" style="width:16%">验证方式</th><th class="f" style="width:14%">验证结论</th></tr></thead><tbody><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr></tbody></table></div>
+<div class="concl"><div class="row"><div class="k">例外有效期</div><div class="v" contenteditable="true" data-ph="YYYY-MM-DD 起 至 YYYY-MM-DD 止（到期自动失效）"></div></div><div class="row"><div class="k">关闭条件</div><div class="v" contenteditable="true" data-ph="（满足什么即可回到标准状态，须可客观判定）"></div></div><div class="row"><div class="k">逾期未关闭的处理</div><div class="v" contenteditable="true" data-ph="（如：立即回退原状态 / 停止该场景运行）"></div></div><div class="row"><div class="k">回滚预案编号</div><div class="v" contenteditable="true" data-ph="（引用 09 分册对应回滚预案）"></div></div><div class="row"><div class="k">是否需要报备监管</div><div class="v" contenteditable="true" data-ph="是 / 否（是则由法务确认报备口径与时限）"></div></div></div>
+</section>
+
+<section>
+<h2><span class="num">F4.4</span>审批与会签</h2>
+<div class="sign"><div class="b"><div class="r">申请人</div>
+<div class="box"></div><div class="l">签字</div>
+<div class="box" style="height:auto;border-bottom:none;margin-top:10px"></div><div class="l">承诺上述描述真实完整</div></div><div class="b"><div class="r">乙方项目负责人</div>
+<div class="box"></div><div class="l">签字</div>
+<div class="box" style="height:auto;border-bottom:none;margin-top:10px"></div><div class="l">确认已知悉风险并落实补偿措施</div></div><div class="b"><div class="r">甲方技术归口（工艺 / 自动化）</div>
+<div class="box"></div><div class="l">签字</div>
+<div class="box" style="height:auto;border-bottom:none;margin-top:10px"></div><div class="l">技术可行性确认</div></div><div class="b"><div class="r">甲方安全总监</div>
+<div class="box"></div><div class="l">签字</div>
+<div class="box" style="height:auto;border-bottom:none;margin-top:10px"></div><div class="l">涉安全必签；不涉安全可填「不适用」</div></div><div class="b"><div class="r">甲方法务 / 合规</div>
+<div class="box"></div><div class="l">签字</div>
+<div class="box" style="height:auto;border-bottom:none;margin-top:10px"></div><div class="l">合规性与监管报备确认</div></div><div class="b"><div class="r">甲方分管副总 / 总经理</div>
+<div class="box"></div><div class="l">签字</div>
+<div class="box" style="height:auto;border-bottom:none;margin-top:10px"></div><div class="l">涉安全红线或「条件接受」必签</div></div><div class="b"><div class="r">乙方技术负责人</div>
+<div class="box"></div><div class="l">签字</div>
+<div class="box" style="height:auto;border-bottom:none;margin-top:10px"></div><div class="l">技术替代方案与回滚可行性确认</div></div></div>
+<div class="concl"><div class="row"><div class="k">批复结论</div><div class="v" contenteditable="true" data-ph="批准 / 批准但附加条件 / 不批准 / 退回补充材料"></div></div><div class="row"><div class="k">附加条件</div><div class="v" contenteditable="true" data-ph="（如无则填「无」）"></div></div><div class="row"><div class="k">批复日期与生效时间</div><div class="v" contenteditable="true" data-ph="YYYY-MM-DD HH:MM"></div></div></div>
+<p style="margin-top:12px"><small>本单一式两份，甲乙双方各执一份，随项目验收材料归档，保存期不少于合同约定的质保期。</small></p>
+</section>
+
+</main>
+</div>
+<footer><div class="fl">
+本表为《化工行业 AI 落地 PoC 交付包》甲方回传表单之一（F1–F6）。填写内容仅存于填写人本机浏览器
+（localStorage），不上传任何服务器；正式提交请使用「打印 / 导出 PDF」后加盖公章回传。
+表中涉及工艺安全、功能安全（SIS）、合规结论的判定须由甲方持证工程师与法务复核签署后方可执行。
+</div><div class="fl" style="margin-top:10px">Copyright © 2026 CHQ Company. All rights reserved. Author &amp; Principal Architect: Richard Chen</div>
+</footer>
+
+<script>
+(function(){
+  var key='poc_form_'+document.location.pathname.split('/').pop();
+  var eds=[];
+  document.querySelectorAll('td.f,th.f').forEach(function(td){
+    td.setAttribute('contenteditable','true'); td.spellcheck=false;
+    eds.push(td);
+  });
+  function save(){
+    var d={}; eds.forEach(function(td,i){ d[i]=td.innerHTML; });
+    document.querySelectorAll('textarea.ta').forEach(function(t,i){ d['ta'+i]=t.value; });
+    try{ localStorage.setItem(key, JSON.stringify(d)); flash(); }catch(e){}
+  }
+  function load(){
+    var s=null; try{ s=localStorage.getItem(key); }catch(e){}
+    if(!s) return;
+    var d=JSON.parse(s);
+    eds.forEach(function(td,i){ if(d[i]!==undefined&&d[i]!=='') td.innerHTML=d[i]; });
+    document.querySelectorAll('textarea.ta').forEach(function(t,i){
+      if(d['ta'+i]!==undefined) t.value=d['ta'+i]; });
+  }
+  function flash(){
+    var el=document.getElementById('saveTip'); if(!el) return;
+    el.textContent='已自动保存到本机 '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});
+    el.className='saved';
+    setTimeout(function(){ el.textContent='填写内容仅保存在你本机浏览器，不会上传'; el.className=''; },2600);
+  }
+  window.POC_CLR=function(){
+    if(!confirm('确定清空本页所有已填内容？此操作不可撤销。')) return;
+    try{ localStorage.removeItem(key); }catch(e){}
+    document.location.reload();
+  };
+  document.addEventListener('input',function(){ clearTimeout(window.__t); window.__t=setTimeout(save,600); });
+  load();
+})();
+</script>
+<script>window.__GATE_BASE__='../';</script>
+<script src="../assets/js/auth.js"></script>
+<script>CHQAuth.requireAuth();</script>
+</body>
+</html>
