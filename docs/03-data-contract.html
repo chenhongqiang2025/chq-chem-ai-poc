@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据字典与接口契约 | PoC 交付包</title>
+<link rel="stylesheet" href="assets/common.css">
+<style>@media print{ .topbar{display:none!important} }</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+<div class="crumb"><a href="00-readme.html">PoC 交付包</a> / <span>数据字典与接口契约</span></div>
+<div class="topacts"><a class="btn" href="../main.html">← 总览</a>
+<a class="btn" href="00-readme.html">总纲</a>
+<a class="btn" href="12-impact.html">预期效果</a>
+<button class="btn pri" onclick="window.print()">打印 / 存 PDF</button>
+</div></div></div>
+<div class="wrap">
+<nav class="toc"><h4>技术分册</h4><a href="00-readme.html">00 总纲 README</a><a href="01-scope.html">01 立项·范围·基线</a><a href="02-srs.html">02 需求规格 SRS</a><a href="03-data-contract.html" style="background:#e7f0f9;font-weight:700">03 数据字典与接口契约</a><a href="04-architecture.html">04 系统架构与部署设计</a><a href="05-model.html">05 模型与算法方案</a><a href="06-safety-hazop.html">06 安全·合规·HAZOP</a><a href="07-wbs.html">07 实施计划 16 周 WBS</a><a href="08-testing.html">08 测试验证与用例</a><a href="09-ops-rollback.html">09 部署运维与回滚</a><a href="10-budget-roi.html">10 预算·ROI·资源</a><a href="11-demo-signoff.html">11 演示脚本与验收模板</a><a href="12-impact.html">12 预期效果展示</a><h4 style="margin-top:10px">甲方回传表单</h4><a href="f1-confirmation.html">F1 甲方需求确认书</a><a href="f2-data-handover.html">F2 数据交接与联调申请单</a><a href="f3-test-record.html">F3 测试用例执行记录表</a><a href="f4-risk-waiver.html">F4 风险接受与例外申请单</a><a href="f5-uat-report.html">F5 UAT 用户验收测试报告</a><a href="f6-signoff.html">F6 项目验收签署单</a><h4 style="margin-top:12px">本册目录</h4><div id="localtoc"><small style="padding:0 8px">加载中…</small></div></nav>
+<main>
+<div class="cover">
+<span class="tag">BOOK 03 / 13</span>
+<h1>数据字典与接口契约</h1>
+<p class="sub">12 张核心表字段约定、OPC UA 节点表、单位制口径、REST 契约示例与六条数据质量门禁。</p>
+<div class="meta"><span><b>版本</b>：V1.0</span><span><b>分册</b>：03 / 13</span><span><b>责任人</b>：数据工程师 + 自动化</span><span><b>依赖</b>：01 范围已定</span><span><b>输出</b>：数据字典 + 接口契约（评审通过）</span></div>
+</div>
+
+
+<section id="tables">
+<h2><span class="num">03.1</span>核心数据表（12 张）</h2>
+<p class="lead">下表为 PoC 逻辑数据模型；字段类型、单位、精度在详细设计阶段固化。所有数值字段必须带单位与基准，校验规则不通过即进入质量门禁拦截。</p>
+<div class="tw"><table>
+<thead><tr><th>表</th><th>用途</th><th>关键字段（示例）</th><th>来源</th></tr></thead><tbody>
+<tr><td class="k">dim_device</td><td>装置/设备主数据</td><td>位号、名称、装置、区域、防爆等级、是否安全关键</td><td>设备台账</td></tr>
+<tr><td class="k">tag_point</td><td>采集点位字典</td><td>NodeId、位号、单位、量程上下限、采样周期、读写属性</td><td>自动化/组态</td></tr>
+<tr><td class="k">ts_reading</td><td>时序采集数据</td><td>时间戳、点位、数值、质量码、单位</td><td>OPC UA 只读</td></tr>
+<tr><td class="k">doc_register</td><td>受控文档登记</td><td>doc_id、版本、类型(P&ID/规程/SDS/因果表)、有效期、hash</td><td>文档库</td></tr>
+<tr><td class="k">doc_chunk</td><td>文档切片与引用定位</td><td>chunk_id、doc_id、页码/段落、文本、向量、关键词</td><td>知识库管线</td></tr>
+<tr><td class="k">hazop_node</td><td>HAZOP 节点与偏差</td><td>节点、引导词、参数、原因、后果、现有保护、建议措施、状态</td><td>AI 初稿 + 专家签署</td></tr>
+<tr><td class="k">sds_record</td><td>SDS 条目核验</td><td>CAS、危险类别、警示词、防范说明、运输信息、差异标记</td><td>SDS 库 + 核验</td></tr>
+<tr><td class="k">permit_ticket</td><td>作业票</td><td>票号、类型、地点、时段、气体检测、监护人、状态</td><td>作业票系统</td></tr>
+<tr><td class="k">alarm_event</td><td>告警事件</td><td>事件类型、来源、时间、置信度、截图/定位、签收与处置闭环</td><td>规则/视觉模型</td></tr>
+<tr><td class="k">model_card</td><td>模型卡与版本</td><td>模型、版本、训练区间、适用域、指标、拒答阈值、再训练触发</td><td>模型管理</td></tr>
+<tr><td class="k">suggestion</td><td>建议池与采纳留痕</td><td>场景、建议、依据引用、采纳/驳回、驳回原因分类、责任人</td><td>应用层</td></tr>
+<tr><td class="k">audit_log</td><td>审计留痕</td><td>who、when、动作、对象、前后值、不可删除</td><td>全系统</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="opcua">
+<h2><span class="num">03.2</span>OPC UA 节点表约定</h2>
+<div class="tw"><table>
+<thead><tr><th>字段</th><th>约定</th></tr></thead><tbody>
+<tr><td class="k">NodeId / 点位路径</td><td>与组态一致，唯一标识；只读订阅，不申请 Write/Call 权限</td></tr>
+<tr><td class="k">单位与量程</td><td>必须标注工程单位与量程上下限；单位不一致不得入库</td></tr>
+<tr><td class="k">采样周期</td><td>按点位类型约定（秒级/分钟级），停开车段单独打标剔除</td></tr>
+<tr><td class="k">质量码</td><td>保留 OPC 质量码；坏质量点不进入模型输入</td></tr>
+<tr><td class="k">安全关键标记</td><td>asset.is_safety_critical=true 的测点在 API 层不注册任何写路由</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="unit">
+<h2><span class="num">03.3</span>单位制与口径约定</h2>
+<ul>
+<li>浓度统一标注 wt% / mol% / ppm / mg·L⁻¹；温度统一 ℃（必要时并列 K）；注明干基/湿基、标况/工况。</li>
+<li>同一牌号在不同报表的名称、批次号规则须有口径对照表；检修期、换牌号时段在数据中打标。</li>
+<li>时间戳统一时区与采样对齐；跨表关联以位号 + 时间窗 + 批次号为键。</li>
+</ul>
+</section>
+
+<section id="api">
+<h2><span class="num">03.4</span>REST 契约示例（建议）</h2>
+<pre><code>GET /api/v1/kpi/summary?scene=dc&range=90d
+200 OK
+{ "scene":"dc", "items":[
+  {"code":"KPI-HAZOP-TIME","baseline":"3-5 人日","target":"≤0.5 人日",
+   "current":"0.4 人日","status":"ok","note":"10 节点抽样计时"}
+]}
+
+POST /api/v1/suggestion/feedback
+{ "id":"SG-2026-001","action":"reject","reason":"不准/不好用/太慢/不信任" }</code></pre>
+<p><small>所有接口经统一鉴权（RBAC）与审计；模型/文档类只读接口不提供直达 OT 的写通道。</small></p>
+</section>
+
+<section id="gate">
+<h2><span class="num">03.5</span>数据质量门禁（6 条，不达标阻断入库）</h2>
+<div class="tw"><table>
+<thead><tr><th>#</th><th>规则</th><th>阻断阈值（建议）</th></tr></thead><tbody>
+<tr><td class="k">G1 完整性</td><td>关键字段非空率</td><td>缺失率 &gt; 2% 阻断该批次</td></tr>
+<tr><td class="k">G2 单位一致</td><td>单位与字典匹配</td><td>单位不明点位不得入模</td></tr>
+<tr><td class="k">G3 量程合理</td><td>数值在量程与物理合理区间</td><td>越界点标记并复核，不直接采用</td></tr>
+<tr><td class="k">G4 时间连续</td><td>无异常时钟回拨/大段断档</td><td>断档 &gt; 设定窗或时钟回拨告警</td></tr>
+<tr><td class="k">G5 去重去毛刺</td><td>重复记录、突变毛刺剔除</td><td>规则可配置，抽样复核</td></tr>
+<tr><td class="k">G6 口径可溯</td><td>可回溯到来源报表与责任人</td><td>无来源批次不进验收数据集</td></tr>
+</tbody></table></div>
+</section>
+
+</main>
+</div>
+<footer><div class="fl">本文件为《化工行业 AI 落地 PoC 交付包》分册之一，随包共 19 份（技术分册 13 份 00–12 + 甲方回传表单 6 份 F1–F6）。文中 KPI 基线值引自项目前期公开口径，<b>开工前须以甲方近 12 个月真实数据复核</b>；预算与算力为量级估算，采购前须询价；涉及工艺安全、功能安全（SIS）、合规结论的内容须由甲方持证工程师与法务复核签署后方可执行。</div><div class="fl" style="margin-top:10px">Copyright © 2026 CHQ Company. All rights reserved. Author &amp; Principal Architect: Richard Chen</div>
+</footer>
+<script>
+(function(){
+  var hosts=document.getElementById('localtoc'); if(!hosts) return;
+  var hs=[]; document.querySelectorAll('main h2,main h3').forEach(function(h){
+    if(!h.id){ h.id='s'+Math.random().toString(36).slice(2,8); }
+    hs.push(h);
+  });
+  if(!hs.length){ hosts.innerHTML='<small style="padding:0 8px">—</small>'; return; }
+  hs.forEach(function(h){
+    var t=(h.textContent||'').replace(/\s+/g,' ').trim();
+    var a=document.createElement('a');
+    a.href='#'+h.id; a.textContent=t;
+    if(h.tagName==='H3') a.className='lv3';
+    hosts.appendChild(a);
+  });
+})();
+</script>
+<script>window.__GATE_BASE__='../';</script>
+<script src="../assets/js/auth.js"></script>
+<script>CHQAuth.requireAuth();</script>
+</body>
+</html>
