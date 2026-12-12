@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>07 实施计划 WBS | PoC 交付包</title>
+<link rel="stylesheet" href="assets/common.css">
+<style>
+@media print{ .topbar{display:none!important} }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+<div class="crumb"><a href="00-readme.html">PoC 交付包</a> / <span>07 实施计划 16 周 WBS</span></div>
+<div class="topacts"><a class="btn" href="../main.html">← 总览</a>
+<a class="btn" href="00-readme.html">总纲</a>
+<a class="btn" href="12-impact.html">预期效果</a>
+<button class="btn pri" onclick="window.print()">打印 / 存 PDF</button>
+</div></div></div>
+<div class="wrap">
+<nav class="toc"><h4>交付包分册</h4>
+<a href="00-readme.html" title="包结构·依赖关系·最小可用集·评审材料取舍">00 总纲 README</a>
+<a href="01-scope.html" title="场景优先级评分·PoC边界·KPI基线·对照组设计">01 立项·范围·基线</a>
+<a href="02-srs.html" title="FR/NFR 逐条编号·每条可验证验收条件">02 需求规格 SRS</a>
+<a href="03-data-contract.html" title="Schema·OPC UA节点表·单位制·质量门禁">03 数据字典与接口契约</a>
+<a href="04-architecture.html" title="四层网络隔离·版本矩阵·容量与算力测算">04 系统架构与部署设计</a>
+<a href="05-model.html" title="灰箱残差·训练切分·适用域与拒答">05 模型与算法方案</a>
+<a href="06-safety-hazop.html" title="SIS只读约束·等保/62443·红线清单">06 安全·合规·HAZOP</a>
+<a href="07-wbs.html" style="background:#e7f0f9;font-weight:700" title="逐周任务·里程碑·关键路径·人力曲线">07 实施计划 16 周 WBS</a>
+<a href="08-testing.html" title="单元/集成/性能/对抗·金标准集构造">08 测试验证与用例</a>
+<a href="09-ops-rollback.html" title="上线检查单·灰度·回滚触发·值守表">09 部署运维与回滚</a>
+<a href="10-budget-roi.html" title="A/B/C三档·漏算成本·ROI敏感性">10 预算·ROI·资源</a>
+<a href="11-demo-signoff.html" title="15分钟分镜·三个高光片段·签字页">11 演示脚本与验收模板</a>
+<a href="12-impact.html" title="量化对比·KPI看板原型·走查脚本">12 预期效果展示</a>
+<h4 style="margin-top:10px">甲方回传表单</h4>
+<a href="f1-confirmation.html" title="★可填写·范围与6场景需求勾选·签字">F1 甲方需求确认书</a>
+<a href="f2-data-handover.html" title="★可填写·数据批次·OPC UA点表·窗口申请">F2 数据交接与联调申请单</a>
+<a href="f3-test-record.html" title="★可填写·逐条判定·缺陷登记·回归">F3 测试用例执行记录表</a>
+<a href="f4-risk-waiver.html" title="★可填写·红线偏离·补偿措施·审批">F4 风险接受与例外申请单</a>
+<a href="f5-uat-report.html" title="★可填写·场景走查·KPI实测·结论">F5 UAT 用户验收测试报告</a>
+<a href="f6-signoff.html" title="★可填写·交付物清点·尾项·多方会签">F6 项目验收签署单</a>
+<h4 style="margin-top:12px">本册目录</h4>
+<div id="localtoc"><small style="padding:0 8px">加载中…</small></div>
+</nav>
+<main>
+<div class="cover">
+<span class="tag">BOOK 07 / 13</span>
+<h1>07 实施计划（16 周 WBS）</h1>
+<p class="sub">六个里程碑的放行条件、16 周逐周任务包（133 人周）、关键路径与并行段、三个最常延期的点。这一册可以直接转成甘特图和周报模板。</p>
+<div class="meta"><span><b>版本</b>：V1.0</span><span><b>分册</b>：07 / 13</span><span><b>责任人</b>：实施方 PM + 甲方 PMO</span><span><b>耗时</b>：编制 5 人日，执行 16 周</span><span><b>依赖</b>：01/02/04 册已定</span><span><b>输出</b>：WBS 基线（甘特）+ 里程碑评审纪要模板</span></div>
+</div>
+
+<section id="mile">
+<h2><span class="num">07.1</span>六个里程碑与放行条件</h2>
+<p class="lead">里程碑不是"时间到了"，是<b>条件满足了才放行</b>。条件不满足就延期，不带病进下一阶段。</p>
+<div class="tw"><table>
+<thead><tr><th>里程碑</th><th>周次</th><th>放行条件（全部满足才过）</th><th>评审人</th></tr></thead>
+<tbody>
+<tr><td class="k">M1 立项冻结</td><td>W2</td><td>01 册签字；场景与边界定稿；KPI 基线替换为甲方真值</td><td>甲方项目负责人</td></tr>
+<tr><td class="k">M2 设计冻结</td><td>W5</td><td>02/03/04/06 册评审通过；节点表逐点确认；红线清单签字</td><td>五方会审</td></tr>
+<tr><td class="k">M3 数据就绪</td><td>W8</td><td>质量门禁 6 条全绿；金标准集标注完成 ≥ 80%；历史数据可回溯 6 个月</td><td>数据负责人</td></tr>
+<tr><td class="k">M4 模型可用</td><td>W11</td><td>打赢笨基线；离线指标达标；AD 拒答率 ≥ 90%；模型卡出齐</td><td>算法负责人 + 工艺专家</td></tr>
+<tr><td class="k">M5 系统可测</td><td>W13</td><td>集成环境部署完成；用例执行 ≥ 95%；性能压测达标；无 P0/P1 缺陷</td><td>质量负责人</td></tr>
+<tr><td class="k">M6 验收交付</td><td>W16</td><td>AT-* 验收项全通过；回滚演练成功；文档与培训交付；签字页完成</td><td>双方项目负责人</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="wbs">
+<h2><span class="num">07.2</span>16 周逐周 WBS</h2>
+<div class="tw"><table>
+<thead><tr><th>周</th><th>阶段</th><th>任务包</th><th>主责</th><th>人周</th><th>产出</th></tr></thead>
+<tbody>
+<tr><td class="k">W1</td><td rowspan="2">启动</td><td> kickoff；现场踏勘；台账与系统清单收集；近 12 个月数据摸底</td><td>PM + 甲方对口</td><td class="num">6</td><td>现状盘点表</td></tr>
+<tr><td class="k">W2</td><td>场景评分；边界双清单；KPI 基线替换；立项评审 <b>▶M1</b></td><td>PM + 业务口</td><td class="num">5</td><td>01 册签字版</td></tr>
+<tr><td class="k">W3</td><td rowspan="3">设计</td><td>数据字典；节点表初稿；单位制与门禁规则</td><td>数据工程师</td><td class="num">6</td><td>03 册 v0.9</td></tr>
+<tr><td class="k">W4</td><td>SRS 编写与评审；追溯矩阵；架构与算力测算</td><td>系统分析师 + 架构师</td><td class="num">8</td><td>02 册、04 册 v0.9</td></tr>
+<tr><td class="k">W5</td><td>安全合规评审；红线清单签字；采购清单发出 <b>▶M2</b></td><td>安全 + 法务 + 采购</td><td class="num">6</td><td>06 册签字版、PO</td></tr>
+<tr><td class="k">W6</td><td rowspan="3">数据</td><td>OT 侧只读通道打通；证书签发；采集服务上线（影子）</td><td>自动化 + 实施</td><td class="num">7</td><td>采集链路</td></tr>
+<tr><td class="k">W7</td><td>历史数据抽取；P&amp;ID/SDS/规程入库与切片；向量库建索引</td><td>数据工程师</td><td class="num">8</td><td>知识库 v1</td></tr>
+<tr><td class="k">W8</td><td>质量门禁调通；金标准集标注（业务专家）；停开车段切出 <b>▶M3</b></td><td>数据 + 业务专家</td><td class="num">10</td><td>门禁报告、金标准集</td></tr>
+<tr><td class="k">W9</td><td rowspan="3">建模</td><td>视觉：P&amp;ID 解析、PPE/烟火检测微调</td><td>CV 工程师</td><td class="num">8</td><td>模型 v0.1</td></tr>
+<tr><td class="k">W10</td><td>NLP：RAG 管线、五层防幻觉、引用回读；笨基线实现</td><td>NLP 工程师</td><td class="num">9</td><td>模型 v0.2 + 基线</td></tr>
+<tr><td class="k">W11</td><td>灰箱软测量；AD 阈值标定；离线评测与模型卡 <b>▶M4</b></td><td>算法 + 工艺专家</td><td class="num">9</td><td>模型卡、评测报告</td></tr>
+<tr><td class="k">W12</td><td rowspan="2">集成</td><td>应用与前端；签署工作流；审计与 RBAC；告警通道</td><td>后端 + 前端</td><td class="num">10</td><td>可运行系统 v0.9</td></tr>
+<tr><td class="k">W13</td><td>集成环境部署；用例执行；压测；漏洞扫描 <b>▶M5</b></td><td>实施 + 质量</td><td class="num">8</td><td>测试报告</td></tr>
+<tr><td class="k">W14</td><td rowspan="2">试运行</td><td>灰度 5% → 20%；影子对照；专家盲评；缺陷修复</td><td>全员 + 业务专家</td><td class="num">10</td><td>灰度记录、盲评结果</td></tr>
+<tr><td class="k">W15</td><td>回滚演练；断网/GPU 故障降级演练；培训 2 场；文档定稿</td><td>实施 + 运维</td><td class="num">7</td><td>演练记录、09 册</td></tr>
+<tr><td class="k">W16</td><td>验收</td><td>AT-* 验收；演示；遗留问题与整改期限；签字 <b>▶M6</b></td><td>双方 PM</td><td class="num">6</td><td>验收报告</td></tr>
+</tbody></table></div>
+<p><small>合计约 <b>133 人周</b>（约 8–9 人全职 16 周）。含甲方投入约 30 人周（业务专家标注、评审、试运行）。</small></p>
+</section>
+
+<section id="cp">
+<h2><span class="num">07.3</span>关键路径与并行段</h2>
+<figure>
+<svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg" font-family="WenQuanYi Micro Hei, sans-serif" font-size="11">
+<defs><marker id="ap" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#334155"/></marker></defs>
+<line x1="30" y1="120" x2="870" y2="120" stroke="#cbd5e1" stroke-width="1"/>
+<g fill="#334155" font-size="10">
+<text x="30" y="138">W1</text><text x="124" y="138">W3</text><text x="218" y="138">W5</text>
+<text x="312" y="138">W7</text><text x="406" y="138">W9</text><text x="500" y="138">W11</text>
+<text x="594" y="138">W13</text><text x="688" y="138">W14</text><text x="782" y="138">W16</text>
+</g>
+<g stroke-width="3" fill="none">
+<path d="M34 60 L118 60" stroke="#b91c1c" marker-end="url(#ap)"/>
+<path d="M128 60 L212 60" stroke="#b91c1c" marker-end="url(#ap)"/>
+<path d="M222 60 L316 60" stroke="#b91c1c" marker-end="url(#ap)"/>
+<path d="M320 60 L410 60" stroke="#b91c1c" marker-end="url(#ap)"/>
+<path d="M414 60 L504 60" stroke="#b91c1c" marker-end="url(#ap)"/>
+<path d="M508 60 L598 60" stroke="#b91c1c" marker-end="url(#ap)"/>
+<path d="M602 60 L692 60" stroke="#b91c1c" marker-end="url(#ap)"/>
+<path d="M696 60 L790 60" stroke="#b91c1c" marker-end="url(#ap)"/>
+<path d="M794 60 L866 60" stroke="#b91c1c" marker-end="url(#ap)"/>
+</g>
+<g font-size="11">
+<rect x="30" y="40" width="86" height="20" rx="4" fill="#fdeaea" stroke="#b91c1c"/><text x="73" y="54" text-anchor="middle">立项 M1</text>
+<rect x="126" y="40" width="86" height="20" rx="4" fill="#fdeaea" stroke="#b91c1c"/><text x="169" y="54" text-anchor="middle">设计 M2</text>
+<rect x="222" y="40" width="94" height="20" rx="4" fill="#fdeaea" stroke="#b91c1c"/><text x="269" y="54" text-anchor="middle">数据 M3</text>
+<rect x="320" y="40" width="90" height="20" rx="4" fill="#fdeaea" stroke="#b91c1c"/><text x="365" y="54" text-anchor="middle">建模 M4</text>
+<rect x="414" y="40" width="90" height="20" rx="4" fill="#fdeaea" stroke="#b91c1c"/><text x="459" y="54" text-anchor="middle">集成 M5</text>
+<rect x="508" y="40" width="90" height="20" rx="4" fill="#fdeaea" stroke="#b91c1c"/><text x="553" y="54" text-anchor="middle">试运行</text>
+<rect x="602" y="40" width="90" height="20" rx="4" fill="#fdeaea" stroke="#b91c1c"/><text x="647" y="54" text-anchor="middle">灰度</text>
+<rect x="696" y="40" width="94" height="20" rx="4" fill="#fdeaea" stroke="#b91c1c"/><text x="743" y="54" text-anchor="middle">演练培训</text>
+<rect x="794" y="40" width="72" height="20" rx="4" fill="#fdeaea" stroke="#b91c1c"/><text x="830" y="54" text-anchor="middle">验收</text>
+</g>
+<g stroke-width="2" fill="none" stroke="#0f4c81">
+<path d="M169 82 L169 96 L410 96 L410 110" marker-end="url(#ap)"/>
+<path d="M365 82 L365 89 L598 89 L598 110" marker-end="url(#ap)"/>
+</g>
+<g font-size="10.5" fill="#0f4c81">
+<rect x="30" y="76" width="278" height="20" rx="4" fill="#eff6ff" stroke="#0f4c81"/><text x="169" y="90" text-anchor="middle">采购长周期项（GPU/工业防火墙/防爆设备 6–10 周）</text>
+<rect x="320" y="102" width="278" height="20" rx="4" fill="#eff6ff" stroke="#0f4c81"/><text x="459" y="116" text-anchor="middle">金标准集标注（业务专家，贯穿 W8–W13）</text>
+</g>
+<text x="30" y="180" font-size="11" fill="#b91c1c" font-weight="700">关键路径：M1 → M2 → M3 → M4 → M5 → 灰度 → 验收，共 16 周，无浮动时间</text>
+<text x="30" y="200" font-size="11" fill="#0f4c81">可并行：采购（W5 发单，不等设计全完）、金标准集标注、培训材料、等保测评预沟通</text>
+<text x="30" y="222" font-size="11" fill="#5b6b82">缓冲：仅在 W13 与 W14 之间留 1 周机动；若 M3 延期，优先裁剪二期场景而非压缩测试周</text>
+</svg>
+<figcaption>关键路径图。红色为关键路径，蓝色为并行任务。采购是全项目最容易stuck的一环，必须在 W5 就发单</figcaption>
+</figure>
+<div class="box w"><span class="t">三个最常延期的点，提前打预防针</span>
+<b>① 采购：</b>GPU、工业防火墙、防爆摄像机交期 6–10 周，W5 不发单必然拖到 W16 之后。<br>
+<b>② 数据摸底：</b>W1 以为"数据都有"，W6 发现历史数据只有 3 个月、单位不统一、位号对不上。<b>W1 踏勘必须拿到真实导出样例，不能只看目录。</b><br>
+<b>③ 业务专家时间：</b>金标准集标注需要工艺专家约 40 小时，这是甲方资源，不是实施方的。立项时就要把人锁定。</div>
+</section>
+
+</main>
+</div>
+<footer><div class="fl">
+本文件为《化工行业 AI 落地 PoC 交付包》分册之一，随包共 <b>19 份</b>（技术分册 13 份 00–12 + 甲方回传表单 6 份 F1–F6）。文中 KPI 基线值引自项目前期公开口径，<b>开工前须以甲方近 12 个月真实数据复核</b>；预算与算力为量级估算，采购前须询价；涉及工艺安全、功能安全（SIS）、合规结论的内容须由甲方持证工程师与法务复核签署后方可执行。
+</div><div class="fl" style="margin-top:10px">Copyright © 2026 CHQ Company. All rights reserved. Author &amp; Principal Architect: Richard Chen</div>
+</footer>
+<script>
+(function(){
+  var hosts=document.getElementById('localtoc'); if(!hosts) return;
+  var hs=[]; document.querySelectorAll('main h2,main h3').forEach(function(h){
+    if(!h.id){ h.id='s'+Math.random().toString(36).slice(2,8); }
+    hs.push(h);
+  });
+  if(!hs.length){ hosts.innerHTML='<small style="padding:0 8px">—</small>'; return; }
+  var out=[];
+  hs.forEach(function(h){
+    var t=(h.textContent||'').replace(/\s+/g,' ').trim();
+    var a=document.createElement('a');
+    a.href='#'+h.id; a.textContent=t;
+    if(h.tagName==='H3') a.className='lv3';
+    hosts.appendChild(a);
+  });
+})();
+</script>
+<script>window.__GATE_BASE__='../';</script>
+<script src="../assets/js/auth.js"></script>
+<script>CHQAuth.requireAuth();</script>
+</body>
+</html>
