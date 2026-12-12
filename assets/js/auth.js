@@ -1,6 +1,6 @@
 /* CHQ Chem AI PoC · auth.js v1.0.0
  * 前端演示口令门：SHA-256 校验，不存明文口令；非生产鉴权，不挡源码读取。
- * 与既有 CHQ 门户统一口径：账号 chq / 口令 CHQ123456。
+ * 与既有 CHQ 门户统一账号口径；口令以 SHA-256 比对，注释与代码均不落明文。
  */
 const AUTH_CONFIG = {
   username: 'chq',
