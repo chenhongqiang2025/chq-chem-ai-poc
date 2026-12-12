@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>06 安全·合规·HAZOP | PoC 交付包</title>
+<link rel="stylesheet" href="assets/common.css">
+<style>
+@media print{ .topbar{display:none!important} }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+<div class="crumb"><a href="00-readme.html">PoC 交付包</a> / <span>06 安全·合规·HAZOP</span></div>
+<div class="topacts"><a class="btn" href="../main.html">← 总览</a>
+<a class="btn" href="00-readme.html">总纲</a>
+<a class="btn" href="12-impact.html">预期效果</a>
+<button class="btn pri" onclick="window.print()">打印 / 存 PDF</button>
+</div></div></div>
+<div class="wrap">
+<nav class="toc"><h4>交付包分册</h4>
+<a href="00-readme.html" title="包结构·依赖关系·最小可用集·评审材料取舍">00 总纲 README</a>
+<a href="01-scope.html" title="场景优先级评分·PoC边界·KPI基线·对照组设计">01 立项·范围·基线</a>
+<a href="02-srs.html" title="FR/NFR 逐条编号·每条可验证验收条件">02 需求规格 SRS</a>
+<a href="03-data-contract.html" title="Schema·OPC UA节点表·单位制·质量门禁">03 数据字典与接口契约</a>
+<a href="04-architecture.html" title="四层网络隔离·版本矩阵·容量与算力测算">04 系统架构与部署设计</a>
+<a href="05-model.html" title="灰箱残差·训练切分·适用域与拒答">05 模型与算法方案</a>
+<a href="06-safety-hazop.html" style="background:#e7f0f9;font-weight:700" title="SIS只读约束·等保/62443·红线清单">06 安全·合规·HAZOP</a>
+<a href="07-wbs.html" title="逐周任务·里程碑·关键路径·人力曲线">07 实施计划 16 周 WBS</a>
+<a href="08-testing.html" title="单元/集成/性能/对抗·金标准集构造">08 测试验证与用例</a>
+<a href="09-ops-rollback.html" title="上线检查单·灰度·回滚触发·值守表">09 部署运维与回滚</a>
+<a href="10-budget-roi.html" title="A/B/C三档·漏算成本·ROI敏感性">10 预算·ROI·资源</a>
+<a href="11-demo-signoff.html" title="15分钟分镜·三个高光片段·签字页">11 演示脚本与验收模板</a>
+<a href="12-impact.html" title="量化对比·KPI看板原型·走查脚本">12 预期效果展示</a>
+<h4 style="margin-top:10px">甲方回传表单</h4>
+<a href="f1-confirmation.html" title="★可填写·范围与6场景需求勾选·签字">F1 甲方需求确认书</a>
+<a href="f2-data-handover.html" title="★可填写·数据批次·OPC UA点表·窗口申请">F2 数据交接与联调申请单</a>
+<a href="f3-test-record.html" title="★可填写·逐条判定·缺陷登记·回归">F3 测试用例执行记录表</a>
+<a href="f4-risk-waiver.html" title="★可填写·红线偏离·补偿措施·审批">F4 风险接受与例外申请单</a>
+<a href="f5-uat-report.html" title="★可填写·场景走查·KPI实测·结论">F5 UAT 用户验收测试报告</a>
+<a href="f6-signoff.html" title="★可填写·交付物清点·尾项·多方会签">F6 项目验收签署单</a>
+<h4 style="margin-top:12px">本册目录</h4>
+<div id="localtoc"><small style="padding:0 8px">加载中…</small></div>
+</nav>
+<main>
+<div class="cover">
+<span class="tag">BOOK 06 / 13</span>
+<h1>06 安全 · 合规 · HAZOP 评审</h1>
+<p class="sub">SIS 只读不写的四重保险、等保 2.0 三级与 IEC 62443 条目映射、HAZOP/SDS 的「AI 出初稿、持证人员签署」六步闭环、十条红线签字页。这一册是过会过审的凭证。</p>
+<div class="meta"><span><b>版本</b>：V1.0</span><span><b>分册</b>：06 / 13</span><span><b>责任人</b>：甲方安全总监 + 自动化/法务（实施方配合）</span><span><b>耗时</b>：第 4–6 周评审，约 8 人日</span><span><b>依赖</b>：04 册拓扑、05 册拒答设计</span><span><b>输出</b>：红线清单签署页 + 标准映射表（过会/过审材料）</span></div>
+</div>
+
+<section id="sis">
+<h2><span class="num">06.1</span>第一红线：SIS 只读不写</h2>
+<div class="box r"><span class="t">一句话原则</span>
+<b>AI 系统在任何情况下不向 SIS / 联锁 / 安全阀 / 紧急切断系统写入任何数据，不改变任何设定值，
+不参与任何安全功能的决策链。系统失效时，安全系统必须完全不受影响。</b></div>
+<div class="tw"><table>
+<thead><tr><th>约束</th><th>技术实现（四重保险）</th><th>验证方式</th></tr></thead>
+<tbody>
+<tr><td class="k">网络层</td><td>SIS 独立网络，不与 DCS 共用网段；AI 侧无任何可达路由；工业防火墙 A 默认拒绝全部入站至 OT</td><td>防火墙策略导出 + 端口扫描（应全拒）+ 路由表审计</td></tr>
+<tr><td class="k">协议层</td><td>OPC UA 会话只申请 <code>Read</code> / <code>Subscribe</code>；服务端 ACL 不授予 <code>Write</code> / <code>Call</code></td><td>抓包确认无 Write 请求；服务端权限导出核对</td></tr>
+<tr><td class="k">代码层</td><td>采集模块独立编译单元，<b>不引入写方法</b>；<code>asset.is_safety_critical=true</code> 的测点在 API 层不注册写路由</td><td>代码审计 + 依赖扫描 + SAST 报告</td></tr>
+<tr><td class="k">流程层</td><td>任何写需求须走变更申请 + 安全评审 + 功能安全工程师签署，本 PoC 不批例外</td><td>变更台账（应为空）</td></tr>
+</tbody></table></div>
+<div class="box w"><span class="t">关于"AI 直接下发优化设定值"这件事</span>
+甲方常会问"既然算得准，为什么不让系统直接调"。答案不是保守，是<b>责任链断裂</b>：
+一旦 AI 写了设定值，出了事故无法归因、无法取证、无法通过任何安全评审。
+本方案的边界是：AI 的建议进<b>建议池</b>，由操作员在 DCS 上手工确认下发，操作票留痕。
+这既是合规要求，也是让一线敢用它的前提。</div>
+</section>
+
+<section id="std">
+<h2><span class="num">06.2</span>标准条目映射（等保 2.0 三级 / IEC 62443）</h2>
+<div class="tw"><table>
+<thead><tr><th>标准条目</th><th>要求摘要</th><th>本方案落实</th><th>证据材料</th></tr></thead>
+<tbody>
+<tr><td class="k">等保 安全通信网络</td><td>网络区域划分、边界防护、通信传输加密</td><td>四层隔离（04.1）；OPC UA Basic256Sha256 加密；跨区 TLS 1.2+</td><td>拓扑图、防火墙策略、证书清单</td></tr>
+<tr><td class="k">等保 安全区域边界</td><td>访问控制、入侵防范、恶意代码防范</td><td>双工业防火墙 + 白名单；Falco 运行时告警；Trivy 镜像扫描</td><td>策略导出、扫描报告</td></tr>
+<tr><td class="k">等保 安全计算环境</td><td>身份鉴别、访问控制、审计、数据完整性/备份</td><td>MFA + RBAC + 堡垒机；<code>pgaudit</code> 全量审计；不可变备份</td><td>账号权限表、审计日志、恢复演练记录</td></tr>
+<tr><td class="k">等保 安全管理中心</td><td>集中管控、审计集中、告警集中</td><td>OTel + Loki + Prometheus + Grafana 统一接入</td><td>监控截图、告警规则</td></tr>
+<tr><td class="k">IEC 62443-3-3 FR1</td><td>标识与认证控制</td><td>X.509 双向证书 + 年度轮换（Vault 托管）</td><td>证书台账</td></tr>
+<tr><td class="k">IEC 62443-3-3 FR2</td><td>使用控制（最小权限）</td><td>RBAC 按角色/装置/操作三级授权；SL≥3 点位单独审批</td><td>权限矩阵</td></tr>
+<tr><td class="k">IEC 62443-3-3 FR3</td><td>系统完整性</td><td>镜像签名 + SBOM；基线加固；主机完整性监控</td><td>SBOM、加固基线核对表</td></tr>
+<tr><td class="k">IEC 62443-3-3 FR4</td><td>数据流限制</td><td>单向摆渡、协议剥离、DMZ 无持久生产数据</td><td>架构审计、数据流图</td></tr>
+<tr><td class="k">IEC 62443-3-3 FR5</td><td>对事件的及时响应</td><td>告警 ≤5 min 推送、10 min 未签收升级、值守表</td><td>演练记录</td></tr>
+<tr><td class="k">IEC 62443-3-3 FR6</td><td>资源可用性</td><td>双节点 + 反亲和 + 降级路径；UPS；离线可运行</td><td>拔电/断网演练记录</td></tr>
+<tr><td class="k">ISA-95 层级</td><td>Level 0–3 与 Level 4 分层</td><td>L4 现场 / L3 OT / L2 DMZ / L1 IT 映射清晰</td><td>分层清单</td></tr>
+<tr><td class="k">GB 30871</td><td>特殊作业安全规范（票证、监护、气体检测）</td><td>FR-SE-001…010；AI 不替代监护与审批</td><td>需求追溯矩阵</td></tr>
+<tr><td class="k">ISO 14067 / GHG Protocol</td><td>产品碳足迹量化与报告</td><td>因子分级、数据来源可溯、不确定性披露</td><td>核算报告模板</td></tr>
+<tr><td class="k">GB/T 22239 数据安全</td><td>重要数据本地存储、不出域</td><td>全私有化、无公网出口、依赖走内网源</td><td>出口防火墙零命中记录</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="moc">
+<h2><span class="num">06.3</span>AI 出初稿、人签署：HAZOP / SDS 合规闭环</h2>
+<div class="flow">
+<div class="step"><div class="h">资料入库与版本固化</div>
+P&amp;ID、操作规程、SDS、联锁因果表入库，记 <code>doc_id + version + valid_until</code>。过期版本不删除但禁止检索。
+<div class="io"><b>输入</b>甲方资料（受控）　<b>输出</b>版本化文档库　<b>卡点</b>资料管理员确认版本为现行有效版</div></div>
+<div class="step"><div class="h">AI 生成初稿（五层防幻觉，见 05.4）</div>
+输出每条带引用定位与置信度；数值必须原文回读；超适用域直接拒答。文档打"AI 初稿"水印。
+<div class="io"><b>输入</b>节点清单　<b>输出</b>带证据的偏差初稿　<b>卡点</b>引用覆盖率 100%，否则不进入下一步</div></div>
+<div class="step"><div class="h">专家逐条评审（不接受批量通过）</div>
+持证工艺/安全工程师逐条 accept / modify / reject，修改前后对照留痕；reject 回流为负样本。
+<div class="io"><b>输入</b>AI 初稿　<b>输出</b>已评审记录　<b>卡点</b>修改量 &gt; 60% 的节点，该场景需回炉调提示词/检索</div></div>
+<div class="step"><div class="h">小组会讨论与建议项定级</div>
+HAZOP 小组会议讨论，形成建议措施、责任人与期限；必要时做 LOPA 定级（<b>由人工完成</b>）。
+<div class="io"><b>输入</b>已评审清单　<b>输出</b>会议纪要 + 建议项台账　<b>卡点</b>AI 不得自动定 SIL 等级</div></div>
+<div class="step"><div class="h">签署与归档</div>
+组长、工艺、安全、设备签字；<code>status=signed</code> 后记录锁定，AI 只能新增版本，不得覆盖。
+<div class="io"><b>输入</b>会议结论　<b>输出</b>正式 HAZOP 报告　<b>卡点</b>无签署不得用于生产，系统层强制</div></div>
+<div class="step"><div class="h">闭环跟踪与复评触发</div>
+建议项整改跟踪；装置变更/大修/MOC 触发复评，复用未变节点并高亮变更部分。
+<div class="io"><b>输入</b>整改回执　<b>输出</b>关闭记录　<b>卡点</b>超期未关闭自动升级至安全总监</div></div>
+</div>
+<div class="box g"><span class="t">这条闭环的价值主张（也是给甲方的合规话术）</span>
+AI 承担的是<b>检索、穷举、格式化、引用定位</b>这些"体力活"——正是人工最容易漏的地方；
+人承担的是<b>判断、定级、签署、追责</b>这些不可转移的责任。
+所以它不是"替代 HAZOP 专家"，而是<b>让专家的时间从翻图纸转到做判断上</b>。这句话要写进汇报材料。</div>
+</section>
+
+<section id="redline">
+<h2><span class="num">06.4</span>十条红线打勾清单（评审签字页）</h2>
+<p class="lead">逐条打勾并签字。<b>任一条打不了勾，项目不得进入上线阶段。</b></p>
+<ul class="ck">
+<li>AI 系统对 SIS / 联锁 / ESD 无任何写入路径，已通过抓包与策略审计确认。</li>
+<li>OT 区零写操作已验证；跨区通道单向，DMZ 内无生产全量数据落盘。</li>
+<li>HAZOP / SDS / 作业票的所有 AI 输出均标注"初稿"，由持证人员逐条签署后方可使用。</li>
+<li>所有 AI 结论可回溯到具体文档与页码，无引用内容不进入输出。</li>
+<li>温度/压力/浓度/设定值等数值均由原文回读，不由模型生成。</li>
+<li>生产数据不出甲方机房，无公网出口，依赖与镜像走内网源。</li>
+<li>防爆区内设备均有防爆合格证，等级与区域划分匹配，编号已归档。</li>
+<li>系统不具备自动中止作业、自动审批票证、替代监护人签字的能力（代码层不存在该接口）。</li>
+<li>回滚预案已演练，15 分钟内可退回人工流程，且退回后生产不受影响。</li>
+<li>变更管理（MOC）已覆盖本项目；模型版本、提示词、阈值变更均走审批留痕。</li>
+</ul>
+<div class="tw"><table>
+<thead><tr><th>角色</th><th>签署意见</th><th>姓名 / 日期</th></tr></thead>
+<tbody>
+<tr><td class="k">甲方安全总监</td><td></td><td></td></tr>
+<tr><td class="k">甲方工艺负责人</td><td></td><td></td></tr>
+<tr><td class="k">甲方自动化/仪表负责人</td><td></td><td></td></tr>
+<tr><td class="k">甲方信息安全负责人</td><td></td><td></td></tr>
+<tr><td class="k">甲方法务/合规</td><td></td><td></td></tr>
+<tr><td class="k">实施方项目经理</td><td></td><td></td></tr>
+</tbody></table></div>
+</section>
+
+</main>
+</div>
+<footer><div class="fl">
+本文件为《化工行业 AI 落地 PoC 交付包》分册之一，随包共 <b>19 份</b>（技术分册 13 份 00–12 + 甲方回传表单 6 份 F1–F6）。文中 KPI 基线值引自项目前期公开口径，<b>开工前须以甲方近 12 个月真实数据复核</b>；预算与算力为量级估算，采购前须询价；涉及工艺安全、功能安全（SIS）、合规结论的内容须由甲方持证工程师与法务复核签署后方可执行。
+</div><div class="fl" style="margin-top:10px">Copyright © 2026 CHQ Company. All rights reserved. Author &amp; Principal Architect: Richard Chen</div>
+</footer>
+<script>
+(function(){
+  var hosts=document.getElementById('localtoc'); if(!hosts) return;
+  var hs=[]; document.querySelectorAll('main h2,main h3').forEach(function(h){
+    if(!h.id){ h.id='s'+Math.random().toString(36).slice(2,8); }
+    hs.push(h);
+  });
+  if(!hs.length){ hosts.innerHTML='<small style="padding:0 8px">—</small>'; return; }
+  var out=[];
+  hs.forEach(function(h){
+    var t=(h.textContent||'').replace(/\s+/g,' ').trim();
+    var a=document.createElement('a');
+    a.href='#'+h.id; a.textContent=t;
+    if(h.tagName==='H3') a.className='lv3';
+    hosts.appendChild(a);
+  });
+})();
+</script>
+<script>window.__GATE_BASE__='../';</script>
+<script src="../assets/js/auth.js"></script>
+<script>CHQAuth.requireAuth();</script>
+</body>
+</html>
