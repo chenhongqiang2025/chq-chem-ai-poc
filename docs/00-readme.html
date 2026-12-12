@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>化工行业 AI 落地 PoC 交付包 · 总纲 README</title>
+<link rel="stylesheet" href="assets/common.css">
+<style>
+@media print{ .topbar{display:none!important} }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+<div class="crumb"><a href="00-readme.html">PoC 交付包</a> / <span>00 总纲 README</span></div>
+<div class="topacts"><a class="btn" href="../main.html">← 总览</a>
+<a class="btn" href="00-readme.html">总纲</a>
+<a class="btn" href="12-impact.html">预期效果</a>
+<button class="btn pri" onclick="window.print()">打印 / 存 PDF</button>
+</div></div></div>
+<div class="wrap">
+<nav class="toc"><h4>交付包分册</h4>
+<a href="00-readme.html" style="background:#e7f0f9;font-weight:700" title="包结构·依赖关系·最小可用集·评审材料取舍">00 总纲 README</a>
+<a href="01-scope.html" title="场景优先级评分·PoC边界·KPI基线·对照组设计">01 立项·范围·基线</a>
+<a href="02-srs.html" title="FR/NFR 逐条编号·每条可验证验收条件">02 需求规格 SRS</a>
+<a href="03-data-contract.html" title="Schema·OPC UA节点表·单位制·质量门禁">03 数据字典与接口契约</a>
+<a href="04-architecture.html" title="四层网络隔离·版本矩阵·容量与算力测算">04 系统架构与部署设计</a>
+<a href="05-model.html" title="灰箱残差·训练切分·适用域与拒答">05 模型与算法方案</a>
+<a href="06-safety-hazop.html" title="SIS只读约束·等保/62443·红线清单">06 安全·合规·HAZOP</a>
+<a href="07-wbs.html" title="逐周任务·里程碑·关键路径·人力曲线">07 实施计划 16 周 WBS</a>
+<a href="08-testing.html" title="单元/集成/性能/对抗·金标准集构造">08 测试验证与用例</a>
+<a href="09-ops-rollback.html" title="上线检查单·灰度·回滚触发·值守表">09 部署运维与回滚</a>
+<a href="10-budget-roi.html" title="A/B/C三档·漏算成本·ROI敏感性">10 预算·ROI·资源</a>
+<a href="11-demo-signoff.html" title="15分钟分镜·三个高光片段·签字页">11 演示脚本与验收模板</a>
+<a href="12-impact.html" title="量化对比·KPI看板原型·走查脚本">12 预期效果展示</a>
+<a href="f1-confirmation.html" title="★可填写·范围与6场景需求勾选·签字">F1 甲方需求确认书</a>
+<a href="f2-data-handover.html" title="★可填写·数据批次·OPC UA点表·窗口申请">F2 数据交接与联调申请单</a>
+<a href="f3-test-record.html" title="★可填写·逐条判定·缺陷登记·回归">F3 测试用例执行记录表</a>
+<a href="f4-risk-waiver.html" title="★可填写·红线偏离·补偿措施·审批">F4 风险接受与例外申请单</a>
+<a href="f5-uat-report.html" title="★可填写·场景走查·KPI实测·结论">F5 UAT 用户验收测试报告</a>
+<a href="f6-signoff.html" title="★可填写·交付物清点·尾项·多方会签">F6 项目验收签署单</a>
+<h4 style="margin-top:12px">本册目录</h4>
+<div id="localtoc"><small style="padding:0 8px">加载中…</small></div>
+</nav>
+<main>
+<div class="cover">
+<span class="tag">DELIVERY PACKAGE / README</span>
+<h1>化工行业 AI 落地<br>PoC 全套交付包 · 总纲</h1>
+<p class="sub">13 份工程文档，从立项到验收签字一条链闭合。本册说明包结构、依赖关系、最小可用集，以及甲方拿到后第一周要做什么。</p>
+<div class="meta"><span><b>版本</b>：V1.0（随包发布）</span><span><b>分册</b>：13 份 · 本册为第 00 册</span><span><b>读者</b>：甲方决策层 / 项目负责人 / 技术负责人</span><span><b>用途</b>：交付包导航与启动说明</span><span><b>日期</b>：2026-12-12</span></div>
+</div>
+
+<section id="howto">
+<h2><span class="num">00 / README</span>这份包怎么用</h2>
+<p class="lead">13 份文件是一套有依赖关系的工程文档，不是 13 篇独立的文章。按下面的顺序读，不会走弯路。</p>
+
+<h3>三条使用路径</h3>
+<div class="tw"><table>
+<thead><tr><th>你是谁</th><th>读这几册就够了</th><th>要产出的东西</th></tr></thead>
+<tbody>
+<tr><td class="k">甲方决策层</td><td>00 → 12 → 10 → 11</td><td>一页结论：值不值、多少钱、多久看到效果</td></tr>
+<tr><td class="k">甲方项目负责人</td><td>00 → 01 → 07 → 08 → 11</td><td>立项材料、排期、验收标准与签字页</td></tr>
+<tr><td class="k">甲方技术/自动化</td><td>03 → 04 → 05 → 06 → 09</td><td>网络拓扑、接口契约、部署手册、回滚预案</td></tr>
+<tr><td class="k">实施方项目组</td><td>全部 13 册，按编号顺序</td><td>可直接开工的完整输入</td></tr>
+</tbody></table></div>
+
+<div class="box i"><span class="t">最小可用集（MVS）：7 份即可启动</span>
+<b>01 立项范围</b>（定边界）+ <b>03 数据字典</b>（定接口）+ <b>04 架构部署</b>（定环境）+
+<b>07 WBS</b>（定排期）+ <b>12 预期效果</b>（定验收），加 <b>F1 需求确认书</b>、<b>F2 数据交接单</b>。
+这 7 份齐了就能进场；其余分册与表单是评审、审计、验收、运维阶段的凭证材料，可以随后补。</div>
+
+<div class="box w"><span class="t">完整评审材料集：过会 / 过审要 13 份全给</span>
+等保测评、安全评审、内控审计、集团立项这四类场合，审查方看的是<b>证据链是否闭合</b>：
+需求（02）必须有对应用例（08），用例必须有对应验收记录（11），
+每个合规条目（06）必须有责任人签署。缺一册就会出现"这条要求谁验证的"这种答不上来的问题。</div>
+</section>
+
+<section id="deps">
+<h2><span class="num">DEP</span>分册之间的依赖关系</h2>
+<p class="lead">箭头方向 = "要先有它"。循环依赖已经被拆开，可按编号顺序线性推进。</p>
+<figure>
+<svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" font-family="WenQuanYi Micro Hei, sans-serif">
+<defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+<path d="M0,0 L7,3 L0,6 z" fill="#64748b"/></marker></defs>
+<!-- 列 -->
+<g font-size="11.5">
+<!-- 行1 -->
+<g>
+<rect x="10" y="20" width="120" height="42" rx="8" fill="#e8f1fb" stroke="#0f4c81"/>
+<text x="70" y="38" text-anchor="middle" fill="#0f4c81" font-weight="700">01 立项范围</text>
+<text x="70" y="53" text-anchor="middle" fill="#5b6b82" font-size="10">边界·基线</text>
+</g>
+<g>
+<rect x="180" y="20" width="120" height="42" rx="8" fill="#e8f1fb" stroke="#0f4c81"/>
+<text x="240" y="38" text-anchor="middle" fill="#0f4c81" font-weight="700">02 需求 SRS</text>
+<text x="240" y="53" text-anchor="middle" fill="#5b6b82" font-size="10">FR/NFR 编号</text>
+</g>
+<g>
+<rect x="350" y="20" width="120" height="42" rx="8" fill="#f1ecfb" stroke="#6d28d9"/>
+<text x="410" y="38" text-anchor="middle" fill="#6d28d9" font-weight="700">03 数据字典</text>
+<text x="410" y="53" text-anchor="middle" fill="#5b6b82" font-size="10">Schema·接口</text>
+</g>
+<g>
+<rect x="520" y="20" width="120" height="42" rx="8" fill="#e6f6f7" stroke="#0e7490"/>
+<text x="580" y="38" text-anchor="middle" fill="#0e7490" font-weight="700">04 架构部署</text>
+<text x="580" y="53" text-anchor="middle" fill="#5b6b82" font-size="10">拓扑·版本</text>
+</g>
+<g>
+<rect x="690" y="20" width="120" height="42" rx="8" fill="#e9f6ec" stroke="#15803d"/>
+<text x="750" y="38" text-anchor="middle" fill="#15803d" font-weight="700">05 模型算法</text>
+<text x="750" y="53" text-anchor="middle" fill="#5b6b82" font-size="10">灰箱·AD</text>
+</g>
+<!-- 行2 -->
+<g>
+<rect x="10" y="130" width="120" height="42" rx="8" fill="#fdeaea" stroke="#b91c1c"/>
+<text x="70" y="148" text-anchor="middle" fill="#b91c1c" font-weight="700">06 安全合规</text>
+<text x="70" y="163" text-anchor="middle" fill="#5b6b82" font-size="10">SIS·62443</text>
+</g>
+<g>
+<rect x="180" y="130" width="120" height="42" rx="8" fill="#fff4e0" stroke="#b45309"/>
+<text x="240" y="148" text-anchor="middle" fill="#b45309" font-weight="700">07 WBS</text>
+<text x="240" y="163" text-anchor="middle" fill="#5b6b82" font-size="10">16 周排期</text>
+</g>
+<g>
+<rect x="350" y="130" width="120" height="42" rx="8" fill="#e6f6f7" stroke="#0e7490"/>
+<text x="410" y="148" text-anchor="middle" fill="#0e7490" font-weight="700">08 测试验证</text>
+<text x="410" y="163" text-anchor="middle" fill="#5b6b82" font-size="10">用例·金标准</text>
+</g>
+<g>
+<rect x="520" y="130" width="120" height="42" rx="8" fill="#f1ecfb" stroke="#6d28d9"/>
+<text x="580" y="148" text-anchor="middle" fill="#6d28d9" font-weight="700">09 运维回滚</text>
+<text x="580" y="163" text-anchor="middle" fill="#5b6b82" font-size="10">灰度·演练</text>
+</g>
+<g>
+<rect x="690" y="130" width="120" height="42" rx="8" fill="#fff4e0" stroke="#b45309"/>
+<text x="750" y="148" text-anchor="middle" fill="#b45309" font-weight="700">10 预算 ROI</text>
+<text x="750" y="163" text-anchor="middle" fill="#5b6b82" font-size="10">三档·敏感性</text>
+</g>
+<!-- 行3 -->
+<g>
+<rect x="180" y="235" width="120" height="42" rx="8" fill="#fff2e2" stroke="#c2410c"/>
+<text x="240" y="253" text-anchor="middle" fill="#c2410c" font-weight="700">11 演示验收</text>
+<text x="240" y="268" text-anchor="middle" fill="#5b6b82" font-size="10">分镜·签字页</text>
+</g>
+<g>
+<rect x="350" y="235" width="120" height="42" rx="8" fill="#e6f6f7" stroke="#0f766e"/>
+<text x="410" y="253" text-anchor="middle" fill="#0f766e" font-weight="700">12 预期效果</text>
+<text x="410" y="268" text-anchor="middle" fill="#5b6b82" font-size="10">看板·走查</text>
+</g>
+</g>
+<g stroke="#64748b" stroke-width="1.3" fill="none" marker-end="url(#ar)">
+<path d="M130 41 L176 41"/><path d="M300 41 L346 41"/><path d="M470 41 L516 41"/>
+<path d="M640 41 L686 41"/>
+<path d="M580 62 L580 100 L240 100 L240 126"/>
+<path d="M70 62 L70 100 L176 100 L176 126"/>
+<path d="M300 151 L346 151"/><path d="M470 151 L516 151"/><path d="M640 151 L686 151"/>
+<path d="M300 172 L300 205 L240 205 L240 231"/>
+<path d="M410 172 L410 205 L346 205 L346 231"/>
+<path d="M750 62 L750 100 L810 100 L810 205 L300 205 L300 231"/>
+</g>
+<text x="812" y="215" font-size="9.5" fill="#b45309" text-anchor="end">预算反冲范围（01）</text>
+</svg>
+<figcaption>依赖关系图：实线箭头表示"前者是后者的输入"。06 安全合规同时约束 04 与 05，10 预算会反冲 01 的范围裁剪</figcaption>
+</figure>
+
+<div class="box r"><span class="t">两处硬性前置，跳过就会返工</span>
+<b>① 03 数据字典必须先于 04 架构定稿。</b>单位制与字段精度定错，后面所有算力和存储测算全部作废。
+<br><b>② 06 安全合规必须先于 05 模型上线。</b>不是先做出来再补评审——SIS 只读约束、OT 区禁止外联这些是<b>架构约束</b>，事后加要改网络、改部署、改权限，代价是重做。</div>
+</section>
+
+<section id="forms">
+<h2><span class="num">F1–F6</span>甲方回传表单：可直接填写、打印、盖章回传</h2>
+<p class="lead">技术分册告诉你"怎么做"，这 6 张表是<b>甲方真正要动手填的东西</b>。每页所有单元格点击即可编辑，
+内容自动存在你自己电脑的浏览器里（不上传任何服务器）；填完点右上角「打印 / 导出 PDF」就是签字版。
+建议按 F1→F6 顺序推进，前一张的产出是后一张的输入。</p>
+<div class="tw"><table>
+<thead><tr><th>表单</th><th>名称</th><th>什么时候填</th><th>谁填 / 谁签</th><th>填完产出什么</th><th>下游用它做什么</th></tr></thead>
+<tbody>
+<tr><td class="k">F1</td><td><a href="f1-confirmation.html"><b>甲方需求确认书</b></a></td>
+<td>Kickoff 前 5 个工作日</td><td>甲方项目负责人填；工艺 / EHS / IT / 法务会签</td>
+<td>需求基线：纳入场景、KPI 基线与验收线、"必须"级需求</td><td>锁定 02 册 SRS 范围，作为 F5 验签依据</td></tr>
+<tr><td class="k">F2</td><td><a href="f2-data-handover.html"><b>数据交接与联调申请单</b></a></td>
+<td>每个数据批次交接前、每次进生产网前</td><td>数据责任人 + 自动化主管 + 安全总监</td>
+<td>批次登记、脱敏确认、OPC UA 点表（默认只读）、联调窗口批准</td><td>03 册数据门禁据此准入；04 册按点表接入</td></tr>
+<tr><td class="k">F3</td><td><a href="f3-test-record.html"><b>测试用例执行记录表</b></a></td>
+<td>系统测试阶段（第 6–12 周）</td><td>乙方执行、甲方见证签字</td>
+<td>逐条实测值与判定、缺陷登记、回归结果、通过率</td><td>S1/S2 清零才准进 F5；验收证据链核心</td></tr>
+<tr><td class="k">F4</td><td><a href="f4-risk-waiver.html"><b>风险接受与例外申请单</b></a></td>
+<td>任何时候需要破例（随时）</td><td>申请方填；涉安全红线须安全总监+法务+分管副总</td>
+<td>偏离事项、风险等级、补偿措施、有效期与关闭条件</td><td>让偏离标准有据可查；审计与追责依据</td></tr>
+<tr><td class="k">F5</td><td><a href="f5-uat-report.html"><b>UAT 用户验收测试报告</b></a></td>
+<td>第 14–15 周，甲方业务人员操作</td><td><b>甲方业务人员亲手执行</b>，乙方仅记录</td>
+<td>六场景走查实测、KPI 实测对比、可用性评价、争议与遗留清单</td><td>决定能否验收；输入 F6 结论</td></tr>
+<tr><td class="k">F6</td><td><a href="f6-signoff.html"><b>项目验收签署单</b></a></td>
+<td>第 16 周验收会</td><td>双方多方会签 + 单位公章</td>
+<td>交付物清点、数据与知识产权归属确认、尾项与质保金</td><td>触发付款与运维移交，项目正式闭环</td></tr>
+</tbody></table></div>
+<div class="box g"><span class="t">为什么这 6 张表比 13 份文档更值得先发</span>
+技术分册是<b>给双方看的方法论</b>，表单是<b>让甲方动起来的抓手</b>。实践中最容易卡住的不是算法，
+而是"谁给数据、谁签字、什么时候能进车间"——这三件事分别由 F1、F2、F4 解决。
+建议第一次会就把 F1 发给业务口当场填，比讲两小时 PPT 有效。</div>
+<div class="box w"><span class="t">填写内容的隐私与保密</span>
+表单用浏览器 localStorage 暂存，<b>只存在填写人本机</b>，刷新、关机都不会丢，但也不会同步给别人。
+多人协作时各自填各自的，最后由项目负责人汇总导出 PDF。涉密内容请走甲方内部渠道传递，
+不要用个人邮箱或微信传原件。</div>
+</section>
+
+<section id="books">
+<h2><span class="num">19</span>分册全览：技术分册 13 + 甲方回传表单 6</h2>
+<p class="lead">点击卡片右下角按钮直接进入。每册右上角有"打印 / 存 PDF"，可以单独抽出给对应角色。</p>
+<div class="grid">
+<div class="kpi" style="grid-template-columns:1fr;display:block">
+<div style="display:flex;align-items:center;gap:9px;margin-bottom:6px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f4c81" stroke-width="1.9"
+ stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 5h14M3 10h14M3 15h9M18 13l2.5 2.5L18 18"/></svg>
+<span style="font-family:var(--mono);font-size:12px;color:#0f4c81;font-weight:700">01</span>
+<b style="font-size:14.5px">立项·范围·基线</b></div>
+<div style="font-size:12.5px;color:var(--brand);margin-bottom:6px">为什么做、做到哪算完</div>
+<div style="font-size:12.5px;color:var(--sub);line-height:1.75">场景优先级打分表（价值/可行性/风险三维加权）；PoC 边界的「做 / 明确不做」双清单；KPI 基线取自甲方近 12 个月数据；对照组与统计显著性设计；立项评审要回答的 9 个问题。</div>
+<div style="margin-top:8px"><span class="chip dt">评分卡</span><span class="chip dt">不做清单</span><span class="chip dt">基线对照</span></div>
+<div style="margin-top:10px"><a class="btn pri" href="01-scope.html">打开分册 →</a></div>
+</div>
+<div class="kpi" style="grid-template-columns:1fr;display:block">
+<div style="display:flex;align-items:center;gap:9px;margin-bottom:6px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f4c81" stroke-width="1.9"
+ stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 5h14M3 10h14M3 15h9M18 13l2.5 2.5L18 18"/></svg>
+<span style="font-family:var(--mono);font-size:12px;color:#0f4c81;font-weight:700">02</span>
+<b style="font-size:14.5px">需求规格 SRS</b></div>
+<div style="font-size:12.5px;color:var(--brand);margin-bottom:6px">要建成什么，怎么算达标</div>
+<div style="font-size:12.5px;color:var(--sub);line-height:1.75">FR 功能需求 56 条、NFR 非功能需求 21 条，逐条编号（FR-RD-001 式）；每条含描述、优先级（MoSCoW）、验收条件、依赖；需求追溯矩阵直连 08 册用例编号。</div>
+<div style="margin-top:8px"><span class="chip dt">FR 56 条</span><span class="chip dt">NFR 21 条</span><span class="chip dt">追溯矩阵</span></div>
+<div style="margin-top:10px"><a class="btn pri" href="02-srs.html">打开分册 →</a></div>
+</div>
+<div class="kpi" style="grid-template-columns:1fr;display:block">
+<div style="display:flex;align-items:center;gap:9px;margin-bottom:6px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.9"
+ stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3ZM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/></svg>
+<span style="font-family:var(--mono);font-size:12px;color:#6d28d9;font-weight:700">03</span>
+<b style="font-size:14.5px">数据字典与接口契约</b></div>
+<div style="font-size:12.5px;color:var(--brand);margin-bottom:6px">数据长什么样、怎么传</div>
+<div style="font-size:12.5px;color:var(--sub);line-height:1.75">12 张核心表完整字段（类型/单位/精度/可空/来源/校验规则）；OPC UA 节点地址表与订阅策略；单位制强制约定；REST 契约示例；数据质量门禁 6 条规则与阻断阈值。</div>
+<div style="margin-top:8px"><span class="chip dt">12 张表</span><span class="chip dt">OPC UA 节点表</span><span class="chip dt">质量门禁</span></div>
+<div style="margin-top:10px"><a class="btn pri" href="03-data-contract.html">打开分册 →</a></div>
+</div>
+<div class="kpi" style="grid-template-columns:1fr;display:block">
+<div style="display:flex;align-items:center;gap:9px;margin-bottom:6px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0e7490" stroke-width="1.9"
+ stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 2 2 7l10 5 10-5L12 2ZM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+<span style="font-family:var(--mono);font-size:12px;color:#0e7490;font-weight:700">04</span>
+<b style="font-size:14.5px">系统架构与部署设计</b></div>
+<div style="font-size:12.5px;color:var(--brand);margin-bottom:6px">装在哪、怎么连、扛得住吗</div>
+<div style="font-size:12.5px;color:var(--sub);line-height:1.75">IT / DMZ / OT / 防爆区四层隔离拓扑；逐组件版本矩阵（含 LTS 与 EOL）；容器 requests/limits；容量与算力测算过程；备份灾备 RPO/RTO。</div>
+<div style="margin-top:8px"><span class="chip dt">四层拓扑</span><span class="chip dt">版本矩阵</span><span class="chip dt">GPU 选型</span></div>
+<div style="margin-top:10px"><a class="btn pri" href="04-architecture.html">打开分册 →</a></div>
+</div>
+<div class="kpi" style="grid-template-columns:1fr;display:block">
+<div style="display:flex;align-items:center;gap:9px;margin-bottom:6px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="1.9"
+ stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+<span style="font-family:var(--mono);font-size:12px;color:#15803d;font-weight:700">05</span>
+<b style="font-size:14.5px">模型与算法方案</b></div>
+<div style="font-size:12.5px;color:var(--brand);margin-bottom:6px">模型怎么选、怎么信得过</div>
+<div style="font-size:12.5px;color:var(--sub);line-height:1.75">六场景算法路线与基线对照；灰箱「机理 + 残差」结构与训练目标；数据按时间/装置切分而非随机；适用域判定与拒答阈值；不确定性量化；模型卡与再训练触发条件。</div>
+<div style="margin-top:8px"><span class="chip dt">灰箱残差</span><span class="chip dt">防泄漏切分</span><span class="chip dt">AD 拒答</span></div>
+<div style="margin-top:10px"><a class="btn pri" href="05-model.html">打开分册 →</a></div>
+</div>
+<div class="kpi" style="grid-template-columns:1fr;display:block">
+<div style="display:flex;align-items:center;gap:9px;margin-bottom:6px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="1.9"
+ stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 2 2 21h20L12 2ZM12 9v5M12 17.5v.5"/></svg>
+<span style="font-family:var(--mono);font-size:12px;color:#b91c1c;font-weight:700">06</span>
+<b style="font-size:14.5px">安全·合规·HAZOP</b></div>
+<div style="font-size:12.5px;color:var(--brand);margin-bottom:6px">哪些事绝对不能做</div>
+<div style="font-size:12.5px;color:var(--sub);line-height:1.75">SIS 只读不写的强制约束与实现方式；IEC 62443 / 等保 2.0 三级条目映射；变更管理 MOC；HAZOP 与 SDS 的「AI 出初稿、持证人员签署」闭环；10 条红线打勾清单。</div>
+<div style="margin-top:8px"><span class="chip dt">SIS 隔离</span><span class="chip dt">标准映射</span><span class="chip dt">红线签字页</span></div>
+<div style="margin-top:10px"><a class="btn pri" href="06-safety-hazop.html">打开分册 →</a></div>
+</div>
+<div class="kpi" style="grid-template-columns:1fr;display:block">
+<div style="display:flex;align-items:center;gap:9px;margin-bottom:6px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="1.9"
+ stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 4h18v17H3V4ZM3 9h18M8 2v4M16 2v4M7 13h4M7 17h7"/></svg>
+<span style="font-family:var(--mono);font-size:12px;color:#b45309;font-weight:700">07</span>
+<b style="font-size:14.5px">实施计划 WBS</b></div>
+<div style="font-size:12.5px;color:var(--brand);margin-bottom:6px">谁在什么时候干什么</div>
+<div style="font-size:12.5px;color:var(--sub);line-height:1.75">16 周逐周任务包；6 个里程碑与放行条件；关键路径与可并行段；人力投入曲线（人周）；长周期采购提前量；延期应对预案。</div>
+<div style="margin-top:8px"><span class="chip dt">16 周任务包</span><span class="chip dt">里程碑放行</span><span class="chip dt">关键路径</span></div>
+<div style="margin-top:10px"><a class="btn pri" href="07-wbs.html">打开分册 →</a></div>
+</div>
+<div class="kpi" style="grid-template-columns:1fr;display:block">
+<div style="display:flex;align-items:center;gap:9px;margin-bottom:6px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a7f8c" stroke-width="1.9"
+ stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M9 3h6v4l2.5 2.5c.3.3.5.8.5 1.3V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-8.2c0-.5.2-1 .5-1.3L9 7V3ZM8 13h8M8 17h5"/></svg>
+<span style="font-family:var(--mono);font-size:12px;color:#1a7f8c;font-weight:700">08</span>
+<b style="font-size:14.5px">测试验证与用例</b></div>
+<div style="font-size:12.5px;color:var(--brand);margin-bottom:6px">怎么证明它真能用</div>
+<div style="font-size:12.5px;color:var(--sub);line-height:1.75">单元 / 集成 / 性能 / 安全 / 对抗五层测试；用例含前置条件、步骤、预期；金标准集构造法与标注规范；压测指标（p95 时延、吞吐）；缺陷分级与退出准则。</div>
+<div style="margin-top:8px"><span class="chip dt">五层测试</span><span class="chip dt">金标准 SOP</span><span class="chip dt">退出准则</span></div>
+<div style="margin-top:10px"><a class="btn pri" href="08-testing.html">打开分册 →</a></div>
+</div>
+<div class="kpi" style="grid-template-columns:1fr;display:block">
+<div style="display:flex;align-items:center;gap:9px;margin-bottom:6px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="1.9"
+ stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/></svg>
+<span style="font-family:var(--mono);font-size:12px;color:#334155;font-weight:700">09</span>
+<b style="font-size:14.5px">部署运维与回滚</b></div>
+<div style="font-size:12.5px;color:var(--brand);margin-bottom:6px">上线当天和之后怎么办</div>
+<div style="font-size:12.5px;color:var(--sub);line-height:1.75">上线前 42 项检查单；灰度 5%→20%→100% 与观察窗；回滚触发量化阈值与 15 分钟回滚演练；监控告警与值班表；模型漂移监测与再训练工单流。</div>
+<div style="margin-top:8px"><span class="chip dt">检查单 42 项</span><span class="chip dt">回滚阈值</span><span class="chip dt">值班升级</span></div>
+<div style="margin-top:10px"><a class="btn pri" href="09-ops-rollback.html">打开分册 →</a></div>
+</div>
+<div class="kpi" style="grid-template-columns:1fr;display:block">
+<div style="display:flex;align-items:center;gap:9px;margin-bottom:6px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a16207" stroke-width="1.9"
+ stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 2v20M17 6.5c0-2-2.2-3-5-3s-5 1-5 3 2.2 3 5 3 5 1 5 3-2.2 3-5 3-5-1-5-3"/></svg>
+<span style="font-family:var(--mono);font-size:12px;color:#a16207;font-weight:700">10</span>
+<b style="font-size:14.5px">预算·ROI·资源</b></div>
+<div style="font-size:12.5px;color:var(--brand);margin-bottom:6px">要花多少钱、多久回本</div>
+<div style="font-size:12.5px;color:var(--sub);line-height:1.75">A 验证级 / B 可用级 / C 生产级三档清单，逐项单价×数量×年限；最容易漏算的三笔成本；ROI 与 NPV 模型 + 敏感性分析；硬件采购规格书要点。</div>
+<div style="margin-top:8px"><span class="chip dt">A/B/C 三档</span><span class="chip dt">NPV 敏感性</span><span class="chip dt">漏算警示</span></div>
+<div style="margin-top:10px"><a class="btn pri" href="10-budget-roi.html">打开分册 →</a></div>
+</div>
+<div class="kpi" style="grid-template-columns:1fr;display:block">
+<div style="display:flex;align-items:center;gap:9px;margin-bottom:6px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="1.9"
+ stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M4 4h16v13H4V4ZM4 21h16M10 8l5 2.5L10 13V8Z"/></svg>
+<span style="font-family:var(--mono);font-size:12px;color:#c2410c;font-weight:700">11</span>
+<b style="font-size:14.5px">演示脚本与验收模板</b></div>
+<div style="font-size:12.5px;color:var(--brand);margin-bottom:6px">怎么讲给甲方听、怎么签字</div>
+<div style="font-size:12.5px;color:var(--sub);line-height:1.75">15 分钟演示分镜（每分钟讲什么、点什么）；三个必演高光片段；故意投喂超适用域样本触发拒答的话术；验收报告模板（签字页、遗留问题表、整改期限）。</div>
+<div style="margin-top:8px"><span class="chip dt">15 分钟分镜</span><span class="chip dt">高光脚本</span><span class="chip dt">验收签字页</span></div>
+<div style="margin-top:10px"><a class="btn pri" href="11-demo-signoff.html">打开分册 →</a></div>
+</div>
+<div class="kpi" style="grid-template-columns:1fr;display:block">
+<div style="display:flex;align-items:center;gap:9px;margin-bottom:6px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="1.9"
+ stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 21V3M3 21h18M7 17v-6M12 17V7M17 17v-9"/></svg>
+<span style="font-family:var(--mono);font-size:12px;color:#0f766e;font-weight:700">12</span>
+<b style="font-size:14.5px">预期效果展示</b></div>
+<div style="font-size:12.5px;color:var(--brand);margin-bottom:6px">做完了长什么样</div>
+<div style="font-size:12.5px;color:var(--sub);line-height:1.75">六场景「现状基线 → PoC 验收线 → 达标判据」量化对比；可投屏的 KPI 看板 HTML 原型；逐场景演示走查脚本（点什么→出什么→观众该看到什么）。</div>
+<div style="margin-top:8px"><span class="chip dt">基线对比</span><span class="chip dt">看板原型</span><span class="chip dt">走查脚本</span></div>
+<div style="margin-top:10px"><a class="btn pri" href="12-impact.html">打开分册 →</a></div>
+</div>
+</div>
+</section>
+
+<section id="assume">
+<h2><span class="num">!</span>发给甲方前必须知道的四件事</h2>
+<div class="box r"><span class="t">1. KPI 基线值是"口径值"，不是"你们的值"</span>
+全套文档里的现状基线（如筛选周期 5–8 年、非计划停机占比、HAZOP 单节点工时）沿用项目前期公开口径。
+<b>立项第一周必须用甲方近 12 个月真实数据替换</b>，否则验收时甲方用自己数据一算，所有改善幅度都会失真。替换位置集中在 01 册与 12 册。</div>
+
+<div class="box w"><span class="t">2. 预算与算力是量级估算，不是报价</span>
+10 册三档预算用于<b>决策分级</b>（验证级/可用级/生产级）， GPU、服务器、机器人、防爆改造的价格随地区、品牌、年份、渠道浮动很大，
+采购前必须询价。硬件型号写的是"规格要求"，不是指定品牌，可等效替换。</div>
+
+<div class="box w"><span class="t">3. 涉及安全与合规的结论，AI 不能签</span>
+06 册反复强调一条工程红线：HAZOP 偏差建议、SDS 差错提示、联锁设定值建议，AI 只能出<b>初稿/提示</b>，
+必须由甲方持证工艺工程师、注册安全工程师、自动化工程师复核签署。任何"AI 直接下发控制指令到 SIS"的设计在本方案中<b>被明令禁止</b>。</div>
+
+<div class="box i"><span class="t">4. 文档里的技术细节是工程建议，需三方会审</span>
+拓扑、组件版本、阈值、数据表结构、排期，是按化工行业工程实践（IEC 62443、等保 2.0、ISA-95、GB 30871、ISO 14067）给出的<b>建议基线</b>，
+不是甲方现场事实。落地前须由工艺、安全、自动化、IT、法务五方会审，并走甲方变更管理（MOC）流程。</div>
+</section>
+
+<section id="deliver">
+<h2><span class="num">交付</span>甲方拿到手的可执行清单</h2>
+<p class="lead">这 13 份文件对应 9 项甲方可以立刻派工的产物。</p>
+<div class="tw"><table>
+<thead><tr><th>甲方可派工的交付物</th><th>出自哪册</th><th>责任角色</th><th>何时可用</th></tr></thead>
+<tbody>
+<tr><td>场景优先级评分表（决定先做哪个场景）</td><td>01</td><td>项目负责人 + 业务口</td><td>第 1 周</td></tr>
+<tr><td>KPI 基线与验收线对照表（验收依据）</td><td>01 / 12</td><td>项目负责人 + 财务</td><td>第 2 周</td></tr>
+<tr><td>数据接口清单（交给自动化/IT 对接）</td><td>03</td><td>自动化工程师</td><td>第 3 周</td></tr>
+<tr><td>网络拓扑与机柜/服务器采购规格书</td><td>04 / 10</td><td>IT + 采购</td><td>第 3–4 周</td></tr>
+<tr><td>安全与合规评审材料（过会/过审）</td><td>06</td><td>安全总监 + 法务</td><td>第 4 周</td></tr>
+<tr><td>16 周排期与人力投入表</td><td>07</td><td>PMO</td><td>第 4 周</td></tr>
+<tr><td>测试用例集与金标准集标注任务书</td><td>08</td><td>质量 + 业务专家</td><td>第 6 周</td></tr>
+<tr><td>上线检查单与回滚演练脚本</td><td>09</td><td>运维 + 自动化</td><td>第 13 周</td></tr>
+<tr><td>验收报告与签字页</td><td>11</td><td>双方项目负责人</td><td>第 16 周</td></tr>
+</tbody></table></div>
+<div class="box g"><span class="t">建议甲方第一次内部会的议程（40 分钟）</span>
+① 用 12 册看效果（10 分钟）→ ② 用 01 册定场景和边界（15 分钟）→ ③ 用 10 册定档位（10 分钟）→
+④ 指定 9 项交付物的责任人（5 分钟）。开完这个会，项目就能进第 1 周。</div>
+</section>
+
+</main>
+</div>
+<footer><div class="fl">
+本文件为《化工行业 AI 落地 PoC 交付包》分册之一，随包共 <b>19 份</b>（技术分册 13 份 00–12 + 甲方回传表单 6 份 F1–F6）。文中 KPI 基线值引自项目前期公开口径，<b>开工前须以甲方近 12 个月真实数据复核</b>；预算与算力为量级估算，采购前须询价；涉及工艺安全、功能安全（SIS）、合规结论的内容须由甲方持证工程师与法务复核签署后方可执行。
+</div><div class="fl" style="margin-top:10px">Copyright © 2026 CHQ Company. All rights reserved. Author &amp; Principal Architect: Richard Chen</div>
+</footer>
+<script>
+(function(){
+  var hosts=document.getElementById('localtoc'); if(!hosts) return;
+  var hs=[]; document.querySelectorAll('main h2,main h3').forEach(function(h){
+    if(!h.id){ h.id='s'+Math.random().toString(36).slice(2,8); }
+    hs.push(h);
+  });
+  if(!hs.length){ hosts.innerHTML='<small style="padding:0 8px">—</small>'; return; }
+  var out=[];
+  hs.forEach(function(h){
+    var t=(h.textContent||'').replace(/\s+/g,' ').trim();
+    var a=document.createElement('a');
+    a.href='#'+h.id; a.textContent=t;
+    if(h.tagName==='H3') a.className='lv3';
+    hosts.appendChild(a);
+  });
+})();
+</script>
+<script>window.__GATE_BASE__='../';</script>
+<script src="../assets/js/auth.js"></script>
+<script>CHQAuth.requireAuth();</script>
+</body>
+</html>
