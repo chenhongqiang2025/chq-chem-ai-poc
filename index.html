@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="化工行业 AI 落地 PoC · 方案资料集 · 受限访问">
+<title>登录 · 化工行业 AI 落地 PoC · CHQ</title>
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  body{background:
+    linear-gradient(180deg,rgba(10,22,38,.38),rgba(10,22,38,.62)),
+    url("assets/img/bg-cover.jpg") center/cover no-repeat var(--bg);}
+</style>
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-card" id="login-card">
+      <div class="login-brand">
+        <div class="login-logo">C</div>
+        <h1>化工行业 AI 落地 PoC</h1>
+        <p>CHQ 方案资料集 · 受限访问</p>
+      </div>
+      <form class="login-form" id="login-form" autocomplete="off">
+        <div class="input-group">
+          <label for="username">用户名</label>
+          <input type="text" id="username" class="input-field" placeholder="请输入用户名" required autofocus>
+        </div>
+        <div class="input-group">
+          <label for="password">密码</label>
+          <input type="password" id="password" class="input-field" placeholder="请输入密码" required>
+        </div>
+        <div class="login-options">
+          <label><input type="checkbox" id="remember"> 记住我</label>
+        </div>
+        <button type="submit" class="btn-primary" id="login-btn"><span>登 录</span></button>
+        <div class="err" id="gErr"></div>
+      </form>
+      <div class="login-foot">
+        前端演示口令门，非生产鉴权<br>
+        © 2026 CHQ Company · Author: Richard Chen
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/auth.js"></script>
+  <script>
+    (function(){
+      if (CHQAuth.checkAuth()) { window.location.href = 'main.html'; return; }
+      const form = document.getElementById('login-form');
+      const btn = document.getElementById('login-btn');
+      const err = document.getElementById('gErr');
+      form.addEventListener('submit', async function(e){
+        e.preventDefault();
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value;
+        const remember = document.getElementById('remember').checked;
+        if(!username || !password){ err.textContent = '请输入用户名和密码'; return; }
+        btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>';
+        const result = await CHQAuth.login(username, password, remember);
+        btn.disabled = false; btn.innerHTML = '<span>登 录</span>';
+        if(result.success){ window.location.href = 'main.html'; }
+        else { err.textContent = result.message; }
+      });
+    })();
+  </script>
+</body>
+</html>
