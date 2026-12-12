@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>部署运维与回滚 | PoC 交付包</title>
+<link rel="stylesheet" href="assets/common.css">
+<style>@media print{ .topbar{display:none!important} }</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+<div class="crumb"><a href="00-readme.html">PoC 交付包</a> / <span>部署运维与回滚</span></div>
+<div class="topacts"><a class="btn" href="../main.html">← 总览</a>
+<a class="btn" href="00-readme.html">总纲</a>
+<a class="btn" href="12-impact.html">预期效果</a>
+<button class="btn pri" onclick="window.print()">打印 / 存 PDF</button>
+</div></div></div>
+<div class="wrap">
+<nav class="toc"><h4>技术分册</h4><a href="00-readme.html">00 总纲 README</a><a href="01-scope.html">01 立项·范围·基线</a><a href="02-srs.html">02 需求规格 SRS</a><a href="03-data-contract.html">03 数据字典与接口契约</a><a href="04-architecture.html">04 系统架构与部署设计</a><a href="05-model.html">05 模型与算法方案</a><a href="06-safety-hazop.html">06 安全·合规·HAZOP</a><a href="07-wbs.html">07 实施计划 16 周 WBS</a><a href="08-testing.html">08 测试验证与用例</a><a href="09-ops-rollback.html" style="background:#e7f0f9;font-weight:700">09 部署运维与回滚</a><a href="10-budget-roi.html">10 预算·ROI·资源</a><a href="11-demo-signoff.html">11 演示脚本与验收模板</a><a href="12-impact.html">12 预期效果展示</a><h4 style="margin-top:10px">甲方回传表单</h4><a href="f1-confirmation.html">F1 甲方需求确认书</a><a href="f2-data-handover.html">F2 数据交接与联调申请单</a><a href="f3-test-record.html">F3 测试用例执行记录表</a><a href="f4-risk-waiver.html">F4 风险接受与例外申请单</a><a href="f5-uat-report.html">F5 UAT 用户验收测试报告</a><a href="f6-signoff.html">F6 项目验收签署单</a><h4 style="margin-top:12px">本册目录</h4><div id="localtoc"><small style="padding:0 8px">加载中…</small></div></nav>
+<main>
+<div class="cover">
+<span class="tag">BOOK 09 / 13</span>
+<h1>部署运维与回滚</h1>
+<p class="sub">上线检查单、灰度发布、回滚触发与演练、监控值班升级、漂移监测与再训练工单。</p>
+<div class="meta"><span><b>版本</b>：V1.0</span><span><b>分册</b>：09 / 13</span><span><b>责任人</b>：运维 + 自动化</span><span><b>依赖</b>：04 架构、08 测试通过</span><span><b>输出</b>：部署手册 + 回滚预案 + 值守表</span></div>
+</div>
+
+
+<section id="checklist">
+<h2><span class="num">09.1</span>上线前检查单（分类）</h2>
+<div class="tw"><table>
+<thead><tr><th>类别</th><th>检查项（示例）</th></tr></thead><tbody>
+<tr><td class="k">网络与隔离</td><td>四层隔离生效；OT 只读；跨区单向；出口公网拒绝；证书有效期与轮换</td></tr>
+<tr><td class="k">账号与权限</td><td>MFA；RBAC 最小权限；无 DCS/SIS 写凭据；堡垒机跳转；审计开启</td></tr>
+<tr><td class="k">数据与模型</td><td>质量门禁全绿；模型卡齐备；适用域与拒答阈值标定；金标准集就位</td></tr>
+<tr><td class="k">监控与备份</td><td>指标/日志/追踪接通；告警通道与升级链；备份成功；恢复可演练</td></tr>
+<tr><td class="k">回滚准备</td><td>人工流程可用；回滚脚本/清单就位；灰度方案与观察窗明确</td></tr>
+<tr><td class="k">文档与培训</td><td>操作手册、应急预案、培训完成；遗留问题有责任人和期限</td></tr>
+</tbody></table></div>
+<p><small>完整检查单在上线前逐条打勾并签字；任一项不满足不得放量。</small></p>
+</section>
+
+<section id="gray">
+<h2><span class="num">09.2</span>灰度发布与观察窗</h2>
+<div class="tw"><table>
+<thead><tr><th>阶段</th><th>范围</th><th>观察重点</th></tr></thead><tbody>
+<tr><td class="k">影子运行</td><td>只采集与比对，不提示给业务</td><td>数据质量、模型输出与人工对照</td></tr>
+<tr><td class="k">灰度 5%</td><td>少量场景/点位试用</td><td>误报、时延、采纳与驳回、异常提示</td></tr>
+<tr><td class="k">灰度 20%</td><td>扩大范围</td><td>稳定性、并发、告警闭环</td></tr>
+<tr><td class="k">100%</td><td>纳入范围全量</td><td>保持监控与人工兜底</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="rollback">
+<h2><span class="num">09.3</span>回滚触发与演练</h2>
+<ul>
+<li>触发阈值：S1/S2 缺陷出现、误报影响生产、模型域外率异常升高、链路不可用、数据质量告警未解除。</li>
+<li>回滚动作：退回人工流程，建议池冻结，版本回退，保留现场日志与证据；目标 15 分钟内完成。</li>
+<li>回滚不影响生产：AI 旁路定位，回退后人工作业始终可用。</li>
+<li>上线前完成一次断网/GPU 故障降级与回滚演练，记录计时与结果。</li>
+</ul>
+</section>
+
+<section id="ops">
+<h2><span class="num">09.4</span>监控告警与值班升级</h2>
+<div class="tw"><table>
+<thead><tr><th>项</th><th>要求</th></tr></thead><tbody>
+<tr><td class="k">告警推送</td><td>事件到送达 ≤5 min（p95），带截图/定位/条款号</td></tr>
+<tr><td class="k">签收闭环</td><td>未签收 10 min 自动升级上一级，无静默丢弃</td></tr>
+<tr><td class="k">值守表</td><td>值班人、升级路径、联系方式；PoC 期与生产期分别约定</td></tr>
+<tr><td class="k">可观测留存</td><td>指标/日志/追踪 ≥6 个月，随机抽 5 个请求可全链路还原</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="drift">
+<h2><span class="num">09.5</span>漂移监测与再训练工单</h2>
+<ul>
+<li>PSI &gt;0.2 触发漂移告警；域内样本占比、驳回率、残差分布纳入监测。</li>
+<li>再训练走工单：触发原因、数据范围、版本对比、评审与上线审批，旧版本可回退。</li>
+<li>模型与数据版本可追溯，任意结论可复现（NFR-O-003）。</li>
+</ul>
+</section>
+
+</main>
+</div>
+<footer><div class="fl">本文件为《化工行业 AI 落地 PoC 交付包》分册之一，随包共 19 份（技术分册 13 份 00–12 + 甲方回传表单 6 份 F1–F6）。文中 KPI 基线值引自项目前期公开口径，<b>开工前须以甲方近 12 个月真实数据复核</b>；预算与算力为量级估算，采购前须询价；涉及工艺安全、功能安全（SIS）、合规结论的内容须由甲方持证工程师与法务复核签署后方可执行。</div><div class="fl" style="margin-top:10px">Copyright © 2026 CHQ Company. All rights reserved. Author &amp; Principal Architect: Richard Chen</div>
+</footer>
+<script>
+(function(){
+  var hosts=document.getElementById('localtoc'); if(!hosts) return;
+  var hs=[]; document.querySelectorAll('main h2,main h3').forEach(function(h){
+    if(!h.id){ h.id='s'+Math.random().toString(36).slice(2,8); }
+    hs.push(h);
+  });
+  if(!hs.length){ hosts.innerHTML='<small style="padding:0 8px">—</small>'; return; }
+  hs.forEach(function(h){
+    var t=(h.textContent||'').replace(/\s+/g,' ').trim();
+    var a=document.createElement('a');
+    a.href='#'+h.id; a.textContent=t;
+    if(h.tagName==='H3') a.className='lv3';
+    hosts.appendChild(a);
+  });
+})();
+</script>
+<script>window.__GATE_BASE__='../';</script>
+<script src="../assets/js/auth.js"></script>
+<script>CHQAuth.requireAuth();</script>
+</body>
+</html>
