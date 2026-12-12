@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02 需求规格 SRS | PoC 交付包</title>
+<link rel="stylesheet" href="assets/common.css">
+<style>
+@media print{ .topbar{display:none!important} }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+<div class="crumb"><a href="00-readme.html">PoC 交付包</a> / <span>02 需求规格 SRS</span></div>
+<div class="topacts"><a class="btn" href="../main.html">← 总览</a>
+<a class="btn" href="00-readme.html">总纲</a>
+<a class="btn" href="12-impact.html">预期效果</a>
+<button class="btn pri" onclick="window.print()">打印 / 存 PDF</button>
+</div></div></div>
+<div class="wrap">
+<nav class="toc"><h4>交付包分册</h4>
+<a href="00-readme.html" title="包结构·依赖关系·最小可用集·评审材料取舍">00 总纲 README</a>
+<a href="01-scope.html" title="场景优先级评分·PoC边界·KPI基线·对照组设计">01 立项·范围·基线</a>
+<a href="02-srs.html" style="background:#e7f0f9;font-weight:700" title="FR/NFR 逐条编号·每条可验证验收条件">02 需求规格 SRS</a>
+<a href="03-data-contract.html" title="Schema·OPC UA节点表·单位制·质量门禁">03 数据字典与接口契约</a>
+<a href="04-architecture.html" title="四层网络隔离·版本矩阵·容量与算力测算">04 系统架构与部署设计</a>
+<a href="05-model.html" title="灰箱残差·训练切分·适用域与拒答">05 模型与算法方案</a>
+<a href="06-safety-hazop.html" title="SIS只读约束·等保/62443·红线清单">06 安全·合规·HAZOP</a>
+<a href="07-wbs.html" title="逐周任务·里程碑·关键路径·人力曲线">07 实施计划 16 周 WBS</a>
+<a href="08-testing.html" title="单元/集成/性能/对抗·金标准集构造">08 测试验证与用例</a>
+<a href="09-ops-rollback.html" title="上线检查单·灰度·回滚触发·值守表">09 部署运维与回滚</a>
+<a href="10-budget-roi.html" title="A/B/C三档·漏算成本·ROI敏感性">10 预算·ROI·资源</a>
+<a href="11-demo-signoff.html" title="15分钟分镜·三个高光片段·签字页">11 演示脚本与验收模板</a>
+<a href="12-impact.html" title="量化对比·KPI看板原型·走查脚本">12 预期效果展示</a>
+<h4 style="margin-top:10px">甲方回传表单</h4>
+<a href="f1-confirmation.html" title="★可填写·范围与6场景需求勾选·签字">F1 甲方需求确认书</a>
+<a href="f2-data-handover.html" title="★可填写·数据批次·OPC UA点表·窗口申请">F2 数据交接与联调申请单</a>
+<a href="f3-test-record.html" title="★可填写·逐条判定·缺陷登记·回归">F3 测试用例执行记录表</a>
+<a href="f4-risk-waiver.html" title="★可填写·红线偏离·补偿措施·审批">F4 风险接受与例外申请单</a>
+<a href="f5-uat-report.html" title="★可填写·场景走查·KPI实测·结论">F5 UAT 用户验收测试报告</a>
+<a href="f6-signoff.html" title="★可填写·交付物清点·尾项·多方会签">F6 项目验收签署单</a>
+<h4 style="margin-top:12px">本册目录</h4>
+<div id="localtoc"><small style="padding:0 8px">加载中…</small></div>
+</nav>
+<main>
+<div class="cover">
+<span class="tag">BOOK 02 / 13</span>
+<h1>02 需求规格说明书（SRS）</h1>
+<p class="sub">56 条功能需求 + 21 条非功能需求，逐条编号、逐条带可验证的验收条件。这一册是后面测试、验收、审计共同的对账基准。</p>
+<div class="meta"><span><b>版本</b>：V1.0</span><span><b>分册</b>：02 / 13</span><span><b>责任人</b>：实施方系统分析师 + 甲方业务口</span><span><b>耗时</b>：第 2–3 周，约 10 人日</span><span><b>依赖</b>：01 册边界已定</span><span><b>输出</b>：SRS 定稿 + 追溯矩阵（评审签字）</span></div>
+</div>
+
+<section id="fr">
+<h2><span class="num">02.1</span>功能需求 FR（56 条）</h2>
+<p class="lead">编号规则 <code>FR-场景域-序号</code>：RD 研发 / PF 配方 / PR 工艺 / SE 安全环保 / DC 合规文档 / SC 供应链碳 / CM 公共。
+优先级 <span class="chip">M</span> 必须 / <span class="chip">S</span> 应该 / <span class="chip">C</span> 可延后（MoSCoW）。</p>
+
+<h3>合规文档域 DC（首发场景，14 条）</h3>
+<div class="tw"><table>
+<thead><tr><th>编号</th><th>需求描述</th><th>优先级</th><th>验收条件（可测）</th></tr></thead>
+<tbody>
+<tr><td class="k">FR-DC-001</td><td>上传 P&amp;ID（PDF/DWG/图片）并解析出设备位号、管线号、阀门</td><td><span class="chip">M</span></td><td>10 张真实 P&amp;ID 上位号召回 ≥ 90%，位号字符串完全匹配</td></tr>
+<tr><td class="k">FR-DC-002</td><td>按管线/设备自动切分 HAZOP 节点，输出节点清单与边界说明</td><td><span class="chip">M</span></td><td>与人工节点划分对比，遗漏节点 = 0（漏一个即不可接受）</td></tr>
+<tr><td class="k">FR-DC-003</td><td>按「引导词 × 工艺参数」矩阵生成偏差清单（如 无/流量、高/温度）</td><td><span class="chip">M</span></td><td>引导词覆盖 ≥ 7 类，参数覆盖 ≥ 8 类，组合去重后可导出 CSV</td></tr>
+<tr><td class="k">FR-DC-004</td><td>对每条偏差给出原因 → 后果 → 现有保护 → 建议措施初稿，并逐条挂引用来源</td><td><span class="chip">M</span></td><td>100% 条目带来源定位（文件+页码/段落），无来源条目自动标记</td></tr>
+<tr><td class="k">FR-DC-005</td><td>引用来源限定为甲方已入库的 P&amp;ID、操作规程、SDS、联锁因果表</td><td><span class="chip">M</span></td><td>检索命中范围外文档的请求被拒绝并记录</td></tr>
+<tr><td class="k">FR-DC-006</td><td>数值类结论（温度/压力/浓度/设定值）必须从原文回读校验，不得由模型生成</td><td><span class="chip">M</span></td><td>对抗测试 50 条：模型若输出未在原文出现的数值，系统拦截</td></tr>
+<tr><td class="k">FR-DC-007</td><td>输出文档标注「AI 生成初稿，未经签署不得用于生产」，含水印与生成时间戳</td><td><span class="chip">M</span></td><td>导出文件 100% 含水印；去掉水印的离线导出路径不存在</td></tr>
+<tr><td class="k">FR-DC-008</td><td>提供专家签署工作流：逐条接受 / 修改 / 驳回，留痕修改前后对照</td><td><span class="chip">M</span></td><td>每条建议有签署人、时间、意见；未签署条目不得进入正式版</td></tr>
+<tr><td class="k">FR-DC-009</td><td>驳回内容回流为负样本，用于后续提示词与检索优化</td><td><span class="chip">S</span></td><td>驳回率按周出报表，可下钻到引导词类型</td></tr>
+<tr><td class="k">FR-DC-010</td><td>SDS 与标签一致性核验：CAS、危险类别、警示词、防范说明、运输信息交叉比对</td><td><span class="chip">M</span></td><td>200 份埋错样本召回 ≥ 95%，误报 ≤ 10%</td></tr>
+<tr><td class="k">FR-DC-011</td><td>法规版本比对：与最新版分类标准/GHS 修订对照，提示需更新项</td><td><span class="chip">S</span></td><td>法规库可手动更新，更新后 24h 内出差异清单</td></tr>
+<tr><td class="k">FR-DC-012</td><td>导出 Word / Excel / PDF，保留表格结构与位号超链接</td><td><span class="chip">M</span></td><td>导出后再导入解析，位号无损</td></tr>
+<tr><td class="k">FR-DC-013</td><td>同一装置历史 HAZOP 可复用：变更部分高亮，未变部分继承并标注</td><td><span class="chip">C</span></td><td>复评项目准备时间 ↓ ≥ 50%</td></tr>
+<tr><td class="k">FR-DC-014</td><td>全部操作审计留痕（谁、何时、上传/查询/导出/签署了什么）</td><td><span class="chip">M</span></td><td>审计日志保留 ≥ 2 年，不可删除，可按人/时间/对象检索</td></tr>
+</tbody></table></div>
+
+<h3>安全环保域 SE（10 条）</h3>
+<div class="tw"><table>
+<thead><tr><th>编号</th><th>需求描述</th><th>优先级</th><th>验收条件</th></tr></thead>
+<tbody>
+<tr><td class="k">FR-SE-001</td><td>接入作业票系统数据（动火/受限空间/高处/临时用电等），按风险等级分类</td><td><span class="chip">M</span></td><td>8 类作业票全覆盖，日增量同步时延 ≤ 15 min</td></tr>
+<tr><td class="k">FR-SE-002</td><td>作业票与气体检测数据交叉核验：超限/缺测/超时未复测告警</td><td><span class="chip">M</span></td><td>50 张违规票据命中 ≥ 90%，无误报导致停工的事件</td></tr>
+<tr><td class="k">FR-SE-003</td><td>视频流接入，识别未戴安全帽/未穿防护服/未系安全带/闯入警戒区</td><td><span class="chip">M</span></td><td>固定机位 mAP ≥ 0.85，误报 ≤ 5 次/路/天</td></tr>
+<tr><td class="k">FR-SE-004</td><td>烟火、烟雾、跑冒滴漏（液体/蒸汽）识别</td><td><span class="chip">S</span></td><td>烟雾召回 ≥ 90%，明火召回 ≥ 95%，时延 ≤ 3 s</td></tr>
+<tr><td class="k">FR-SE-005</td><td>作业票与视频时空关联：票面地点/时段内出现人员即核验防护穿戴</td><td><span class="chip">S</span></td><td>关联准确率 ≥ 85%（人工抽核 200 例）</td></tr>
+<tr><td class="k">FR-SE-006</td><td>告警分级推送（企业微信/短信/声光），带截图与定位</td><td><span class="chip">M</span></td><td>从事件发生到送达 ≤ 5 min（p95）</td></tr>
+<tr><td class="k">FR-SE-007</td><td>告警确认闭环：签收 → 处置 → 回填结果，超时升级</td><td><span class="chip">M</span></td><td>未签收 10 min 自动升级至上一级，无静默丢弃</td></tr>
+<tr><td class="k">FR-SE-008</td><td>防爆区设备选型与布点清单，满足区域防爆等级要求</td><td><span class="chip">M</span></td><td>每台设备有防爆合格证编号与适用区域，100% 归档</td></tr>
+<tr><td class="k">FR-SE-009</td><td>隐患台账自动汇总与趋势统计（按装置/类型/班组）</td><td><span class="chip">S</span></td><td>周报自动生成，口径与人工台账一致</td></tr>
+<tr><td class="k">FR-SE-010</td><td><b>系统不得</b>自动中止作业、自动审批、替代监护人签字</td><td><span class="chip">M</span></td><td>代码审计 + 权限审计：不存在该能力的接口</td></tr>
+</tbody></table></div>
+
+<h3>工艺装置域 PR（8 条）</h3>
+<div class="tw"><table>
+<thead><tr><th>编号</th><th>需求描述</th><th>优先级</th><th>验收条件</th></tr></thead>
+<tbody>
+<tr><td class="k">FR-PR-001</td><td>OPC UA 只读采集指定点位，证书双向认证</td><td><span class="chip">M</span></td><td>连接成功率 ≥ 99.9%；对 OT 侧<b>零写操作</b>（抓包验证）</td></tr>
+<tr><td class="k">FR-PR-002</td><td>数据清洗：去重、去毛刺、停开车段剔除、单位归一</td><td><span class="chip">M</span></td><td>清洗规则可配置；抽样 1000 点准确率 ≥ 99%</td></tr>
+<tr><td class="k">FR-PR-003</td><td>关键质量/能耗指标软测量（灰箱：机理 + 残差模型）</td><td><span class="chip">M</span></td><td>离线 MAE 优于纯机理与纯数据基线；在线误差 ≤ 3%</td></tr>
+<tr><td class="k">FR-PR-004</td><td>软测量结果带置信区间，超适用域显示「不可信」而非给数</td><td><span class="chip">M</span></td><td>域外样本拒答 ≥ 90%；区间覆盖率 ≈ 90%（标称值）</td></tr>
+<tr><td class="k">FR-PR-005</td><td>能耗优化建议离线计算，人工确认后由操作员手工下发</td><td><span class="chip">M</span></td><td>建议仅落库 + 展示；无直达 DCS 的写通道</td></tr>
+<tr><td class="k">FR-PR-006</td><td>设备健康度评分与劣化趋势预警（泵/压缩机/换热器等）</td><td><span class="chip">S</span></td><td>历史故障回溯：提前 ≥ 7 天预警率 ≥ 60%</td></tr>
+<tr><td class="k">FR-PR-007</td><td>趋势同源对比：同工况历史最优点 vs 当前，列出偏差变量</td><td><span class="chip">S</span></td><td>工艺工程师可用性盲评 ≥ 4/5 分</td></tr>
+<tr><td class="k">FR-PR-008</td><td>全部模型建议进入「建议池」，采纳/驳回留痕，供效果归因</td><td><span class="chip">M</span></td><td>采纳率可统计；未采纳原因可分类</td></tr>
+</tbody></table></div>
+
+<h3>其余域（24 条，摘要）</h3>
+<div class="tw"><table>
+<thead><tr><th>域</th><th>编号段</th><th>关键需求</th></tr></thead>
+<tbody>
+<tr><td class="k">配方 PF</td><td>FR-PF-001…005</td><td>历史小试报告结构化入库（含纸质 OCR）；成分数据 CLR/ILR 变换；性能预测 + 置信区间；多目标 Pareto 推荐 Top-5；推荐结果自动排实验单</td></tr>
+<tr><td class="k">研发 RD</td><td>FR-RD-001…004</td><td>分子表征与性质预测；逆合成路线可行性过滤；路线成本/安全/三废多维打分；候选按"预期信息增益"排序</td></tr>
+<tr><td class="k">供应链碳 SC</td><td>FR-SC-001…003</td><td>批次血缘追踪；碳足迹按 ISO 14067 核算并可下钻到因子；异常排放归因（因果推断而非相关）</td></tr>
+<tr><td class="k">公共 CM</td><td>FR-CM-001…012</td><td>统一登录与 RBAC；单位制强制校验；审计日志；模型版本管理；适用域监控；数据质量门禁；告警通道；导出；配置中心；健康检查；备份；离线可运行</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="nfr">
+<h2><span class="num">02.2</span>非功能需求 NFR（21 条）</h2>
+<div class="tw"><table>
+<thead><tr><th>编号</th><th>类别</th><th>要求</th><th>验收条件</th></tr></thead>
+<tbody>
+<tr><td class="k">NFR-P-001</td><td>性能</td><td>文档类推理 p95 ≤ 8 s（含检索+生成）</td><td>50 并发压测，持续 30 min</td></tr>
+<tr><td class="k">NFR-P-002</td><td>性能</td><td>软测量/评分类接口 p95 ≤ 2 s</td><td>100 并发，p95、p99 双指标</td></tr>
+<tr><td class="k">NFR-P-003</td><td>性能</td><td>视频分析：单路 1080p/25fps 实时，8 路并发</td><td>连续 72 h 无丢帧累积</td></tr>
+<tr><td class="k">NFR-P-004</td><td>性能</td><td>时序库写入 ≥ 50 万点/秒，查询 1 年跨度 ≤ 3 s</td><td>压测报告</td></tr>
+<tr><td class="k">NFR-S-001</td><td>伸缩</td><td>数据点位从 5 千扩到 5 万不需改架构</td><td>扩容演练一次通过</td></tr>
+<tr><td class="k">NFR-S-002</td><td>伸缩</td><td>模型服务可横向加副本，无状态</td><td>加副本后吞吐线性提升 ≥ 80%</td></tr>
+<tr><td class="k">NFR-A-001</td><td>可用</td><td>PoC 期 ≥ 99.5%；生产期 ≥ 99.9%</td><td>月度统计，计划停机不计</td></tr>
+<tr><td class="k">NFR-A-002</td><td>可用</td><td>单 GPU 节点故障自动降级，不整体不可用</td><td>拔电演练，降级路径生效 ≤ 60 s</td></tr>
+<tr><td class="k">NFR-A-003</td><td>恢复</td><td>RPO ≤ 15 min，RTO ≤ 2 h</td><td>恢复演练实测</td></tr>
+<tr><td class="k">NFR-SEC-001</td><td>安全</td><td>等保 2.0 三级技术要求逐条满足（见 06 册映射表）</td><td>第三方测评或自评表全项通过</td></tr>
+<tr><td class="k">NFR-SEC-002</td><td>安全</td><td>OT 区<b>零写入</b>；跨区只走 DMZ，单向优先</td><td>抓包 + 防火墙策略审计</td></tr>
+<tr><td class="k">NFR-SEC-003</td><td>安全</td><td>OPC UA 使用 Basic256Sha256 双向证书，证书 1 年轮换</td><td>策略核对 + 轮换演练</td></tr>
+<tr><td class="k">NFR-SEC-004</td><td>安全</td><td>全部组件无公网出口；依赖包走内网镜像源</td><td>出口防火墙零命中</td></tr>
+<tr><td class="k">NFR-SEC-005</td><td>安全</td><td>镜像签名 + SBOM；高危漏洞 72 h 内修复</td><td>扫描报告 + 修复记录</td></tr>
+<tr><td class="k">NFR-C-001</td><td>合规</td><td>数据不出甲方机房；模型本地部署</td><td>架构审计 + 流量审计</td></tr>
+<tr><td class="k">NFR-C-002</td><td>合规</td><td>AI 输出不得作为唯一决策依据，界面强制提示</td><td>UI 走查 + 条款检查</td></tr>
+<tr><td class="k">NFR-O-001</td><td>可运维</td><td>全链路指标/日志/追踪三件套齐备，保留 ≥ 6 个月</td><td>随机抽 5 个请求可全链路还原</td></tr>
+<tr><td class="k">NFR-O-002</td><td>可运维</td><td>模型漂移监测：PSI &gt; 0.2 触发告警与再训练工单</td><td>注入漂移数据，告警触发</td></tr>
+<tr><td class="k">NFR-O-003</td><td>可运维</td><td>模型与数据版本可追溯，任意结论可复现</td><td>随机抽 3 条结论复现成功</td></tr>
+<tr><td class="k">NFR-U-001</td><td>易用</td><td>业务人员培训 ≤ 2 h 可独立操作主流程</td><td>5 名业务人员实测通过</td></tr>
+<tr><td class="k">NFR-U-002</td><td>易用</td><td>关键操作 ≤ 3 次点击；支持中文全角/单位自动换算</td><td>可用性走查</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="trace">
+<h2><span class="num">02.3</span>需求 ↔ 用例 ↔ 验收 追溯矩阵</h2>
+<p class="lead">评审和审计最常问的一句："这条要求，你怎么证明做到了？"下表就是答案的索引。用例编号详见 08 册。</p>
+<div class="tw"><table>
+<thead><tr><th>需求段</th><th>用例段</th><th>验收记录</th><th>签字方</th></tr></thead>
+<tbody>
+<tr><td>FR-DC-001…014</td><td>TC-DC-001…040</td><td>AT-DC-01（HAZOP 10 节点）/ AT-DC-02（SDS 埋错集）</td><td>工艺工程师 + 安全总监</td></tr>
+<tr><td>FR-SE-001…010</td><td>TC-SE-001…035</td><td>AT-SE-01（50 张违规票）/ AT-SE-02（视频 mAP）</td><td>安全总监 + HSE</td></tr>
+<tr><td>FR-PR-001…008</td><td>TC-PR-001…030</td><td>AT-PR-01（软测量误差）/ AT-PR-02（零写抓包）</td><td>自动化工程师 + 生产部</td></tr>
+<tr><td>FR-PF / RD / SC</td><td>TC-PF/RD/SC</td><td>AT-PF-01 等（二期）</td><td>研发负责人</td></tr>
+<tr><td>FR-CM-001…012</td><td>TC-CM-001…025</td><td>AT-CM-01（等保项）/ AT-CM-02（恢复演练）</td><td>IT + 信息安全</td></tr>
+<tr><td>NFR-*</td><td>TC-NF-001…020</td><td>压测报告 / 演练记录 / 扫描报告</td><td>IT 负责人</td></tr>
+</tbody></table></div>
+<div class="box r"><span class="t">三条不可协商的需求</span>
+<b>FR-DC-006</b>（数值必须原文回读）、<b>FR-SE-010</b>（不得自动中止/审批）、<b>NFR-SEC-002</b>（OT 零写入）。
+这三条如果被裁剪，本方案的安全前提就不成立，须重新走 06 册评审，不能由项目组自行决定。</div>
+</section>
+
+</main>
+</div>
+<footer><div class="fl">
+本文件为《化工行业 AI 落地 PoC 交付包》分册之一，随包共 <b>19 份</b>（技术分册 13 份 00–12 + 甲方回传表单 6 份 F1–F6）。文中 KPI 基线值引自项目前期公开口径，<b>开工前须以甲方近 12 个月真实数据复核</b>；预算与算力为量级估算，采购前须询价；涉及工艺安全、功能安全（SIS）、合规结论的内容须由甲方持证工程师与法务复核签署后方可执行。
+</div><div class="fl" style="margin-top:10px">Copyright © 2026 CHQ Company. All rights reserved. Author &amp; Principal Architect: Richard Chen</div>
+</footer>
+<script>
+(function(){
+  var hosts=document.getElementById('localtoc'); if(!hosts) return;
+  var hs=[]; document.querySelectorAll('main h2,main h3').forEach(function(h){
+    if(!h.id){ h.id='s'+Math.random().toString(36).slice(2,8); }
+    hs.push(h);
+  });
+  if(!hs.length){ hosts.innerHTML='<small style="padding:0 8px">—</small>'; return; }
+  var out=[];
+  hs.forEach(function(h){
+    var t=(h.textContent||'').replace(/\s+/g,' ').trim();
+    var a=document.createElement('a');
+    a.href='#'+h.id; a.textContent=t;
+    if(h.tagName==='H3') a.className='lv3';
+    hosts.appendChild(a);
+  });
+})();
+</script>
+<script>window.__GATE_BASE__='../';</script>
+<script src="../assets/js/auth.js"></script>
+<script>CHQAuth.requireAuth();</script>
+</body>
+</html>
