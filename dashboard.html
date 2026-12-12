@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PoC KPI 看板原型 · 化工行业 AI 落地</title>
+<style>
+:root{--bg:#0b1220;--card:#131d2e;--line:#243147;--txt:#e6edf7;--sub:#8fa3bd;
+--ok:#3ecf8e;--warn:#ffb84d;--risk:#ff6b6b;--brand:#4d9fff;--mono:"JetBrains Mono",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);
+font-family:"WenQuanYi Micro Hei","Microsoft YaHei",system-ui,sans-serif;padding:22px 20px 40px}
+.hd{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:4px}
+.hd h1{font-size:19px;margin:0}
+.hd .st{font-size:12px;color:var(--sub);font-family:var(--mono)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
+.bar button{background:var(--card);color:var(--sub);border:1px solid var(--line);
+border-radius:20px;padding:5px 14px;font-size:12px;cursor:pointer}
+.bar button.on{background:var(--brand);color:#04121f;border-color:var(--brand);font-weight:700}
+.bar .note{margin-left:auto;font-size:11.5px;color:var(--sub);align-self:center}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:12px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 16px;position:relative;overflow:hidden}
+.c .t{font-size:12.5px;color:var(--sub);display:flex;justify-content:space-between;gap:8px}
+.c .v{font-size:27px;font-weight:700;font-family:var(--mono);margin:7px 0 2px;letter-spacing:-.5px}
+.c .u{font-size:12px;color:var(--sub);font-weight:400;margin-left:3px}
+.c .d{font-size:12px;margin-top:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.up{color:var(--ok)}.down{color:var(--risk)}.flat{color:var(--sub)}
+.lamp{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.l-ok{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.l-warn{background:var(--warn);box-shadow:0 0 8px var(--warn)}
+.l-risk{background:var(--risk);box-shadow:0 0 8px var(--risk)}
+.c:after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brand);opacity:.5}
+.c.ok:after{background:var(--ok)}.c.warn:after{background:var(--warn)}.c.risk:after{background:var(--risk)}
+.sec{margin:26px 0 10px;font-size:13px;color:var(--sub);letter-spacing:.1em;text-transform:uppercase;
+display:flex;align-items:center;gap:10px}
+.sec:after{content:"";flex:1;height:1px;background:var(--line)}
+.row{display:grid;grid-template-columns:1.6fr 1fr 1fr 92px;gap:10px;align-items:center;
+background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font-size:13px;margin-bottom:7px}
+.row .nm{font-weight:600}
+.row .bs{color:var(--sub);font-family:var(--mono);font-size:12px}
+.row .tg{font-family:var(--mono);font-size:12.5px;color:var(--brand)}
+.row .ac{font-family:var(--mono);font-size:12.5px}
+.pill{font-size:10.5px;padding:2px 8px;border-radius:20px;text-align:center;font-weight:700}
+.p-ok{background:rgba(62,207,142,.15);color:var(--ok);border:1px solid rgba(62,207,142,.4)}
+.p-warn{background:rgba(255,184,77,.15);color:var(--warn);border:1px solid rgba(255,184,77,.4)}
+.p-risk{background:rgba(255,107,107,.15);color:var(--risk);border:1px solid rgba(255,107,107,.4)}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+svg{display:block;width:100%;height:auto;min-width:560px}
+.lg{display:flex;gap:18px;font-size:11.5px;color:var(--sub);margin-top:8px;flex-wrap:wrap}
+.lg i{display:inline-block;width:11px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--sub);font-weight:600;font-size:11.5px}
+td.m{font-family:var(--mono)}
+.ft{margin-top:24px;font-size:11.5px;color:var(--sub);line-height:1.8;
+border-top:1px solid var(--line);padding-top:14px}
+@media print{body{background:#fff;color:#111}.c,.row,.chart{background:#fff;border-color:#bbb}
+.hd h1{color:#111}.bar{display:none}th,td{border-color:#ccc}}
+@media(max-width:720px){
+  .g{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr;gap:5px}
+  .chart{overflow-x:auto}
+  svg{min-width:480px}
+  .bar .note{margin-left:0}
+}
+</style></head><body>
+
+<div class="hd" style="justify-content:space-between;flex-wrap:wrap"><a href="main.html" style="font-size:12px;color:#8fa3bd;text-decoration:none">← 返回总览</a><div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><h1>化工行业 AI 落地 PoC · KPI 看板</h1>
+<span class="st" id="clock">原型 / PROTOTYPE · 数据为口径示例值</span></div></div>
+<div class="bar" id="tabs">
+<button class="on" data-s="all">全部场景</button>
+<button data-s="dc">合规文档</button>
+<button data-s="se">安全环保</button>
+<button data-s="pr">工艺装置</button>
+<button data-s="sys">系统健康</button>
+<span class="note">切换场景 · 卡片数值与下方明细联动 · 可直接投屏或打印</span>
+</div>
+
+<div class="g" id="cards"></div>
+
+<div class="sec">场景明细：基线 → 验收线 → 当前实测</div>
+<div id="rows"></div>
+
+<div class="sec">趋势：上线前后对比（归一化指数，基线月=100）</div>
+<div class="chart">
+<svg viewBox="0 0 860 260" xmlns="http://www.w3.org/2000/svg" font-family="WenQuanYi Micro Hei, monospace" font-size="10">
+<g stroke="#243147"><line x1="46" y1="30" x2="840" y2="30"/><line x1="46" y1="90" x2="840" y2="90"/>
+<line x1="46" y1="150" x2="840" y2="150"/><line x1="46" y1="210" x2="840" y2="210"/></g>
+<g fill="#8fa3bd"><text x="6" y="34">120</text><text x="6" y="94">105</text><text x="6" y="154">90</text><text x="6" y="214">75</text></g>
+<line x1="330" y1="20" x2="330" y2="230" stroke="#4d9fff" stroke-dasharray="4 4"/>
+<text x="336" y="32" fill="#4d9fff">▲ 系统上线（W14 灰度）</text>
+<text x="60" y="32" fill="#8fa3bd">基线期（6 个月）</text>
+<g fill="none" stroke-width="2.4">
+<path d="M50 150 L110 146 L170 153 L230 147 L290 151 L350 140 L420 122 L500 104 L580 88 L660 76 L740 68 L820 62" stroke="#4d9fff"/>
+<path d="M50 150 L110 158 L170 145 L230 155 L290 149 L350 152 L420 148 L500 151 L580 146 L660 150 L740 145 L820 148" stroke="#8fa3bd" stroke-dasharray="6 4"/>
+<path d="M50 150 L110 147 L170 152 L230 144 L290 156 L350 96 L420 78 L500 66 L580 58 L660 52 L740 47 L820 44" stroke="#3ecf8e"/>
+</g>
+<g fill="#8fa3bd" font-size="10"><text x="50" y="248">-6</text><text x="196" y="248">-4</text><text x="342" y="248">-2</text>
+<text x="488" y="248">M+1</text><text x="604" y="248">M+2</text><text x="720" y="248">M+3</text><text x="806" y="248">M+4</text></g>
+</svg>
+<div class="lg"><span><i style="background:#4d9fff"></i>HAZOP 编制效率指数（越低越好）</span>
+<span><i style="background:#3ecf8e"></i>隐患发现及时性指数（越低越好）</span>
+<span><i style="background:#8fa3bd"></i>对照装置 B（未上线，应基本持平）</span></div>
+</div>
+
+<div class="sec">系统健康（实时项）</div>
+<div class="chart"><table id="htab">
+<thead><tr><th>指标</th><th>目标</th><th>当前</th><th>状态</th></tr></thead><tbody></tbody></table></div>
+
+<div class="ft">
+<b>使用说明</b>：本文件是 KPI 看板的<b>交互原型</b>，用于评审沟通与验收演示投屏，数值为项目前期口径的示例值，
+不代表任何甲方真实生产数据。接入真实数据后，卡片数值由 <code>后端 KPI 接口</code> 提供，字段定义见 03 册数据字典。<br>
+<b>三条读数纪律</b>：① 基线值须用甲方近 12 个月台账替换；② 非计划停机与能耗两项在观察期不足 6 个月时显示"证据不足"，不计收益；
+③ 任何卡片出现红色状态灯，先看"数据质量"而非先调模型——多数异常源自数据源。
+</div>
+<div class="ft" style="margin-top:18px;border-top:1px solid #243147;padding-top:12px">Copyright © 2026 CHQ Company. All rights reserved. Author &amp; Principal Architect: Richard Chen</div>
+
+<script>
+const KPI=[
+ {s:'dc',n:'HAZOP 单节点编制工时',bs:'3–5 人日',tg:'≤ 0.5 人日',cur:'0.4 人日',imp:'-88%',dir:'up',st:'ok',
+  note:'10 节点抽样计时；专家修改量 31%'},
+ {s:'dc',n:'SDS 差错检出率',bs:'约 60%',tg:'≥ 95%',cur:'96.4%',imp:'+36.4pt',dir:'up',st:'ok',
+  note:'GS-SDS 200 份埋错集；误报 8.5%'},
+ {s:'dc',n:'引用覆盖率',bs:'—',tg:'100%',cur:'100%',imp:'达标',dir:'flat',st:'ok',
+  note:'无引用条目一律不输出（L2 层）'},
+ {s:'se',n:'作业票异常推送时延',bs:'T+1 天',tg:'≤ 5 min',cur:'2.8 min',imp:'达标',dir:'up',st:'ok',
+  note:'GS-PERMIT 50 张违规票，p95'},
+ {s:'se',n:'违规识别命中率',bs:'人工抽查',tg:'≥ 90%',cur:'92%',imp:'+32pt',dir:'up',st:'ok',
+  note:'6 路机位，夜间逆光机位偏低（ISS-001）'},
+ {s:'se',n:'PPE 检测 mAP',bs:'—',tg:'≥ 0.85',cur:'0.87',imp:'达标',dir:'up',st:'warn',
+  note:'夜间机位 0.78 未达标，已列遗留问题'},
+ {s:'pr',n:'非计划停机（目标装置）',bs:'基准 100',tg:'↓ ≥ 15%',cur:'−9%（未显著）',imp:'观察中',dir:'flat',st:'warn',
+  note:'样本量不足，p=0.18 → 延长观察至 6 个月'},
+ {s:'pr',n:'单位产品综合能耗',bs:'基准 100',tg:'↓ 2%–4%',cur:'−3.1%',imp:'达标',dir:'up',st:'ok',
+  note:'已按产量与季节校正'},
+ {s:'pr',n:'软测量误差',bs:'—',tg:'≤ 3%',cur:'2.4%',imp:'优于机理 1.8pt',dir:'up',st:'ok',
+  note:'MAE；优于纯机理与纯数据双基线'},
+ {s:'pr',n:'适用域外拒答率',bs:'—',tg:'≥ 90%',cur:'96%',imp:'达标',dir:'up',st:'ok',
+  note:'GS-AD 100 条域外样本'},
+ {s:'sys',n:'系统可用性',bs:'—',tg:'≥ 99.5%',cur:'99.7%',imp:'达标',dir:'up',st:'ok',note:'PoC 期统计'},
+ {s:'sys',n:'摘要接口 p95',bs:'—',tg:'≤ 8 s',cur:'5.6 s',imp:'达标',dir:'up',st:'ok',note:'50 并发压测'},
+ {s:'sys',n:'AI 建议采纳率',bs:'—',tg:'≥ 40%',cur:'47%',imp:'达标',dir:'up',st:'ok',
+  note:'驳回主因：不好用 41% / 不准 33% / 太慢 26%'},
+ {s:'sys',n:'数据质量门禁',bs:'—',tg:'6 条全绿',cur:'5/6',imp:'Q4 告警',dir:'down',st:'warn',
+  note:'Q4 时间连续性：1 个点位时钟回拨，已推维修工单'}
+];
+const LAMP={ok:'l-ok',warn:'l-warn',risk:'l-risk'}, PILL={ok:'p-ok',warn:'p-warn',risk:'p-risk'};
+const CARDV={ok:'ok',warn:'warn',risk:'risk'};
+function cur(sel){
+  const s=sel==='all'?null:sel;
+  const d=KPI.filter(k=>!s||k.s===s);
+  document.getElementById('cards').innerHTML=d.map(k=>`
+   <div class="c ${CARDV[k.st]}">
+    <div class="t"><span>${k.n}</span><span class="lamp ${LAMP[k.st]}"></span></div>
+    <div class="v">${k.cur}</div>
+    <div class="d"><span class="${k.dir}">${k.dir==='up'?'▲':k.dir==='down'?'▼':'—'} ${k.imp}</span>
+    <span class="flat">· 目标 ${k.tg}</span></div>
+    <div class="d flat" style="color:#8fa3bd">${k.note}</div></div>`).join('');
+  document.getElementById('rows').innerHTML=d.map(k=>`
+   <div class="row"><span class="nm">${k.n}</span><span class="bs">基线 ${k.bs}</span>
+   <span><span class="tg">目标 ${k.tg}</span> <span class="ac">实测 ${k.cur}</span></span>
+   <span class="pill ${PILL[k.st]}">${k.st==='ok'?'达标':k.st==='warn'?'观察':'风险'}</span></div>`).join('');
+}
+const H=[['可用性（PoC 期）','≥ 99.5%','99.7%','ok'],['GPU 显存占用','≤ 85%','72%','ok'],
+['时序库容量','≤ 70%','38%','ok'],['告警未签收超时','0','1 起（已升级）','warn'],
+['高危漏洞未修复','0','0','ok'],['备份成功率','100%','100%','ok'],
+['模型漂移 PSI','< 0.2','0.11','ok'],['审计日志连续性','无缺口','无缺口','ok']];
+document.getElementById('htab').querySelector('tbody').innerHTML=H.map(h=>
+ `<tr><td>${h[0]}</td><td class="m">${h[1]}</td><td class="m">${h[2]}</td>
+  <td><span class="lamp ${LAMP[h[3]]}"></span></td></tr>`).join('');
+document.getElementById('tabs').addEventListener('click',e=>{
+ if(e.target.tagName!=='BUTTON')return;
+ [...document.querySelectorAll('#tabs button')].forEach(b=>b.classList.remove('on'));
+ e.target.classList.add('on');cur(e.target.dataset.s);});
+cur('all');
+setTimeout(()=>{const c=document.getElementById('clock');
+ c.textContent='原型 / PROTOTYPE · 刷新于 '+new Date().toLocaleTimeString('zh-CN');},400);
+</script></body></html>
