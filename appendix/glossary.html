@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>术语表 · 化工行业 AI 落地 PoC · CHQ</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="toc">
+  <h2>附录</h2>
+  <ol>
+    <li><a href="boundary.html">边界与免责</a></li>
+    <li><a href="glossary.html">术语表</a></li>
+    <li><a href="sources.html">标准与依据台账</a></li>
+    <li><a href="../main.html">返回总览</a></li>
+  </ol>
+</nav>
+<main>
+<header class="page">
+  <h1>术语表</h1>
+  <p class="sub">方案中反复出现的工控、安全、研发与财务概念，按字母 / 类别释义。</p>
+</header>
+
+<section class="card">
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th style="width:170px">术语</th><th>释义</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">SIS</td><td>安全仪表系统（Safety Instrumented System），用于实现安全联锁与紧急停车；本方案中 AI 对其只读不写。</td></tr>
+      <tr><td class="mono">OT / IT</td><td>运营技术（车间控制层）与信息技术（管理层）；方案按四层网络隔离，二者受控摆渡。</td></tr>
+      <tr><td class="mono">OPC UA</td><td>跨平台工业数据通信协议；方案以只读订阅方式采集测点，节点表见数据字典分册。</td></tr>
+      <tr><td class="mono">DCS</td><td>分布式控制系统，装置过程控制的核心系统；属 OT 控制区。</td></tr>
+      <tr><td class="mono">HAZOP</td><td>危险与可操作性分析，系统化辨识工艺偏差与风险；AI 仅出初稿，由持证工程师评审签署。</td></tr>
+      <tr><td class="mono">MOC</td><td>变更管理（Management of Change），工艺、设备、控制策略变更须走审批流程。</td></tr>
+      <tr><td class="mono">SDS</td><td>化学品安全技术说明书；差错提示类结论须人工复核。</td></tr>
+      <tr><td class="mono">FR / NFR</td><td>功能需求 / 非功能需求；SRS 分册逐条编号并挂验收条件。</td></tr>
+      <tr><td class="mono">MoSCoW</td><td>需求优先级分级：Must / Should / Could / Won't。</td></tr>
+      <tr><td class="mono">AD 拒答</td><td>适用域判定（Applicability Domain）；样本超出训练覆盖范围时模型拒答而非强行输出。</td></tr>
+      <tr><td class="mono">灰箱残差</td><td>机理模型 + 数据驱动残差修正的混合结构；可解释性优于纯黑箱。</td></tr>
+      <tr><td class="mono">金标准集</td><td>经专家标注、用于评测模型准确性的基准样本集合。</td></tr>
+      <tr><td class="mono">WBS</td><td>工作分解结构；按周 / 任务包拆解的实施计划。</td></tr>
+      <tr><td class="mono">UAT</td><td>用户验收测试，由业务人员亲手执行的验收走查。</td></tr>
+      <tr><td class="mono">NPV / ROI</td><td>净现值 / 投资回报率；预算分册中的敏感性分析口径。</td></tr>
+      <tr><td class="mono">RPO / RTO</td><td>恢复点目标 / 恢复时间目标，衡量备份灾备能力。</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<div class="foot">
+  <b>Copyright © 2026 CHQ Company. All rights reserved.</b><br>
+  Author &amp; Principal Architect: Richard Chen
+</div>
+</main>
+</div>
+<script>window.__GATE_BASE__='../';</script>
+<script src="../assets/js/auth.js"></script>
+<script>CHQAuth.requireAuth();</script>
+</body>
+</html>
