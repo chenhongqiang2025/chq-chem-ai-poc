@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>项目验收签署单 | PoC 交付包</title>
+<link rel="stylesheet" href="assets/common.css">
+<style>@media print{ .topbar{display:none!important} }</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+<div class="crumb"><a href="00-readme.html">PoC 交付包</a> / <span>项目验收签署单</span></div>
+<div class="topacts"><a class="btn" href="../main.html">← 总览</a>
+<a class="btn" href="00-readme.html">总纲</a>
+<a class="btn" href="12-impact.html">预期效果</a>
+<button class="btn pri" onclick="window.print()">打印 / 存 PDF</button>
+</div></div></div>
+<div class="wrap">
+<nav class="toc"><h4>技术分册</h4><a href="00-readme.html">00 总纲 README</a><a href="01-scope.html">01 立项·范围·基线</a><a href="02-srs.html">02 需求规格 SRS</a><a href="03-data-contract.html">03 数据字典与接口契约</a><a href="04-architecture.html">04 系统架构与部署设计</a><a href="05-model.html">05 模型与算法方案</a><a href="06-safety-hazop.html">06 安全·合规·HAZOP</a><a href="07-wbs.html">07 实施计划 16 周 WBS</a><a href="08-testing.html">08 测试验证与用例</a><a href="09-ops-rollback.html">09 部署运维与回滚</a><a href="10-budget-roi.html">10 预算·ROI·资源</a><a href="11-demo-signoff.html">11 演示脚本与验收模板</a><a href="12-impact.html">12 预期效果展示</a><h4 style="margin-top:10px">甲方回传表单</h4><a href="f1-confirmation.html">F1 甲方需求确认书</a><a href="f2-data-handover.html">F2 数据交接与联调申请单</a><a href="f3-test-record.html">F3 测试用例执行记录表</a><a href="f4-risk-waiver.html">F4 风险接受与例外申请单</a><a href="f5-uat-report.html">F5 UAT 用户验收测试报告</a><a href="f6-signoff.html" style="background:#e7f0f9;font-weight:700">F6 项目验收签署单</a><h4 style="margin-top:12px">本册目录</h4><div id="localtoc"><small style="padding:0 8px">加载中…</small></div></nav>
+<main>
+<div class="cover">
+<span class="tag">FORM 06 / 甲方填写</span>
+<h1>项目验收签署单</h1>
+<p class="sub">交付物清点、需求与 KPI 验收结论、知识产权与数据归属、尾项质保金与运维移交，多方会签。</p>
+<div class="meta"><span><b>版本</b>：V1.0</span><span><b>填写方</b>：双方会签</span><span><b>性质</b>：触发付款与移交</span><span><b>密级</b>：商密</span></div>
+</div>
+<div class="tools"><button class="btn pri" onclick="window.print()">打印 / 导出 PDF（签字版）</button><button class="btn" onclick="POC_CLR()">清空本页填写</button><span class="sp" id="saveTip">填写内容仅保存在你本机浏览器，不会上传</span></div>
+
+<section>
+<h2><span class="num">F6.0</span>定位与生效条件</h2>
+<div class="fm-note"><b>本单是项目闭环的最后签署单</b>：交付物清点、需求与 KPI 验收结论、知识产权与数据归属、尾项与质保金、运维移交，多方会签加盖公章后触发付款与移交。
+<ol>
+<li>前置：F3 系统测试达标、F5 UAT 由甲方业务人员亲手执行并给出结论。</li>
+<li>本表清点的交付物须与实际位置一致；缺项不得在本单标记「已交付」。</li>
+<li>涉安全、合规结论的条目，须对应持证人员签署记录。</li>
+</ol></div>
+<div class="idh">
+<div class="it">项目名称<span class="v" contenteditable="true" data-ph=""></span></div>
+<div class="it">PoC 档位<span class="v" contenteditable="true" data-ph="A 验证级 / B 可用级 / C 生产级"></span></div>
+<div class="it">验收日期<span class="v" contenteditable="true" data-ph=""></span></div>
+<div class="it">被测版本 / 构建号<span class="v" contenteditable="true" data-ph=""></span></div>
+<div class="it">甲方项目负责人<span class="v" contenteditable="true" data-ph=""></span></div>
+<div class="it">乙方项目负责人<span class="v" contenteditable="true" data-ph=""></span></div>
+</div>
+</section>
+
+<section>
+<h2><span class="num">F6.1</span>交付物清点</h2>
+<div class="tw"><table>
+<thead><tr>
+<th style="width:22%">交付物类别</th><th class="f" style="width:30%">清单 / 位置</th>
+<th class="f" style="width:12%">是否交付</th><th class="f" style="width:18%">验收核对</th><th class="f" style="width:18%">备注 / 尾项</th>
+</tr></thead>
+<tbody>
+<tr><td class="k">技术文档 00–12</td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr>
+<tr><td class="k">甲方表单 F1–F5</td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr>
+<tr><td class="k">应用与前端</td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr>
+<tr><td class="k">模型与模型卡</td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr>
+<tr><td class="k">数据与知识库</td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr>
+<tr><td class="k">部署件与环境配置</td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr>
+<tr><td class="k">测试与验收证据</td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr>
+<tr><td class="k">培训与操作手册</td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr>
+</tbody></table></div>
+</section>
+
+<section>
+<h2><span class="num">F6.2</span>需求与 KPI 验收结论</h2>
+<div class="tw"><table>
+<thead><tr>
+<th class="f" style="width:16%">需求 / KPI 编号</th><th class="f" style="width:26%">简述</th>
+<th class="f" style="width:16%">F1 验收目标</th><th class="f" style="width:16%">F5 实测</th>
+<th class="f" style="width:12%">是否达标</th><th class="f" style="width:14%">未达标说明</th>
+</tr></thead>
+<tbody><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2><span class="num">F6.3</span>知识产权与数据归属</h2>
+<div class="tw"><table>
+<thead><tr><th class="f" style="width:30%">事项</th><th class="f" style="width:50%">确认内容</th><th class="f" style="width:20%">签署</th></tr></thead>
+<tbody>
+<tr><td class="k">甲方业务数据归属</td><td class="f" data-ph="数据不出甲方机房，归属与使用权约定"></td><td class="f" data-ph=""></td></tr>
+<tr><td class="k">模型 / 提示词 / 代码归属</td><td class="f" data-ph="权属、许可范围、二期复用约定"></td><td class="f" data-ph=""></td></tr>
+<tr><td class="k">第三方组件与授权</td><td class="f" data-ph="SBOM、许可证清单、内网镜像来源"></td><td class="f" data-ph=""></td></tr>
+<tr><td class="k">涉密与个人信息</td><td class="f" data-ph="脱敏与留存期限确认"></td><td class="f" data-ph=""></td></tr>
+</tbody></table></div>
+</section>
+
+<section>
+<h2><span class="num">F6.4</span>尾项、质保金与运维移交</h2>
+<div class="tw"><table>
+<thead><tr>
+<th class="f" style="width:8%">编号</th><th class="f" style="width:30%">遗留 / 尾项</th>
+<th class="f" style="width:14%">处理方式</th><th class="f" style="width:14%">责任人</th>
+<th class="f" style="width:14%">计划日期</th><th class="f" style="width:20%">质保金 / 扣款约定</th>
+</tr></thead>
+<tbody><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr></tbody></table></div>
+<div class="concl">
+<div class="row"><div class="k">验收总结论</div><div class="v" contenteditable="true" data-ph="通过验收 / 有条件通过（附关闭条件）/ 不通过"></div></div>
+<div class="row"><div class="k">运维移交</div><div class="v" contenteditable="true" data-ph="移交内容、值守与升级链、再训练责任"></div></div>
+<div class="row"><div class="k">付款节点确认</div><div class="v" contenteditable="true" data-ph="对应合同付款条款、质保金比例与释放条件"></div></div>
+</div>
+</section>
+
+<section>
+<h2><span class="num">F6.5</span>多方会签</h2>
+<div class="sign">
+<div class="b"><div class="r">甲方项目负责人</div><div class="box"></div><div class="l">签字 / 日期</div></div>
+<div class="b"><div class="r">甲方工艺 / 生产代表</div><div class="box"></div><div class="l">签字 / 日期</div></div>
+<div class="b"><div class="r">甲方安全 / EHS</div><div class="box"></div><div class="l">涉安全场景必签</div></div>
+<div class="b"><div class="r">甲方信息化负责人</div><div class="box"></div><div class="l">签字 / 日期</div></div>
+<div class="b"><div class="r">甲方法务 / 合规</div><div class="box"></div><div class="l">涉数据与权属必签</div></div>
+<div class="b"><div class="r">乙方项目负责人</div><div class="box"></div><div class="l">确认已知悉全部尾项</div></div>
+</div>
+<p><small>双方单位公章：　　　　　　　　　　　　　　　　　　　　　日期：　　年　月　日</small></p>
+</section>
+
+</main>
+</div>
+<footer><div class="fl">本文件为《化工行业 AI 落地 PoC 交付包》分册之一，随包共 19 份（技术分册 13 份 00–12 + 甲方回传表单 6 份 F1–F6）。文中 KPI 基线值引自项目前期公开口径，<b>开工前须以甲方近 12 个月真实数据复核</b>；预算与算力为量级估算，采购前须询价；涉及工艺安全、功能安全（SIS）、合规结论的内容须由甲方持证工程师与法务复核签署后方可执行。</div><div class="fl" style="margin-top:10px">Copyright © 2026 CHQ Company. All rights reserved. Author &amp; Principal Architect: Richard Chen</div>
+</footer>
+<script>
+(function(){
+  var key='poc_form_'+document.location.pathname.split('/').pop();
+  var eds=[];
+  document.querySelectorAll('td.f,th.f').forEach(function(td){
+    td.setAttribute('contenteditable','true'); td.spellcheck=false; eds.push(td);
+  });
+  function save(){
+    var d={}; eds.forEach(function(td,i){ d[i]=td.innerHTML; });
+    document.querySelectorAll('textarea.ta').forEach(function(t,i){ d['ta'+i]=t.value; });
+    try{ localStorage.setItem(key, JSON.stringify(d)); flash(); }catch(e){}
+  }
+  function load(){
+    var s=null; try{ s=localStorage.getItem(key); }catch(e){}
+    if(!s) return;
+    var d=JSON.parse(s);
+    eds.forEach(function(td,i){ if(d[i]!==undefined&&d[i]!=='') td.innerHTML=d[i]; });
+    document.querySelectorAll('textarea.ta').forEach(function(t,i){
+      if(d['ta'+i]!==undefined) t.value=d['ta'+i]; });
+  }
+  function flash(){
+    var el=document.getElementById('saveTip'); if(!el) return;
+    el.textContent='已自动保存到本机 '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});
+    el.className='saved';
+    setTimeout(function(){ el.textContent='填写内容仅保存在你本机浏览器，不会上传'; el.className=''; },2600);
+  }
+  window.POC_CLR=function(){
+    if(!confirm('确定清空本页所有已填内容？此操作不可撤销。')) return;
+    try{ localStorage.removeItem(key); }catch(e){}
+    document.location.reload();
+  };
+  document.addEventListener('input',function(){ clearTimeout(window.__t); window.__t=setTimeout(save,600); });
+  load();
+})();
+</script>
+<script>window.__GATE_BASE__='../';</script>
+<script src="../assets/js/auth.js"></script>
+<script>CHQAuth.requireAuth();</script>
+</body>
+</html>
