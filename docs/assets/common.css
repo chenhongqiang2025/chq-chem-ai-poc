@@ -1,0 +1,153 @@
+/* 化工行业 AI 落地 PoC 交付包 · 公共样式 */
+:root{
+  --ink:#101725; --ink2:#1d2839; --sub:#5b6b82; --line:#e2e8f0; --bg:#f5f7fa;
+  --card:#ffffff; --brand:#0f4c81; --brand2:#1a7f8c; --accent:#c2410c;
+  --ok:#15803d; --warn:#b45309; --risk:#b91c1c;
+  --mono:"JetBrains Mono",Consolas,"WenQuanYi Micro Hei Mono",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"WenQuanYi Micro Hei","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  font-size:15px;line-height:1.85;}
+/* 顶部条 */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+.topbar-in{max-width:1280px;margin:0 auto;padding:10px 24px;display:flex;
+  align-items:center;gap:14px;flex-wrap:wrap;}
+.crumb{font-size:12.5px;color:var(--sub)}
+.crumb a{color:var(--brand);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.topacts{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:7px;
+  padding:6px 12px;font-size:12.5px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--brand);color:var(--brand)}
+.btn.pri{background:var(--brand);color:#fff;border-color:var(--brand)}
+.btn.pri:hover{background:#0c3d68;color:#fff}
+/* 布局 */
+.wrap{max-width:1280px;margin:0 auto;padding:26px 24px 70px;display:grid;
+  grid-template-columns:236px minmax(0,1fr);gap:26px;align-items:start}
+nav.toc{position:sticky;top:62px;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:14px 12px;max-height:calc(100vh - 88px);overflow:auto;
+  font-size:12.5px}
+nav.toc h4{margin:2px 0 10px;font-size:12px;color:var(--sub);letter-spacing:.08em;
+  text-transform:uppercase;font-weight:700}
+nav.toc a{display:block;color:var(--ink2);text-decoration:none;padding:5px 8px;
+  border-radius:6px;line-height:1.5}
+nav.toc a:hover{background:#eef4fa;color:var(--brand)}
+nav.toc a.lv3{padding-left:20px;color:var(--sub);font-size:12px}
+main{min-width:0}
+/* 封面 */
+.cover{background:linear-gradient(135deg,#0f4c81 0%,#123a5e 55%,#0b273c 100%);
+  color:#fff;border-radius:16px;padding:34px 34px 30px;margin-bottom:22px;position:relative;overflow:hidden}
+.cover:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;
+  border-radius:50%;background:rgba(255,255,255,.05)}
+.cover .tag{display:inline-block;font-size:11.5px;letter-spacing:.14em;
+  background:rgba(255,255,255,.14);padding:4px 11px;border-radius:999px;margin-bottom:14px}
+.cover h1{margin:0 0 8px;font-size:27px;line-height:1.35;letter-spacing:.01em}
+.cover .sub{color:#cfe3f2;font-size:14px;max-width:800px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:20px;padding-top:16px;
+  border-top:1px solid rgba(255,255,255,.18);font-size:12.5px;color:#dbe9f5}
+.meta b{color:#fff;font-weight:600}
+/* 章节 */
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:22px 24px;margin-bottom:18px}
+section>h2{margin:0 0 4px;font-size:19px;letter-spacing:.01em;
+  padding-left:12px;border-left:4px solid var(--brand);line-height:1.4}
+section>h2 .num{color:var(--brand2);font-family:var(--mono);font-size:14px;
+  display:block;letter-spacing:.06em;margin-bottom:2px}
+.lead{color:var(--sub);font-size:13.5px;margin:10px 0 16px;padding-bottom:14px;
+  border-bottom:1px dashed var(--line)}
+h3{font-size:16px;margin:24px 0 8px;color:var(--ink)}
+h4{font-size:14.5px;margin:18px 0 6px;color:var(--ink2)}
+p{margin:9px 0}
+ul,ol{margin:9px 0;padding-left:22px}
+li{margin:5px 0}
+small{color:var(--sub)}
+/* 表格 */
+.tw{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:12.8px;min-width:560px}
+th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f0f5fa;font-weight:700;color:var(--ink2);white-space:nowrap;
+  position:sticky;top:0;z-index:2}
+tbody tr:nth-child(even){background:#fafbfd}
+tbody tr:hover{background:#f2f7fd}
+td code,p code,li code{font-family:var(--mono);font-size:11.8px;background:#eef2f7;
+  padding:1px 5px;border-radius:4px;color:#0b3d5c;word-break:break-all}
+td.k{font-weight:600;color:var(--brand);white-space:nowrap}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+/* 标签 */
+.chip{display:inline-block;font-size:11px;padding:1.5px 7px;border-radius:5px;
+  margin:1px 3px 1px 0;white-space:nowrap;font-weight:600;border:1px solid transparent}
+.sw{background:#e8f1fb;color:#0f4c81;border-color:#cfe1f6}      /* 软件 */
+.mo{background:#e9f6ec;color:#15803d;border-color:#cbe8d3}      /* 模型 */
+.hw{background:#fff2e2;color:#b45309;border-color:#fadfc0}      /* 硬件 */
+.st{background:#fdeaea;color:#b91c1c;border-color:#f7cfd0}      /* 标准/合规 */
+.dt{background:#f1ecfb;color:#6d28d9;border-color:#e0d5f7}      /* 数据 */
+.lv{background:#e6f6f7;color:#0e7490;border-color:#c7ebef}      /* 原文行号 */
+.tag-ok{background:#e9f6ec;color:var(--ok)}
+.tag-warn{background:#fff4e0;color:var(--warn)}
+.tag-risk{background:#fdeaea;color:var(--risk)}
+/* 提示块 */
+.box{border-radius:10px;padding:13px 16px;margin:14px 0;font-size:13.5px;
+  border:1px solid var(--line);background:#fafcfe}
+.box .t{font-weight:700;display:block;margin-bottom:5px;font-size:13px}
+.box.i{border-left:4px solid var(--brand);background:#f4f8fd}
+.box.w{border-left:4px solid var(--warn);background:#fffaf1}
+.box.r{border-left:4px solid var(--risk);background:#fdf5f5}
+.box.g{border-left:4px solid var(--ok);background:#f4fbf6}
+/* 代码块 */
+pre{background:#0f1b26;color:#d6e4f0;border-radius:10px;padding:14px 16px;
+  overflow-x:auto;font-family:var(--mono);font-size:12px;line-height:1.7;margin:12px 0}
+pre code{font-family:var(--mono)}
+.cm{color:#7d95ab}.kw{color:#7ec4ff}.fn{color:#a5e075}.str{color:#f0b866}.nm{color:#e0a3ff}
+/* 图 */
+figure{margin:16px 0;background:#fbfcfe;border:1px solid var(--line);border-radius:10px;
+  padding:14px;overflow-x:auto}
+figure svg{display:block;min-width:640px;width:100%;height:auto}
+figcaption{font-size:12px;color:var(--sub);margin-top:8px;text-align:center}
+/* 流程步骤 */
+.flow{counter-reset:s;margin:14px 0}
+.step{position:relative;padding:12px 14px 12px 46px;border:1px solid var(--line);
+  border-radius:10px;margin:10px 0;background:#fff}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:12px;top:12px;
+  width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;
+  font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono)}
+.step .h{font-weight:700;font-size:14px;margin-bottom:4px}
+.step .io{font-size:12.5px;color:var(--sub);margin-top:6px;padding-top:6px;
+  border-top:1px dashed var(--line)}
+.step .io b{color:var(--ink2)}
+/* 清单 */
+.ck{list-style:none;padding-left:0}
+.ck li{padding-left:26px;position:relative}
+.ck li:before{content:"☐";position:absolute;left:2px;top:0;color:var(--brand);font-size:15px}
+/* 页脚 */
+footer{max-width:1280px;margin:0 auto;padding:0 24px 50px;color:var(--sub);font-size:12px}
+footer .fl{border-top:1px solid var(--line);padding-top:14px}
+/* 卡片网格 */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fff}
+.kpi .l{font-size:12px;color:var(--sub)}
+.kpi .v{font-size:23px;font-weight:700;color:var(--brand);font-family:var(--mono);
+  margin:4px 0;line-height:1.2}
+.kpi .d{font-size:12px;color:var(--sub)}
+/* 响应式 */
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr;padding:16px 14px 50px}
+  nav.toc{position:static;max-height:none}
+  .cover{padding:24px 20px}.cover h1{font-size:21px}
+  section{padding:18px 15px}
+}
+/* 打印 */
+@media print{
+  body{background:#fff;font-size:11pt}
+  .topbar,.topacts,nav.toc{display:none!important}
+  .wrap{display:block;max-width:none;padding:0}
+  section{break-inside:auto;border:none;box-shadow:none;padding:0 0 14pt;margin:0 0 10pt;
+    border-bottom:.5pt solid #ccc;border-radius:0}
+  .cover{background:#0f4c81!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  pre,.box,figure,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  pre{white-space:pre-wrap}
+  a{color:#0f4c81;text-decoration:none}
+}
