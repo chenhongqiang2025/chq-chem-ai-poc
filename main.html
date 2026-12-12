@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="化工行业 AI 落地 PoC · 13 册方案文档 + 6 张回传表单 + KPI 看板原型 + 路演预览">
+<title>方案资料集 · 化工行业 AI 落地 PoC · CHQ</title>
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  body{background:
+    linear-gradient(180deg,rgba(10,22,38,.7),rgba(10,22,38,.88)),
+    url("assets/img/bg-content.jpg") center/cover no-repeat fixed var(--bg);}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<nav class="toc">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#books">技术分册（13）</a></li>
+    <li><a href="#forms">甲方回传表单（6）</a></li>
+    <li><a href="#prototype">看板与路演预览</a></li>
+    <li><a href="#appendix">附录</a></li>
+    <li><a href="javascript:CHQAuth.logout()">退出登录</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<header class="page">
+  <h1>化工行业 AI 落地 PoC · 方案资料集</h1>
+  <p class="sub">面向立项与评审阶段的成套工程方案：从立项边界、需求规格、数据契约、架构部署、模型算法、安全合规，到排期、测试、运维、预算 ROI、演示验收与预期效果，一条链闭合；附 6 张可填写回传表单与 KPI 看板原型。</p>
+  <div class="badges">
+    <span class="badge gold">工程版本 v1.0</span>
+    <span class="badge blue">13 分册 · 6 表单</span>
+    <span class="badge green">口令访问</span>
+    <span class="badge">PoC / 立项阶段材料</span>
+  </div>
+  <div class="notice blue">口径声明：本站为售前与立项阶段的方案原型，文档内 KPI 基线为公开口径示例值，开工前须以甲方近 12 个月真实数据复核；预算与算力为量级估算，采购前须询价；涉及工艺安全、功能安全（SIS）与合规结论的内容，须由甲方持证工程师与法务复核签署后方可执行。本站不承诺任何改善幅度、上线周期或 ROI。</div>
+</header>
+
+<!-- 技术分册 -->
+<section class="card" id="books">
+  <h2>技术分册 · 13 册</h2>
+  <p class="sec-desc">按编号顺序阅读，前一册是后一册的输入；最小可用集为 01 / 03 / 04 / 07 / 12 加 F1、F2。</p>
+  <div class="grid">
+    <a class="tile" href="docs/00-readme.html"><span class="no">00</span><h3>总纲 README</h3><p>包结构、分册依赖关系、最小可用集、评审材料取舍与使用路径。</p></a>
+    <a class="tile" href="docs/01-scope.html"><span class="no">01</span><h3>立项 · 范围 · 基线</h3><p>场景优先级打分、PoC 边界双清单、KPI 基线与对照组、统计显著性设计。</p></a>
+    <a class="tile" href="docs/02-srs.html"><span class="no">02</span><h3>需求规格 SRS</h3><p>FR / NFR 逐条编号，每条含描述、优先级、验收条件与追溯矩阵。</p></a>
+    <a class="tile" href="docs/03-data-contract.html"><span class="no">03</span><h3>数据字典与接口契约</h3><p>核心表字段、OPC UA 节点表、单位制约定、REST 契约与质量门禁。</p></a>
+    <a class="tile" href="docs/04-architecture.html"><span class="no">04</span><h3>系统架构与部署设计</h3><p>四层网络隔离拓扑、组件版本矩阵、容量与算力测算、备份灾备。</p></a>
+    <a class="tile" href="docs/05-model.html"><span class="no">05</span><h3>模型与算法方案</h3><p>灰箱机理 + 残差结构、防泄漏切分、适用域判定与拒答、不确定性量化。</p></a>
+    <a class="tile" href="docs/06-safety-hazop.html"><span class="no">06</span><h3>安全 · 合规 · HAZOP</h3><p>SIS 只读约束、IEC 62443 / 等保 2.0 映射、MOC、红线清单与签署闭环。</p></a>
+    <a class="tile" href="docs/07-wbs.html"><span class="no">07</span><h3>实施计划 16 周 WBS</h3><p>逐周任务包、里程碑放行条件、关键路径、人力曲线与延期预案。</p></a>
+    <a class="tile" href="docs/08-testing.html"><span class="no">08</span><h3>测试验证与用例</h3><p>五层测试、金标准集构造、压测指标、缺陷分级与退出准则。</p></a>
+    <a class="tile" href="docs/09-ops-rollback.html"><span class="no">09</span><h3>部署运维与回滚</h3><p>上线检查单、灰度放量、回滚阈值与演练、监控告警与漂移监测。</p></a>
+    <a class="tile" href="docs/10-budget-roi.html"><span class="no">10</span><h3>预算 · ROI · 资源</h3><p>A / B / C 三档清单、易漏算成本、NPV 与敏感性分析、硬件规格要点。</p></a>
+    <a class="tile" href="docs/11-demo-signoff.html"><span class="no">11</span><h3>演示脚本与验收模板</h3><p>15 分钟演示分镜、高光片段、超适用域拒答话术、验收报告模板。</p></a>
+    <a class="tile" href="docs/12-impact.html"><span class="no">12</span><h3>预期效果展示</h3><p>六场景现状基线 → 验收线 → 达标判据，看板原型与走查脚本。</p></a>
+  </div>
+</section>
+
+<!-- 表单 -->
+<section class="card" id="forms">
+  <h2>甲方回传表单 · 6 张</h2>
+  <p class="sec-desc">单元格点击即可填写，内容仅存填写人本机浏览器（localStorage），不上传服务器；填完可打印 / 导出 PDF 盖章回传。</p>
+  <div class="grid">
+    <a class="tile" href="docs/f1-confirmation.html"><span class="no">F1</span><h3>甲方需求确认书</h3><p>范围与场景需求勾选、KPI 基线与验收线、必须级需求会签。</p></a>
+    <a class="tile" href="docs/f2-data-handover.html"><span class="no">F2</span><h3>数据交接与联调申请单</h3><p>数据批次、脱敏确认、OPC UA 点表（默认只读）、联调窗口批准。</p></a>
+    <a class="tile" href="docs/f3-test-record.html"><span class="no">F3</span><h3>测试用例执行记录表</h3><p>逐条实测值与判定、缺陷登记、回归结果与通过率。</p></a>
+    <a class="tile" href="docs/f4-risk-waiver.html"><span class="no">F4</span><h3>风险接受与例外申请单</h3><p>红线偏离、风险等级、补偿措施、有效期与关闭条件审批。</p></a>
+    <a class="tile" href="docs/f5-uat-report.html"><span class="no">F5</span><h3>UAT 用户验收测试报告</h3><p>业务人员亲手走查、KPI 实测对比、可用性评价与遗留清单。</p></a>
+    <a class="tile" href="docs/f6-signoff.html"><span class="no">F6</span><h3>项目验收签署单</h3><p>交付物清点、数据与知识产权归属确认、尾项与质保金多方会签。</p></a>
+  </div>
+</section>
+
+<!-- 原型与预览 -->
+<section class="card" id="prototype">
+  <h2>看板原型与路演预览</h2>
+  <p class="sec-desc">下列为静态原型与汇报预览，数据为口径示例值，不接生产后端。</p>
+  <div class="grid">
+    <a class="tile" href="dashboard.html"><span class="no">KPI</span><h3>KPI 看板原型</h3><p>六场景指标卡、基线对比、趋势与达标状态的可投屏静态原型。</p></a>
+    <a class="tile" href="deck/index.html"><span class="no">PPT</span><h3>路演汇报预览图集</h3><p>17 页全球路演版汇报幻灯片预览（背景大图与分层版式）。</p></a>
+  </div>
+</section>
+
+<!-- 附录 -->
+<section class="card" id="appendix">
+  <h2>附录</h2>
+  <div class="grid">
+    <a class="tile" href="appendix/boundary.html"><span class="no">A1</span><h3>边界与免责</h3><p>适用范围、PoC 与生产的界线、未决项与迭代记录。</p></a>
+    <a class="tile" href="appendix/glossary.html"><span class="no">A2</span><h3>术语表</h3><p>SIS、OPC UA、HAZOP、NFR、MOC、NPV 等关键概念释义。</p></a>
+    <a class="tile" href="appendix/sources.html"><span class="no">A3</span><h3>标准与依据台账</h3><p>引用的公开行业标准与合规条目索引。</p></a>
+  </div>
+</section>
+
+<div class="foot">
+  <b>Copyright © 2026 CHQ Company. All rights reserved.</b><br>
+  Author &amp; Principal Architect: Richard Chen · 本站为 PoC / 立项阶段方案原型，数据为口径示例值
+</div>
+
+</main>
+</div>
+
+<script src="assets/js/auth.js"></script>
+<script>CHQAuth.requireAuth();</script>
+<script src="assets/js/nav.js"></script>
+</body>
+</html>
