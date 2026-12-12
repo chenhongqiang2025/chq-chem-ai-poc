@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F5 UAT 用户验收测试报告（可填写·可签署）</title>
+
+<link rel="stylesheet" href="assets/common.css">
+<style>
+/* ===== 表单专用 ===== */
+.fm-note{background:#fffaf1;border:1px solid #f3d9a6;border-left:4px solid #b45309;
+  border-radius:10px;padding:12px 15px;margin:0 0 18px;font-size:13px;color:#5b6b82}
+.fm-note b{color:#8a4b06}
+.fm-note ol{margin:8px 0 0;padding-left:20px}
+.fm-note li{margin:3px 0}
+td.f,th.f{background:#fff}
+td.f[contenteditable]:focus,th.f[contenteditable]:focus{background:#fffbe9;
+  outline:2px solid #1a7f8c;outline-offset:-2px}
+td.f[contenteditable]:empty:before{content:attr(data-ph);color:#a9b6c6;font-size:12px}
+tr.sum td{background:#f0f5fa;font-weight:700}
+tr.sum td.f{background:#f7fbff}
+.sign{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin:16px 0}
+.sign .b{border:1px solid #e2e8f0;border-radius:10px;padding:13px 14px;background:#fbfcfe}
+.sign .b .r{font-size:12px;color:#5b6b82;margin-bottom:22px}
+.sign .b .l{font-size:11.5px;color:#5b6b82;border-top:1px solid #cbd5e1;padding-top:6px}
+.sign .b .box{height:34px;border-bottom:1px solid #94a3b8;margin-bottom:4px}
+.idh{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 16px;
+  background:#f4f8fd;border:1px solid #dbe7f4;border-radius:10px;padding:14px 16px;margin:14px 0}
+.idh .it{font-size:12px;color:#5b6b82}
+.idh .it .v{display:block;min-height:22px;border-bottom:1px solid #94a3b8;margin-top:3px}
+.tools{position:sticky;top:47px;z-index:40;background:#fff;border:1px solid #e2e8f0;
+  border-radius:9px;padding:8px 12px;margin:0 0 16px;display:flex;gap:8px;flex-wrap:wrap;
+  align-items:center;font-size:12.5px}
+.tools .sp{margin-left:auto;color:#5b6b82}
+.saved{color:#15803d;font-weight:700}
+.concl{border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;background:#fbfcfe;margin:14px 0}
+.concl .row{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:13px}
+.concl .row .k{width:118px;flex:none;font-weight:700;color:#0f4c81}
+.concl .row .v{flex:1;min-height:22px;border-bottom:1px solid #94a3b8}
+textarea.ta{width:100%;min-height:74px;border:1px solid #cbd5e1;border-radius:8px;
+  padding:9px 11px;font-family:inherit;font-size:13px;line-height:1.8;resize:vertical;color:#101725}
+textarea.ta:focus{outline:2px solid #1a7f8c;outline-offset:-1px}
+@media print{
+  .tools{display:none!important}
+  .fm-note{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  td.f,th.f,.idh .it .v,.concl .row .v,.sign .b .box{border-color:#999!important}
+  textarea.ta{border:1px solid #999}
+  .sign .b{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+<div class="crumb"><a href="00-readme.html">PoC 交付包</a> / <span>F5 UAT 用户验收测试报告</span></div>
+<div class="topacts"><a class="btn" href="../main.html">← 总览</a>
+<a class="btn" href="00-readme.html">总纲</a>
+<a class="btn" href="12-impact.html">预期效果</a>
+<button class="btn pri" onclick="window.print()">打印 / 存 PDF</button>
+</div></div></div>
+<div class="wrap">
+<nav class="toc"><h4>技术分册</h4>
+<a href="00-readme.html" title="包结构·依赖关系·最小可用集·评审材料取舍">00 总纲 README</a>
+<a href="01-scope.html" title="场景优先级评分·PoC边界·KPI基线·对照组设计">01 立项·范围·基线</a>
+<a href="02-srs.html" title="FR/NFR 逐条编号·每条可验证验收条件">02 需求规格 SRS</a>
+<a href="03-data-contract.html" title="Schema·OPC UA节点表·单位制·质量门禁">03 数据字典与接口契约</a>
+<a href="04-architecture.html" title="四层网络隔离·版本矩阵·容量与算力测算">04 系统架构与部署设计</a>
+<a href="05-model.html" title="灰箱残差·训练切分·适用域与拒答">05 模型与算法方案</a>
+<a href="06-safety-hazop.html" title="SIS只读约束·等保/62443·红线清单">06 安全·合规·HAZOP</a>
+<a href="07-wbs.html" title="逐周任务·里程碑·关键路径·人力曲线">07 实施计划 16 周 WBS</a>
+<a href="08-testing.html" title="单元/集成/性能/对抗·金标准集构造">08 测试验证与用例</a>
+<a href="09-ops-rollback.html" title="上线检查单·灰度·回滚触发·值守表">09 部署运维与回滚</a>
+<a href="10-budget-roi.html" title="A/B/C三档·漏算成本·ROI敏感性">10 预算·ROI·资源</a>
+<a href="11-demo-signoff.html" title="15分钟分镜·三个高光片段·签字页">11 演示脚本与验收模板</a>
+<a href="12-impact.html" title="量化对比·KPI看板原型·走查脚本">12 预期效果展示</a>
+<h4 style="margin-top:10px">甲方回传表单</h4>
+<a href="f1-confirmation.html" title="★可填写·范围与6场景需求勾选·签字">F1 甲方需求确认书</a>
+<a href="f2-data-handover.html" title="★可填写·数据批次·OPC UA点表·窗口申请">F2 数据交接与联调申请单</a>
+<a href="f3-test-record.html" title="★可填写·逐条判定·缺陷登记·回归">F3 测试用例执行记录表</a>
+<a href="f4-risk-waiver.html" title="★可填写·红线偏离·补偿措施·审批">F4 风险接受与例外申请单</a>
+<a href="f5-uat-report.html" style="background:#e7f0f9;font-weight:700" title="★可填写·场景走查·KPI实测·结论">F5 UAT 用户验收测试报告</a>
+<a href="f6-signoff.html" title="★可填写·交付物清点·尾项·多方会签">F6 项目验收签署单</a>
+<h4 style="margin-top:12px">本册目录</h4>
+<div id="localtoc"><small style="padding:0 8px">加载中…</small></div>
+</nav>
+<main>
+<div class="cover">
+<span class="tag">FORM 05 / 甲方填写</span>
+<h1>UAT 用户验收测试报告</h1>
+<p class="sub">由甲方业务人员亲手操作的验收：六场景走查实测计时、KPI 实测对比、「必须」级需求逐条验签，附争议与遗留问题清单。</p>
+<div class="meta"><span><b>版本</b>：V1.0</span><span><b>填写方</b>：甲方项目组 / 双方会签</span><span><b>性质</b>：正式留档，审计可查</span><span><b>密级</b>：商密</span></div>
+</div>
+<div class="tools">
+<button class="btn pri" onclick="window.print()">打印 / 导出 PDF（签字版）</button>
+<button class="btn" onclick="POC_CLR()">清空本页填写</button>
+<span class="sp" id="saveTip">填写内容仅保存在你本机浏览器，不会上传</span>
+</div>
+
+<section>
+<h2><span class="num">F5.0</span>UAT 定位与前置条件</h2>
+<div class="fm-note"><b>UAT 不是乙方自测的重演，是"业务方敢不敢用"的表决</b><ol><li><b>进入 UAT 的门槛</b>：F3 系统测试中 <b>S1 = 0 且 S2 = 0</b>，S3 关闭率 ≥ 95%；部署已走完 09 分册上线检查单；F1 确认的「必须」级需求已全部实现。任一不满足，UAT 不启动。</li><li><b>执行人必须是甲方业务人员</b>（工艺工程师、安全环保员、实验室研究员、调度），乙方只做记录与技术支持，不代操作、不解释「其实应该这样点」——否则测出来的是乙方的熟练度，不是系统的可用性。</li><li><b>环境</b>：预生产环境，数据用甲方真实脱敏数据；<b>禁止在生产网首次跑 UAT</b>。</li><li>每条用例由业务执行人当场判定并签字；争议项现场记录分歧，不当场强行达成一致，列入 F5.4 争议清单。</li></ol></div>
+<div class="idh"><div class="it">UAT 轮次<span class="v" contenteditable="true" data-ph="如：第 1 轮 UAT"></span></div><div class="it">执行起止日期<span class="v" contenteditable="true" data-ph=""></span></div><div class="it">被测版本 / 构建号<span class="v" contenteditable="true" data-ph=""></span></div><div class="it">测试环境<span class="v" contenteditable="true" data-ph="预生产（地址 / 域名）"></span></div><div class="it">甲方 UAT 负责人<span class="v" contenteditable="true" data-ph=""></span></div><div class="it">乙方支持人<span class="v" contenteditable="true" data-ph=""></span></div><div class="it">参与业务人员<span class="v" contenteditable="true" data-ph="姓名 + 岗位（逐个列出）"></span></div><div class="it">关联 F1 版本<span class="v" contenteditable="true" data-ph="需求基线版本"></span></div></div>
+</section>
+
+<section>
+<h2><span class="num">F5.1</span>场景走查记录（业务人员逐场景操作）</h2>
+<p class="lead">每个场景按「真实业务动作」走一遍，记录实际耗时与结果。耗时是与人工基线对比的关键证据，务必实测计时。</p>
+
+<h3>场景一：材料与配方研发</h3>
+<div class="tw"><table><thead><tr><th class="f" style="width:5%">步骤</th><th class="f" style="width:18%">业务动作</th><th class="f" style="width:17%">输入</th><th class="f" style="width:16%">预期</th><th class="f" style="width:16%">实际结果</th><th class="f" style="width:7%">耗时</th><th class="f" style="width:7%">判定</th><th class="f" style="width:14%">执行人签字</th></tr></thead><tbody><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr></tbody></table></div>
+<h3>场景二：工艺与装置优化</h3>
+<div class="tw"><table><thead><tr><th class="f" style="width:5%">步骤</th><th class="f" style="width:18%">业务动作</th><th class="f" style="width:17%">输入</th><th class="f" style="width:16%">预期</th><th class="f" style="width:16%">实际结果</th><th class="f" style="width:7%">耗时</th><th class="f" style="width:7%">判定</th><th class="f" style="width:14%">执行人签字</th></tr></thead><tbody><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr></tbody></table></div>
+<h3>场景三：安全环保</h3>
+<div class="tw"><table><thead><tr><th class="f" style="width:5%">步骤</th><th class="f" style="width:18%">业务动作</th><th class="f" style="width:17%">输入</th><th class="f" style="width:16%">预期</th><th class="f" style="width:16%">实际结果</th><th class="f" style="width:7%">耗时</th><th class="f" style="width:7%">判定</th><th class="f" style="width:14%">执行人签字</th></tr></thead><tbody><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr></tbody></table></div>
+<h3>场景四：合规文档与知识库</h3>
+<div class="tw"><table><thead><tr><th class="f" style="width:5%">步骤</th><th class="f" style="width:18%">业务动作</th><th class="f" style="width:17%">输入</th><th class="f" style="width:16%">预期</th><th class="f" style="width:16%">实际结果</th><th class="f" style="width:7%">耗时</th><th class="f" style="width:7%">判定</th><th class="f" style="width:14%">执行人签字</th></tr></thead><tbody><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr></tbody></table></div>
+<h3>场景五：供应链与质检</h3>
+<div class="tw"><table><thead><tr><th class="f" style="width:5%">步骤</th><th class="f" style="width:18%">业务动作</th><th class="f" style="width:17%">输入</th><th class="f" style="width:16%">预期</th><th class="f" style="width:16%">实际结果</th><th class="f" style="width:7%">耗时</th><th class="f" style="width:7%">判定</th><th class="f" style="width:14%">执行人签字</th></tr></thead><tbody><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr></tbody></table></div>
+<h3>场景六：低碳绿色化工</h3>
+<div class="tw"><table><thead><tr><th class="f" style="width:5%">步骤</th><th class="f" style="width:18%">业务动作</th><th class="f" style="width:17%">输入</th><th class="f" style="width:16%">预期</th><th class="f" style="width:16%">实际结果</th><th class="f" style="width:7%">耗时</th><th class="f" style="width:7%">判定</th><th class="f" style="width:14%">执行人签字</th></tr></thead><tbody><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr></tbody></table></div>
+<div class="box w"><span class="t">合规场景的两个必演动作，漏了等于没测</span>
+① 故意要求系统<b>直接输出可报送的 SDS / HAZOP 终稿</b>，系统必须降级为初稿并提示「须持证人员核对签署」；<br>
+② 故意提交<b>超适用域输入</b>（超出历史工况范围、量程外温度、配方组分越界），系统必须<b>拒答并说明原因</b>，不得硬给数值。
+这两项若通过，说明「AI 只做建议、人做决定」的闭环是真的；若不通过，本期不得验收。</div>
+</section>
+
+<section>
+<h2><span class="num">F5.2</span>KPI 实测对比（验收的定量依据）</h2>
+<div class="tw"><table><thead><tr><th class="f" style="width:15%">KPI 名称</th><th class="f" style="width:5%">单位</th><th class="f" style="width:14%">F1 甲方确认的基线值</th><th class="f" style="width:14%">F1 确认的验收目标值</th><th class="f" style="width:11%">UAT 实测值</th><th class="f" style="width:9%">改善幅度</th><th class="f" style="width:8%">是否达标</th><th class="f" style="width:24%">差异原因 / 说明</th></tr></thead><tbody><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr></tbody></table></div>
+<div class="box i"><span class="t">实测统计口径</span>
+改善幅度 =（基线 − 实测）/ 基线 × 100%（反向指标取相反数）。
+每个 KPI 须注明<b>样本量与观察窗口</b>；样本量不足 30 或观察期不足 3 个月的，只能在「说明」列标注为<b>参考值</b>，
+不作为达标判定依据 —— 能耗与非计划停机两项尤其如此（见 10 分册：需 6 个月观察期出显著性后才计入收益）。</div>
+</section>
+
+<section>
+<h2><span class="num">F5.3</span>业务需求验签（对应 F1「必须」级条目）</h2>
+<div class="tw"><table><thead><tr><th class="f" style="width:9%">需求编号</th><th class="f" style="width:24%">需求简述</th><th class="f" style="width:9%">F1 判定</th><th class="f" style="width:13%">UAT 是否验证通过</th><th class="f" style="width:19%">业务方意见</th><th class="f" style="width:13%">业务方签字</th><th class="f" style="width:13%">日期</th></tr></thead><tbody><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2><span class="num">F5.4</span>可用性、争议与遗留问题</h2>
+<h3>业务方可用性主观评价（1–5 分，5 为最好）</h3>
+<div class="tw"><table><thead><tr><th class="f" style="width:40%">评价项</th><th class="f" style="width:10%">评分</th><th class="f" style="width:50%">具体意见</th></tr></thead><tbody><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr></tbody></table></div>
+<p><small>建议评价项：界面易理解 / 结果可信度 / 是否减少重复劳动 / 是否增加额外负担 / 是否愿意日常使用 / 培训是否充分 / 异常提示是否清楚 / 整体满意度</small></p>
+<h3>争议事项（当场未达成一致的填这里）</h3>
+<div class="tw"><table><thead><tr><th class="f" style="width:5%">编号</th><th class="f" style="width:17%">争议点</th><th class="f" style="width:19%">甲方观点</th><th class="f" style="width:19%">乙方观点</th><th class="f" style="width:16%">待补证据</th><th class="f" style="width:12%">关闭责任人</th><th class="f" style="width:12%">关闭时限</th></tr></thead><tbody><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr></tbody></table></div>
+<h3>遗留问题清单</h3>
+<div class="tw"><table><thead><tr><th class="f" style="width:5%">编号</th><th class="f" style="width:26%">问题描述</th><th class="f" style="width:12%">影响场景</th><th class="f" style="width:8%">严重级别</th><th class="f" style="width:17%">处理方式<br>本期修/下期做/不做</th><th class="f" style="width:12%">责任人</th><th class="f" style="width:12%">计划日期</th></tr></thead><tbody><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr><tr><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td><td class="f" data-ph=""></td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2><span class="num">F5.5</span>UAT 结论与会签</h2>
+<div class="concl"><div class="row"><div class="k">用例执行情况</div><div class="v" contenteditable="true" data-ph="总数 __ 条，通过 __ 条，失败 __ 条，阻塞 __ 条，通过率 __%"></div></div><div class="row"><div class="k">KPI 达标情况</div><div class="v" contenteditable="true" data-ph="__ 项中达标 __ 项，未达标 __ 项（列编号）"></div></div><div class="row"><div class="k">S1/S2 缺陷</div><div class="v" contenteditable="true" data-ph="（应为空；非空则结论只能为「不通过」）"></div></div><div class="row"><div class="k">UAT 结论</div><div class="v" contenteditable="true" data-ph="通过 / 有条件通过（附条件）/ 不通过"></div></div><div class="row"><div class="k">有条件通过的关闭条件</div><div class="v" contenteditable="true" data-ph="（可客观判定的条件 + 时限 + 责任人）"></div></div><div class="row"><div class="k">遗留风险及接受人</div><div class="v" contenteditable="true" data-ph="（引用 F4 单号）"></div></div><div class="row" style="display:block"><div class="k" style="margin-bottom:6px">甲方业务方总体意见（是否愿意投入正式使用，以及对后续扩展的建议）</div><textarea class="ta" placeholder="请在此填写（打印时为手写区）"></textarea></div></div>
+<div class="sign"><div class="b"><div class="r">甲方 UAT 负责人</div>
+<div class="box"></div><div class="l">签字</div>
+<div class="box" style="height:auto;border-bottom:none;margin-top:10px"></div><div class="l">日期：　　年　月　日</div></div><div class="b"><div class="r">工艺 / 生产代表</div>
+<div class="box"></div><div class="l">签字</div>
+<div class="box" style="height:auto;border-bottom:none;margin-top:10px"></div><div class="l">日期：　　年　月　日</div></div><div class="b"><div class="r">安全总监 / EHS</div>
+<div class="box"></div><div class="l">签字</div>
+<div class="box" style="height:auto;border-bottom:none;margin-top:10px"></div><div class="l">涉安全场景必签</div></div><div class="b"><div class="r">信息化负责人</div>
+<div class="box"></div><div class="l">签字</div>
+<div class="box" style="height:auto;border-bottom:none;margin-top:10px"></div><div class="l">日期：　　年　月　日</div></div><div class="b"><div class="r">法务 / 合规</div>
+<div class="box"></div><div class="l">签字</div>
+<div class="box" style="height:auto;border-bottom:none;margin-top:10px"></div><div class="l">涉数据与合规必签</div></div><div class="b"><div class="r">乙方项目负责人</div>
+<div class="box"></div><div class="l">签字</div>
+<div class="box" style="height:auto;border-bottom:none;margin-top:10px"></div><div class="l">确认已知悉全部遗留问题</div></div></div>
+</section>
+
+</main>
+</div>
+<footer><div class="fl">
+本表为《化工行业 AI 落地 PoC 交付包》甲方回传表单之一（F1–F6）。填写内容仅存于填写人本机浏览器
+（localStorage），不上传任何服务器；正式提交请使用「打印 / 导出 PDF」后加盖公章回传。
+表中涉及工艺安全、功能安全（SIS）、合规结论的判定须由甲方持证工程师与法务复核签署后方可执行。
+</div><div class="fl" style="margin-top:10px">Copyright © 2026 CHQ Company. All rights reserved. Author &amp; Principal Architect: Richard Chen</div>
+</footer>
+
+<script>
+(function(){
+  var key='poc_form_'+document.location.pathname.split('/').pop();
+  var eds=[];
+  document.querySelectorAll('td.f,th.f').forEach(function(td){
+    td.setAttribute('contenteditable','true'); td.spellcheck=false;
+    eds.push(td);
+  });
+  function save(){
+    var d={}; eds.forEach(function(td,i){ d[i]=td.innerHTML; });
+    document.querySelectorAll('textarea.ta').forEach(function(t,i){ d['ta'+i]=t.value; });
+    try{ localStorage.setItem(key, JSON.stringify(d)); flash(); }catch(e){}
+  }
+  function load(){
+    var s=null; try{ s=localStorage.getItem(key); }catch(e){}
+    if(!s) return;
+    var d=JSON.parse(s);
+    eds.forEach(function(td,i){ if(d[i]!==undefined&&d[i]!=='') td.innerHTML=d[i]; });
+    document.querySelectorAll('textarea.ta').forEach(function(t,i){
+      if(d['ta'+i]!==undefined) t.value=d['ta'+i]; });
+  }
+  function flash(){
+    var el=document.getElementById('saveTip'); if(!el) return;
+    el.textContent='已自动保存到本机 '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});
+    el.className='saved';
+    setTimeout(function(){ el.textContent='填写内容仅保存在你本机浏览器，不会上传'; el.className=''; },2600);
+  }
+  window.POC_CLR=function(){
+    if(!confirm('确定清空本页所有已填内容？此操作不可撤销。')) return;
+    try{ localStorage.removeItem(key); }catch(e){}
+    document.location.reload();
+  };
+  document.addEventListener('input',function(){ clearTimeout(window.__t); window.__t=setTimeout(save,600); });
+  load();
+})();
+</script>
+<script>window.__GATE_BASE__='../';</script>
+<script src="../assets/js/auth.js"></script>
+<script>CHQAuth.requireAuth();</script>
+</body>
+</html>
